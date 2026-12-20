@@ -1,0 +1,91 @@
+{
+ "title": "Coffee",
+ "brand": "Coffee 101",
+ "out": "work/Coffee.pptx",
+ "expect": 7,
+ "family": "editorial",
+ "ambient": "rings",
+ "theme": {
+  "base": "custom",
+  "bg": "#160F0A",
+  "accent": "#D9A066",
+  "head": "Young Serif",
+  "body": "Outfit",
+  "mono": "DM Mono"
+ },
+ "scenes": [
+  {
+   "kit": "diagonal-welcome",
+   "variant": "top",
+   "data": {
+    "word": "COFFEE",
+    "kicker": "Coffee 101",
+    "sub": "From a forest shrub to the world's favourite cup"
+   },
+   "notes": [
+    "Let the word land.",
+    "One line: today, where coffee comes from and why it tastes so different."
+   ]
+  },
+  {
+   "kit": "icon-circles",
+   "variant": "row",
+   "data": {
+    "kicker": "01 — The plants",
+    "title": "Three *species* in your cup",
+    "items": [
+     {
+      "icon": "leaf",
+      "title": "Arabica",
+      "body": "Sweet, bright, aromatic"
+     },
+     {
+      "icon": "zap",
+      "title": "Robusta",
+      "body": "Bold, bitter, more caffeine"
+     },
+     {
+      "icon": "tree-pine",
+      "title": "Liberica",
+      "body": "Rare, smoky, fruity"
+     }
+    ]
+   },
+   "notes": [
+    "Most cafés serve arabica.",
+    "Robusta is common in instant coffee and espresso blends."
+   ]
+  },
+  {
+   "kit": "block-reflow",
+   "variant": "swiss",
+   "data": {
+    "statements": [
+     {
+      "number": "~60%",
+      "kicker": "Arabica",
+      "title": "The world's *favourite* bean",
+      "body": "Roughly six of every ten coffee beans grown are arabica."
+     },
+     {
+      "number": "Ethiopia",
+      "kicker": "Origin",
+      "title": "Where it all *began*",
+      "body": "Arabica coffee grows wild in the highland forests of Ethiopia."
+     },
+     {
+      "number": "?",
+      "kicker": "Your turn",
+      "title": "Thank *you*",
+      "body": "Questions over a cup?"
+     }
+    ]
+   },
+   "notes": [
+    "Share is approximate and changes year to year.",
+    "Ethiopia is the birthplace of arabica.",
+    "Close and invite questions."
+   ]
+  }
+ ]
+}

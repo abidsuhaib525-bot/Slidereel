@@ -1,0 +1,355 @@
+{
+ "title": "Kit Showcase",
+ "brand": "SlideReel · Kit Showcase",
+ "out": "work/Kit_Showcase.pptx",
+ "theme": {
+  "base": "custom",
+  "bg": "#0A1411",
+  "accent": "#D9B26A",
+  "pair": "poster"
+ },
+ "scenes": [
+  {
+   "kit": "curtain-ribbons",
+   "data": {
+    "pre_text": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ",
+    "title": "Human rights in *Islam*",
+    "kicker": "Islamic Studies",
+    "subtitle": "Rights, duties and the balance between them"
+   }
+  },
+  {
+   "kit": "knockout-pan",
+   "data": {
+    "word": "Introduction",
+    "kicker": "Chapter one",
+    "sub": "Where it all begins",
+    "exit": "fly"
+   }
+  },
+  {
+   "kit": "diagonal-welcome",
+   "data": {
+    "word": "Welcome",
+    "sub": "A tour of every SlideReel kit"
+   }
+  },
+  {
+   "kit": "slash-reveal",
+   "data": {
+    "line1": "Presented by",
+    "line2": "Group 3"
+   }
+  },
+  {
+   "kit": "hero-tabs",
+   "data": {
+    "title": "Incredible *Pakistan*",
+    "kicker": "Pakistan Studies",
+    "sub": "Culture, history and landscapes",
+    "tabs": [
+     {
+      "name": "Geography",
+      "icon": "map",
+      "heading": "From the sea to K2",
+      "body": "The Arabian Sea in the south, K2 in the north."
+     },
+     {
+      "name": "Culture",
+      "icon": "palette",
+      "heading": "A gallery on wheels",
+      "body": "Truck art turns lorries into folk art."
+     },
+     {
+      "name": "Cuisine",
+      "icon": "utensils",
+      "heading": "Food that tells stories",
+      "body": "Karahi, biryani and nihari."
+     },
+     {
+      "name": "Wildlife",
+      "icon": "paw-print",
+      "heading": "The markhor",
+      "body": "The national animal."
+     }
+    ]
+   }
+  },
+  {
+   "kit": "glass-pills",
+   "data": {
+    "items": [
+     {
+      "kicker": "Lahore",
+      "title": "The city that never sleeps",
+      "body": "Food streets and Mughal monuments."
+     },
+     {
+      "kicker": "Lahore",
+      "title": "Gardens and gates",
+      "body": "Thirteen historic gates."
+     }
+    ]
+   }
+  },
+  {
+   "kit": "part-wheel",
+   "data": {
+    "parts": [
+     {
+      "title": "Roads to the roof of the world",
+      "body": "Khunjerab Pass at 4,693 m."
+     },
+     {
+      "title": "A coast built for trade",
+      "body": "Karachi is the main seaport."
+     },
+     {
+      "title": "Mughal grandeur",
+      "body": "Badshahi Mosque, 1673."
+     },
+     {
+      "title": "A modern landmark",
+      "body": "Faisal Mosque, 1986."
+     }
+    ]
+   }
+  },
+  {
+   "kit": "ring-dial",
+   "data": {
+    "topics": [
+     {
+      "title": "Twisted pair",
+      "body": "Two insulated copper wires twisted together.",
+      "icon": "cable"
+     },
+     {
+      "title": "Coaxial",
+      "body": "A copper core inside a braided shield.",
+      "icon": "circle-dot"
+     },
+     {
+      "title": "Fibre optics",
+      "body": "Light pulses through glass.",
+      "icon": "zap"
+     },
+     {
+      "title": "Radio",
+      "body": "Waves in every direction.",
+      "icon": "radio"
+     },
+     {
+      "title": "Microwave",
+      "body": "Dish to dish, line of sight.",
+      "icon": "satellite-dish"
+     },
+     {
+      "title": "Satellite",
+      "body": "A relay in orbit.",
+      "icon": "satellite"
+     }
+    ]
+   }
+  },
+  {
+   "kit": "hex-hub",
+   "data": {
+    "title": "Four *chapters*",
+    "sections": [
+     {
+      "title": "Opportunity",
+      "icon": "lightbulb",
+      "anchor": "s1"
+     },
+     {
+      "title": "Market",
+      "icon": "chart-pie"
+     },
+     {
+      "title": "Solution",
+      "icon": "puzzle"
+     },
+     {
+      "title": "Model",
+      "icon": "layers"
+     },
+     {
+      "title": "Team",
+      "icon": "users"
+     }
+    ]
+   }
+  },
+  {
+   "kit": "section-zoom",
+   "anchor": "s1",
+   "data": {
+    "title": "Opportunity",
+    "icon": "lightbulb",
+    "sub": "Why now"
+   }
+  },
+  {
+   "kit": "icon-circles",
+   "data": {
+    "kicker": "02 — Market",
+    "title": "Three *audiences*",
+    "items": [
+     {
+      "icon": "school",
+      "title": "Students",
+      "body": "1.2M learners"
+     },
+     {
+      "icon": "briefcase",
+      "title": "Teachers",
+      "body": "40k schools"
+     },
+     {
+      "icon": "building",
+      "title": "Institutes",
+      "body": "900 campuses"
+     }
+    ]
+   }
+  },
+  {
+   "kit": "diamond-trio",
+   "data": {
+    "kicker": "03 — Solution",
+    "title": "One platform, *three* parts",
+    "items": [
+     {
+      "title": "Learn",
+      "body": "Short lessons",
+      "icon": "book-open"
+     },
+     {
+      "title": "Practice",
+      "body": "Daily quizzes",
+      "icon": "pencil"
+     },
+     {
+      "title": "Prove",
+      "body": "Certificates",
+      "icon": "award"
+     }
+    ]
+   }
+  },
+  {
+   "kit": "numbered-steps",
+   "data": {
+    "kicker": "04 — Model",
+    "title": "How it *works*",
+    "steps": [
+     {
+      "title": "Sign up",
+      "body": "Free for students"
+     },
+     {
+      "title": "Pick a track",
+      "body": "Six tracks to choose from"
+     },
+     {
+      "title": "Earn",
+      "body": "Certificates employers trust"
+     }
+    ]
+   }
+  },
+  {
+   "kit": "hex-collage",
+   "data": {
+    "images": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f",
+     "g"
+    ],
+    "kicker": "Conclusion",
+    "title": "Seven *postcards*",
+    "body": "One country, seven very different pictures."
+   }
+  },
+  {
+   "kit": "pocket-cards",
+   "data": {
+    "title": "Group members",
+    "members": [
+     {
+      "name": "Ayesha",
+      "sub": "Roll 01"
+     },
+     {
+      "name": "Bilal",
+      "sub": "Roll 02"
+     },
+     {
+      "name": "Hira",
+      "sub": "Roll 03"
+     },
+     {
+      "name": "Omar",
+      "sub": "Roll 04"
+     },
+     {
+      "name": "Sana",
+      "sub": "Roll 05"
+     },
+     {
+      "name": "Zain",
+      "sub": "Roll 06"
+     }
+    ]
+   },
+   "variant": "batch"
+  },
+  {
+   "kit": "portrait-circles",
+   "data": {
+    "title": "Our *team*",
+    "members": [
+     {
+      "name": "Ali Raza",
+      "role": "Lead"
+     },
+     {
+      "name": "Fatima Noor",
+      "role": "Research"
+     },
+     {
+      "name": "Hamza Khan",
+      "role": "Design"
+     },
+     {
+      "name": "Ayesha Siddiqui",
+      "role": "Speaker"
+     },
+     {
+      "name": "Sana Ali",
+      "role": "Data"
+     }
+    ]
+   }
+  },
+  {
+   "kit": "credits-roll",
+   "data": {
+    "title": "The end",
+    "sub": "Made with SlideReel",
+    "lines": [
+     "Ayesha",
+     "Bilal",
+     "Hira",
+     "Omar"
+    ]
+   }
+  }
+ ],
+ "ambient": "orbs"
+}

@@ -1,0 +1,289 @@
+---
+name: slidereel
+description: Design and build cinematic, Morph-animated PowerPoint (.pptx) decks where every slide is a keyframe. Decks are assembled from a Scene Library of tested multi-layer kits (curtain reveals, knockout fly-throughs, tab navigation, part wheels, ring dials, zoom hubs, member pocket cards, Swiss block reflows, orbiting 3D models), chained in a style family over a moving ambient scene layer, with colours and fonts (any Google Font) designed from the topic. Runs a short intake (topic, theme, images, exact slide count, members), proposes topic-specific themes, writes a JSON plan with the exact slide count, builds it in one command, checks motion, overflow and contrast, and ships the deck plus its fonts. Use it whenever someone wants a presentation, slides or a PPT that should look animated, cinematic, premium or "morph style" — class and university projects, group presentations with member slides, pitch decks, product or 3D showcases — or wants a dull deck redesigned, even if they never say "morph".
+---
+
+# SlideReel: cinematic Morph decks for PowerPoint
+
+This skill produces a real, editable `.pptx`. Almost all the motion comes from PowerPoint's
+**Morph** transition: the same named objects sit on consecutive slides in different states,
+and PowerPoint animates between them.
+
+**Decks are assembled from kits, not invented slide by slide.** Motion invented blind in code
+tends to be trivial (a circle drifting a few pixels). Motion from tested designs is rich: several
+layers, real travel, visible navigation. So:
+- **~90 % of slides come from the Scene Library** (`kits/`, catalog in `references/kits.md`).
+  These are multi-keyframe scenes rebuilt from real decks that worked, chained in a **style
+  family** (`DESIGN.md`).
+- **1–2 signature moments** per deck are custom-designed for the topic (`ideation.md`,
+  `craft.md`).
+- **Variety comes from** family × kit variants × theme × images × signature, plus rotation
+  across decks (`ideas_used.json`). It does not come from reinventing motion.
+
+Read `DESIGN.md` once per deck: the design language, the six families, and what looks cheap.
+
+Morph plays in PowerPoint 365 / 2019+ / web / Mac 16.x. Google Slides and LibreOffice show
+fades. Tell the user this once.
+
+## The job, step by step
+
+Work through these steps in order. Steps 1–4 are short conversations. They matter because a
+wrong theme, a wrong slide count or a wrong concept costs a full rebuild.
+
+### 0. Setup (silent)
+```bash
+SK=<this skill's folder>
+python3 -c "import pptx, cv2, PIL, fontTools, cairosvg" 2>/dev/null || \
+  pip install python-pptx opencv-python-headless pillow fonttools cairosvg skia-pathops --break-system-packages -q
+python3 $SK/scripts/fonts.py install                                 # bundled fonts for previews/measuring
+# designed fonts are downloaded on first use (raw.githubusercontent.com/google/fonts, npm fallback)
+# previews need LibreOffice (soffice) + pdftoppm; if missing, skip render.py and rely on check_deck
+mkdir -p work && cd work                                             # everything for this deck lives here
+```
+Each deck is described by `work/deck_plan.json` and built by `build_from_plan.py`. Keep the
+plan: revisions, image swaps and slide-count changes then need only one re-run.
+
+### 1. Intake: one round of questions
+Collect what you need in a single round. Use a multiple-choice question tool if one is
+available, otherwise one short message. Anything the user already said counts as answered, so
+skip it.
+
+1. **Topic and content.** Title, the points to cover, audience, language. Notes, a document or an
+   old deck are welcome as input.
+2. **Theme.** "I have one" (they describe it or give brand colours/logo/template) **or** "suggest
+   options". Default: suggest.
+3. **Images.**
+   - none (typography and shapes only)
+   - you find them online
+   - you generate them
+   - I'll provide them (send me prompts)
+
+   Default: find online, and generate whatever can't be found.
+4. **Exact slide count.** E.g. 20, 30, 35. Default: 15–20, chosen to fit the content.
+5. **Group members / presenters.** Names in order (+ roll numbers, roles, supervisor if any), or
+   "none".
+   - If the topic is an object (a product, device, vehicle, building, animal, organ, artefact), also
+     ask: **3D model?** "I have a .glb" / "find one" / "no". See `references/models3d.md`.
+6. Optional extras: institution/course, presenter line, date, logo, must-have slides (Q&A,
+   references, Bismillah opening).
+
+If nobody can answer (an unattended run), use the defaults and write the assumptions at the top
+of your reply. Save the answers to `work/brief.json` so later steps and revisions can read them.
+
+### 2. Theme: design four, don't pick four
+Read `references/themes.md` now.
+- **User has a theme:** map it with `make_theme("custom", bg=…, accent=<brand>, head=…, body=…)`.
+  If they have brand fonts that are Google Fonts, use them. Keep the canvas/type rules from
+  `references/style_guide.md`.
+- **User wants suggestions (default):** *design* 4 themes for this topic:
+  1. list 6–8 **worlds** of the topic (place · light · material);
+  2. choose 4 far-apart worlds. Each gives a canvas (`bg`), an accent taken from one **object** in
+     that world, a **designed type system** (how that world *writes*: head, body, mono, plus an
+     Arabic face if needed; read `references/typography.md`, ideas from `typeset.py suggest`) and
+     an image treatment;
+  3. run `theme_board.py`: it renders the options with the user's real title and **prints WARN if
+     options are too similar** (fix them) or reuse a colour from earlier decks (`--history`);
+  4. ask yourself "would these four fit any other topic?" If yes, redo them.
+  ```bash
+  python3 $SK/scripts/theme_board.py work/themes --title "<title>" --sub "<one line>" --kicker "<course>" \
+    --history work/ideas_used.json \
+    --theme "custom:bg=#070B16:accent=#5BE3FF:head=Michroma:body=IBM Plex Sans:mono=Space Mono:track=4|Fibre at Night|why this world fits" \
+    --theme "custom:bg=#EADFCB:accent=#B4532A:head=Fraunces@600:body=Figtree:mono=DM Mono|Copper & Blueprint|…" …
+  ```
+  Send `Theme_Options.png` with one line per option naming its *world* and why it suits the talk,
+  then **wait for the choice** (mixing "1's canvas + 3's type" is fine).
+- **Options must genuinely differ:** at least one dark and one light, 4 different headline
+  families from at least 2 categories, and one heavy poster voice (unless the topic is solemn).
+- **Type is designed, never preset:** any of the 214 Google families in the catalog, fetched on
+  demand (`typeset.py`). Don't reuse this user's recent headline fonts. The `pair=`/`voice=`
+  presets are offline fallbacks only; `theme_board` warns when they are used.
+
+### 3. Family + outline
+1. Write the 5-line **Creative Brief** (`ideation.md` §1: truth, tension, feeling, audience, the
+   theme's world).
+2. Choose a **style family** from `DESIGN.md` that fits the mood. Don't reuse the family of the
+   user's previous deck (see `ideas_used.json`).
+3. Split the content into the family's shape. For example, atlas = 4–7 parallel topics (tabs),
+   heritage = 3–6 parts, zoom-map = 2–4 chapters.
+4. Pick the **1–2 signature moments**: where the topic deserves its own scene. Use the hero object
+   and Verb Rule from `ideation.md` for these only.
+5. Show the user, in a few lines, the family, the outline and the signature idea. Proceed unless
+   they object.
+
+### 4. Kit plan (exact slide count)
+```bash
+python3 $SK/scripts/plan_deck.py families            # moods + kit chains
+python3 $SK/scripts/plan_deck.py list                # every kit: data fields, variants, slide maths
+python3 $SK/scripts/plan_deck.py suggest --slides <N> --family <f> --members <k> \
+        --history work/ideas_used.json --out work/deck_plan.json
+```
+`suggest` writes a skeleton whose slide total is **exactly N**. It grows or shrinks item counts,
+adds pool kits, and inserts a `custom` beat for any remainder. Then edit `work/deck_plan.json`:
+- Fill every `data` field with the real content (short titles, ≤ 2 sentences per body), icons,
+  image slot ids and `anchor`s for clickable hubs.
+- Swap kits or variants if the content fits another kit better. Never put the same kit twice in
+  a row. Keep **one** navigation backbone (tabs, wheel, dial or hub).
+- Replace `custom` beats with your signature scene file (`references/kits.md` → Custom scenes).
+- `python3 $SK/scripts/build_from_plan.py work/deck_plan.json --count` prints slides per scene;
+  repeat until it says OK.
+- Members: `pocket-cards` (each/batch) or `portrait-circles`, or a custom design per
+  `references/members.md`.
+- **Scene layer:** keep or change the suggested `"ambient"` set (orbs, slashes, orbit, spotlight,
+  blocks, lines, rings). It keeps the background moving through every cut. Use `none` only for
+  photo-wall decks.
+- **Speaker notes:** add `"notes"` to every content scene, as one string or one per keyframe.
+  `check_deck` counts the slides without notes.
+- **3D:** for the `object` family, or any object topic, put the hero in a `model-orbit` scene.
+  Camera rules are in `references/models3d.md`.
+
+### 5. Images (per the intake answer)
+Read `references/images.md`. Declare every image as a slot in the plan's `images.slots` (id,
+subject, aspect, slide, use, focus). `build_from_plan.py` writes `IMAGE_PLAN.md` and uses
+placeholders or theme textures for anything missing.
+- **find online:** search for each slot, download the image as `work/images/<slot>.<ext>`, and
+  verify it shows what the slide says.
+- **generate:** use the image tool with the slot prompts, in one consistent style, hero image first.
+- **user provides:** send `IMAGE_PLAN.md`. It holds copy-paste prompts for ChatGPT/Gemini and the
+  exact file names. Build with placeholders meanwhile. When the files arrive, copy them in and
+  re-run `build_from_plan.py`.
+- **none:** typography, shapes, icons (`find_icons`) and `backgrounds.py` textures only.
+
+Mixing approaches is fine. `plan.report()` lists missing and low-resolution images.
+
+### 6. Build
+```bash
+python3 $SK/scripts/build_from_plan.py work/deck_plan.json     # builds work/deck.pptx and runs check_deck
+```
+Custom (signature) scenes are small Python functions using morphkit and `ctx` (see
+`references/kits.md`). Read `references/morph_craft.md` before writing one. For those scenes only:
+- All text goes through `headline`, `display`, `label`, `body` and `big_number`, which auto-fit
+  to the real fonts.
+- Use the same `!!names` in the same draw order on every keyframe.
+- Give the hero material and light with `craft.py`, in one light direction.
+- Proven techniques are in `references/recipes.md` (R1–R30).
+
+Revisions (text, image swaps, slide count, theme) are edits to the plan and one re-run.
+
+### 7. QA (fix everything you find, then re-run)
+```bash
+python3 $SK/scripts/check_deck.py work/deck.pptx --expect <N>   # 0 errors; read every WARN
+python3 $SK/scripts/render.py work/deck.pptx work/prev          # then LOOK at contact.png + key slides
+```
+`check_deck` reports:
+- unpaired or default names
+- text that overflows or overlaps (measured with the real fonts)
+- repeated mechanics
+- a wrong slide count
+- **weak motion**: a transition whose biggest change is under 60 px. Rebuild that part from a kit
+  or give it real travel.
+- **sparse slides**: under 4 visible objects. That is fine for a poster beat but flat for content.
+- **3D**: more than one model, renamed models, flat camera moves (< 1.5× size and < 30° orbit) and
+  jumps over 90°
+- **parked bloat**: more than 60 off-canvas objects on a slide
+- **speaker notes**: how many slides have none
+
+Then run the **Art-director review** (`ideation.md` §10: squint test, 3-second test, remove-one, scale contrast, material & light, verb check, rhythm, match cuts, consistency, restraint) on the contact sheet and 3 key slides, and fix what fails. LibreOffice previews can't show glass,
+picture-filled text or real Morph motion. PowerPoint will look better, never worse.
+
+### 8. Deliver
+```bash
+python3 $SK/scripts/fonts.py pack work/deck.pptx work/Fonts.zip   # only the fonts this deck uses (bundled + downloaded)
+```
+Send:
+- the `.pptx`
+- `Fonts.zip`
+- `IMAGE_PLAN.md`, if any placeholders remain
+- optionally `contact.png`
+
+In the message:
+- install the fonts first, then open the deck
+- present with F5; click the navigation elements
+- Morph needs PowerPoint 365/2019+
+- which images were found, generated or are still needed
+- the deck's concept, in one line
+
+Finally, record what was used so the next deck differs (family, kits, variants, theme colours):
+```bash
+python3 $SK/scripts/plan_deck.py record work/deck_plan.json --history work/ideas_used.json
+```
+Also add the signature idea to it by hand (`"signatures": [...]`). `theme_board.py --history`
+and `plan_deck.py suggest --history` read this file.
+
+## Design DNA (details: `references/style_guide.md`)
+- Every slide is a keyframe. Things move, grow, rotate, recolour and reveal; they don't just
+  appear. New content enters from off-canvas.
+- One focal point per keyframe. Short headlines (≤ 6 words); never bullet walls.
+- Canvas = a near-black or near-white *tinted toward the topic's world* (chroma ≤ ~8 %), **one**
+  accent taken from an object in that world, used on < 5 % of the slide. Hairlines instead of glows.
+- Type does the heavy lifting: a refined or a bold voice, used consistently. Mono labels.
+  Big numbers.
+- 1920×1080 canvas, 112 px margins, 12-column grid. Brand label top-left, navigation bottom-right.
+- Timing: 1.2–1.6 s for content, 2.5–3 s for camera moves. Only Morph and Fade. No bounces or spins.
+
+## Morph rules that never break
+- **Same object = same name** on both slides, prefixed `!!`. Names are unique per slide; no
+  default names.
+- **Same kind** of object on both sides (picture↔picture, shape↔shape, text↔text). Otherwise it
+  crossfades.
+- **Hidden ≠ deleted.** To fly something in, park it off-canvas (`OFF_L/R/T/B`) or at `alpha=0`
+  on the previous slide.
+- Draw **every** element of a scene on every keyframe, **in the same order**.
+- Rotation pivots on the shape centre. For dials, needles and orbits, rotate a `group()` whose box
+  is centred on the pivot.
+- Text that changes in a same-named box crossfades. Use `option="byWord"/"byChar"` for word motion.
+- Pass-through keyframes get `advance_after=0` (or `auto=[k]` in `scene`).
+- Dim text with `mix()` colours, not transparency. Use `alpha=0` only for fully hidden states.
+- Keep slides light: ~60 shapes, ~90 counting parked ones. Drop parked elements that neither
+  neighbouring keyframe needs. Images ≤ 2560 px (`prepare()` handles this).
+
+## morphkit cheat sheet (`scripts/`, coordinates in px on 1920×1080, sizes in pt)
+| call | purpose |
+|---|---|
+| `T = make_theme("custom", bg="#…", accent="#…", head="Fraunces@600", body="Figtree", mono="DM Mono")` · `new_deck(T)` | topic-designed theme: colours derived, any Google font fetched + named (`typeset.py`) |
+| `typeset.py suggest --mood "…" / search / info / fetch` | type ideas from the 214-family catalog, downloads |
+| `light_pool / lit_sphere / slab / rim_line / floor_shadow / atmosphere` (`craft.py`) | light, depth and material for the hero |
+| `scene(prs, n, draw, dur, bg, first, durations, auto=[k], tag="…")` | n keyframes; `draw(slide, k)` |
+| `blank_slide(prs, bg)` · `set_morph(s, dur, option, advance_after)` · `set_fade` | slides & transitions |
+| `headline / display / label / body / big_number (s, name, text, x,y,w,h, T, …)` | **all text** — voice-aware, auto-fit; `*word*` = accent |
+| `card / hairline / pill (s, name, …, T)` | surfaces, rules, buttons |
+| `add_shape(s, name, kind, x,y,w,h, fill, line, radius, glow, shadow, rot)` | rect, round, pill, circle, hex, arc, donut… |
+| `add_path / add_line / annular_sector / panel_pts / add_panel / add_rings / orbit_point` | freeforms, rings, morphable panels, orbits |
+| `add_image(s, name, path, x,y,w,h, mask, focus, radius, alpha)` | photos, cover-cropped |
+| `add_image_shape / picture_fill / add_image_path` | photo inside any shape or freeform |
+| `add_knockout(s, name, "WORD", size, fill, zoom, zoom_letter, alpha)` | word cut out of a layer over a photo |
+| `add_glass(...)` + `set_bg_image(slide, blurred)` | frosted glass (`useBgFill`) |
+| `group(s, name, shapes)` + `.rotation` · `link_to_slide` · `add_button` · `add_waterfall` · `notes` | systems, navigation, reveals |
+| `add_icon(s, name, icon, x, y, size, color)` · `find_icons("query")` | 2,000+ Lucide line icons as SVG |
+| `ImagePlan`, `prepare`, `grade`, `placeholder`, `avatar_png` (`images.py`) | image workflow |
+| `glow_bg`, `paper_bg`, `blurred`, `parallax_layers`, `logo_png` (`backgrounds.py`) | textures, glass sources, placeholders |
+| `fonts.py install / pack / list` · `theme_board.py` · `check_deck.py` · `render.py` | fonts, theme options, QA, previews |
+| `plan_deck.py list/families/suggest/record` · `build_from_plan.py plan.json [--count]` | Scene Library: plan → deck |
+| `ambient.apply(prs, "orbs", modes, T)` (plan key `"ambient"`) | deck-wide scene layer behind every slide |
+| `add_model3d(s, "!!model", glb, x, y, w, h, rotx, roty, rotz)` · `model3d.py samples/fetch/info/preview` | native 3D model that morphs (orbit/tilt/zoom) |
+| `kits.Ctx` / `run_kit(ctx, name, data, variant)` | use kits inside a hand-written build script |
+
+Fills: `"#hex"`, `("#hex", alpha)`, `{"linear": deg, "stops": [(pos, "#hex", alpha?)…]}`,
+`{"radial": True, …}`, `None`. Lines: `None | "#hex" | ("#hex", width_px, alpha)`.
+
+## Reference map: read what the current step needs
+| file | read when |
+|---|---|
+| `DESIGN.md` | every deck: design language, style families, what looks cheap |
+| `references/kits.md` | step 4: kit catalog, data fields, plan example, custom scenes, adding new kits |
+| `references/morph_craft.md` | before any custom scene, or when a transition looks wrong: object roles, visible-motion thresholds, staggering, rhythm, opacity layers, contrast, narrative structures |
+| `references/style_worlds.md` | step 2 and step 4: 51 visual worlds (mood, palette seed, signature gesture, matching ambient set) |
+| `references/models3d.md` | when the topic is an object or the user has a .glb: sourcing, licences, camera language |
+| `references/ideation.md` | step 3 (creative brief) and for the 1–2 signature scenes: hero object, verb rule, cinematic grammar, art-director review |
+| `references/craft.md` | while building: depth planes, light kit, material, composition, motion polish |
+| `references/themes.md` | step 2: how to design 4 topic-specific themes (worlds → canvas/accent/type) |
+| `references/typography.md` | step 2: how a world writes → choosing and pairing fonts, weights, Arabic/Urdu faces |
+| `references/style_guide.md` | before the first build: type, colour, grid, "what looks dated" |
+| `references/images.md` | step 5: sourcing order, prompts, placement layouts |
+| `references/members.md` | when there is a members/presenters slide |
+| `references/recipes.md` | when you need proven code for a technique (R1–R30) |
+| `examples/plans/*.json` · `examples/python/*.py` | ready plans to build or adapt, and low-level demo scripts. **Study the mechanics; never copy their concepts or text into a user's deck** |
+
+## Turning an existing deck into this style
+Extract the text (python-pptx or the pptx skill) and treat it as the content for the intake.
+Keep the user's facts, charts (native `add_chart`, named `!!chart`) and member list. Then run
+steps 2–8. Build fresh; don't restyle the old file in place.

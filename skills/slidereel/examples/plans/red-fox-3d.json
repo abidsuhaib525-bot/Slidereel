@@ -1,0 +1,86 @@
+{
+ "title": "The Red Fox",
+ "brand": "Wildlife Notes",
+ "out": "work/Red_Fox_3D.pptx",
+ "expect": 7,
+ "family": "object",
+ "ambient": {
+  "set": "orbs",
+  "strength": 1.1
+ },
+ "theme": {
+  "base": "custom",
+  "bg": "#0E120D",
+  "accent": "#E46A2E",
+  "head": "Fraunces@700",
+  "body": "Figtree",
+  "mono": "DM Mono"
+ },
+ "scenes": [
+  {
+   "kit": "model-orbit",
+   "variant": "cinematic",
+   "data": {
+    "model": "Fox",
+    "character": true,
+    "kicker": "Field guide · Vulpes vulpes",
+    "title": "The *Red Fox*",
+    "sub": "The wild survivor of almost every landscape",
+    "shots": [
+     {
+      "kicker": "01 — Range",
+      "title": "Everywhere, *quietly*",
+      "body": "Native across the Northern Hemisphere, from Arctic tundra to North African desert — and in our cities."
+     },
+     {
+      "kicker": "02 — Senses",
+      "title": "Hears dinner *under snow*",
+      "body": "Sharp, swivelling ears pick up the faint rustle of a mouse beneath the snow."
+     },
+     {
+      "kicker": "03 — The pounce",
+      "title": "A leap with a *compass*",
+      "body": "Foxes hunting mice leap high and dive in. Studies suggest they may aim using Earth's magnetic field."
+     }
+    ]
+   },
+   "notes": [
+    "Open on the fox. One sentence: it lives almost everywhere, yet we rarely notice it.",
+    "Range: show how adaptable it is — tundra, desert, forest, city.",
+    "Senses: the ears do the hunting before the legs do.",
+    "The pounce: the 'compass' idea is a research hypothesis — present it as a fascinating maybe."
+   ]
+  },
+  {
+   "kit": "block-reflow",
+   "variant": "bauhaus",
+   "data": {
+    "statements": [
+     {
+      "number": "50 km/h",
+      "kicker": "Speed",
+      "title": "Built for *bursts*",
+      "body": "A sprint fast enough to outrun most of its prey."
+     },
+     {
+      "number": "4–6",
+      "kicker": "Family",
+      "title": "Cubs per *litter*",
+      "body": "Born in spring, raised by both parents in an earth den."
+     },
+     {
+      "number": "?",
+      "kicker": "Your turn",
+      "title": "Thank *you*",
+      "body": "Questions about the red fox?"
+     }
+    ]
+   },
+   "notes": [
+    "Speed: short bursts, not marathons.",
+    "Family: both parents feed the cubs.",
+    "Close and invite questions."
+   ]
+  }
+ ]
+}

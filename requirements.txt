@@ -1,0 +1,10 @@
+# SlideReel runtime dependencies (Python 3.10+)
+python-pptx>=1.0
+lxml>=5.0
+numpy>=1.26
+opencv-python-headless>=4.8
+Pillow>=10.0
+fonttools>=4.47
+# optional but recommended
+skia-pathops>=0.8      # clean knockout-word outlines
+cairosvg>=2.7          # PNG fallback for icons (needs the cairo library; skipped gracefully without it)

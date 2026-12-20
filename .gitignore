@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+work/
+out/
+*.pptx
+!skills/slidereel/assets/**/*.pptx
+Fonts*.zip
+*.skill
+dist/
+.DS_Store
+Thumbs.db
