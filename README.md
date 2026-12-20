@@ -11,6 +11,7 @@ editable `.pptx` where every slide is a keyframe and PowerPoint's Morph transiti
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![PowerPoint 365 / 2019+](https://img.shields.io/badge/PowerPoint-365%20%7C%202019%2B-c43e1c)
+[![Contact](https://img.shields.io/badge/Contact-abidsuhaib525%40gmail.com-ea4335?logo=gmail&logoColor=white)](mailto:abidsuhaib525@gmail.com)
 
 <img src="docs/images/hero.jpg" alt="SlideReel slides: a Coffee title, a ring dial, a 3D fox, a section zoom" width="860">
 
@@ -187,6 +188,18 @@ skills/slidereel/        the skill (this is what gets installed)
 tests/                   pytest suite (runs in CI on Windows, macOS, Linux)
 install.sh / install.ps1 one-line installers
 ```
+
+## Work with me
+
+I build custom agent skills and AI-powered presentation workflows. Get in touch if you want to:
+
+- **use SlideReel in your product, team or classroom**, with your brand, templates or kits;
+- **get a custom skill built** for Claude Code, Claude.ai or another agent, whether for presentations, documents or your own workflow;
+- **collaborate** on new scene kits or other open-source skills.
+
+📧 **[abidsuhaib525@gmail.com](mailto:abidsuhaib525@gmail.com)** · GitHub: [@abidsuhaib525-bot](https://github.com/abidsuhaib525-bot)
+
+For bugs and feature ideas, please open an [issue](https://github.com/abidsuhaib525-bot/Slidereel/issues) so that everyone can follow them.
 
 ## Credits
 
