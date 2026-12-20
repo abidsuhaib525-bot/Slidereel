@@ -371,6 +371,9 @@ def info(path):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(errors="replace")
     a = sys.argv[1:]
     if not a or a[0] == "samples":
         for k, (d, lic) in SAMPLES.items():

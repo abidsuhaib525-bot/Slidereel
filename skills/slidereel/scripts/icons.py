@@ -22,13 +22,13 @@ ICON_DIR = os.path.normpath(os.path.join(HERE, "..", "assets", "icons"))
 
 @functools.lru_cache(maxsize=1)
 def _nodes():
-    with open(os.path.join(ICON_DIR, "icon-nodes.json")) as f:
+    with open(os.path.join(ICON_DIR, "icon-nodes.json"), encoding="utf-8") as f:
         return json.load(f)
 
 
 @functools.lru_cache(maxsize=1)
 def _tags():
-    with open(os.path.join(ICON_DIR, "tags.json")) as f:
+    with open(os.path.join(ICON_DIR, "tags.json"), encoding="utf-8") as f:
         return json.load(f)
 
 

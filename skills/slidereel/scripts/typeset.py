@@ -55,7 +55,7 @@ _CAT = None
 def catalog():
     global _CAT
     if _CAT is None:
-        _CAT = {f["family"]: f for f in json.load(open(CATALOG_PATH))}
+        _CAT = {f["family"]: f for f in json.load(open(CATALOG_PATH, encoding="utf-8"))}
     return _CAT
 
 
@@ -465,7 +465,7 @@ def main():
         hist = None
         if "--history" in rest:
             p = rest[rest.index("--history") + 1]
-            hist = json.load(open(p)) if os.path.exists(p) else None
+            hist = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
         script = rest[rest.index("--script") + 1] if "--script" in rest else None
         for i, (h, b, m) in enumerate(suggest(mood, hist, script=script), 1):
             eh = entry(h)
@@ -478,4 +478,7 @@ def main():
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(errors="replace")
     main()

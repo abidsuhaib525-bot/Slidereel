@@ -7,7 +7,7 @@ from helpers import PLANS, build, check
 
 
 def test_showcase_plan_offline(workdir):
-    plan = json.load(open(os.path.join(PLANS, "kit-showcase.json")))
+    plan = json.load(open(os.path.join(PLANS, "kit-showcase.json"), encoding="utf-8"))
     out = str(workdir / "s.pptx")
     build(plan, out)
     errors, warns, text = check(out)
@@ -17,7 +17,7 @@ def test_showcase_plan_offline(workdir):
 @pytest.mark.network
 @pytest.mark.parametrize("name", ["coffee", "red-fox-3d"])
 def test_example_plans(name, workdir):
-    plan = json.load(open(os.path.join(PLANS, name + ".json")))
+    plan = json.load(open(os.path.join(PLANS, name + ".json"), encoding="utf-8"))
     out = str(workdir / "e.pptx")
     build(plan, out)
     errors, warns, text = check(out, expect=plan["expect"])

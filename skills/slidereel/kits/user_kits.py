@@ -713,7 +713,8 @@ def portrait_circles(ctx, d, variant):
     for i, m in enumerate(mem):
         p = ctx.img(m.get("photo"))
         if not p:
-            p = avatar_png(os.path.join(ctx.workdir, "_tex", f"av_{i}_{re.sub(r'\W', '', m['name'])[:10]}.png"),
+            key = re.sub(r"\W", "", m["name"])[:10]
+            p = avatar_png(os.path.join(ctx.workdir, "_tex", f"av_{i}_{key}.png"),
                            m["name"], ctx.T, filled=(i == 0))
         pics.append(p)
     D = 220 if n <= 5 else 180

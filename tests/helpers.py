@@ -31,4 +31,4 @@ def build(plan, out):
 
 
 def showcase_scenes():
-    return json.load(open(os.path.join(PLANS, "kit-showcase.json")))["scenes"]
+    return json.load(open(os.path.join(PLANS, "kit-showcase.json"), encoding="utf-8"))["scenes"]

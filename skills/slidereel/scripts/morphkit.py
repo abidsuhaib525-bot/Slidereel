@@ -29,9 +29,19 @@ Everything returns the python-pptx shape so you can tweak further.
 """
 from __future__ import annotations
 
+import sys
 import copy
 import os
 from typing import Callable, Iterable, Sequence
+
+# Windows consoles/pipes default to cp1252: never crash on "→", "—" or Arabic in log lines.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(errors="replace")
+        except Exception:
+            pass
+
 
 from lxml import etree
 from pptx import Presentation

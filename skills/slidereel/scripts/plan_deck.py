@@ -115,7 +115,7 @@ AMBIENT = {"heritage": ["spotlight", "orbs"], "showcase": ["slashes", "blocks"],
 def load_history(path):
     if path and os.path.exists(path):
         try:
-            return json.load(open(path))
+            return json.load(open(path, encoding="utf-8"))
         except Exception:
             pass
     return {}
@@ -297,10 +297,10 @@ def main():
             plan["scenes"].append(entry)
         print(f"TOTAL {run} (asked {a.slides})")
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-        json.dump(plan, open(a.out, "w"), indent=2, ensure_ascii=False)
+        json.dump(plan, open(a.out, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
         print("skeleton ->", a.out, "  (fill every data field; keep the item counts or re-run --count)")
     elif a.cmd == "record":
-        plan = json.load(open(a.plan))
+        plan = json.load(open(a.plan, encoding="utf-8"))
         h = load_history(a.history)
         h.setdefault("families", []).append(plan.get("family", "custom"))
         amb = plan.get("ambient")
@@ -315,11 +315,14 @@ def main():
             h.setdefault("accents", []).append(th["accent"])
         if th.get("bg"):
             h.setdefault("canvases", []).append(th["bg"])
-        json.dump(h, open(a.history, "w"), indent=2, ensure_ascii=False)
+        json.dump(h, open(a.history, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
         print("recorded in", a.history)
     else:
         ap.print_help()
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(errors="replace")
     main()

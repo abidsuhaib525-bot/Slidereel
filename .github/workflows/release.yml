@@ -1,6 +1,10 @@
 name: Release
+# A release is made automatically when CHANGELOG.md gets a new "## x.y.z" heading on main
+# (or when a v* tag is pushed by hand). The tag v<x.y.z> is created by this workflow.
 on:
   push:
+    branches: [main]
+    paths: ["CHANGELOG.md"]
     tags: ["v*"]
 permissions:
   contents: write
@@ -9,7 +13,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Work out the version
+        id: ver
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+          else
+            TAG="v$(grep -m1 -oP '^## \K[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md)"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF" != refs/tags/* ]] && git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "$TAG already released"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+          # release notes = this version's CHANGELOG section
+          awk -v v="${TAG#v}" '$0 ~ "^## "v {f=1; next} /^## / && f {exit} f' CHANGELOG.md > notes.md
       - name: Build skill archives
+        if: steps.ver.outputs.skip == 'false'
         run: |
           mkdir dist
           cd skills
@@ -18,6 +41,9 @@ jobs:
           cd ..
           sha256sum dist/* > dist/SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
+        if: steps.ver.outputs.skip == 'false'
         with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: SlideReel ${{ steps.ver.outputs.tag }}
+          body_path: notes.md
           files: dist/*
-          generate_release_notes: true

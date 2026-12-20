@@ -400,5 +400,8 @@ def main(path, verbose=False, expect=None):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(errors="replace")
     exp = int(sys.argv[sys.argv.index("--expect") + 1]) if "--expect" in sys.argv else None
     sys.exit(main(sys.argv[1], "--verbose" in sys.argv, exp))

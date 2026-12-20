@@ -142,5 +142,5 @@ def build(plan, count_only=False):
 
 
 if __name__ == "__main__":
-    plan = json.load(open(sys.argv[1]))
+    plan = json.load(open(sys.argv[1], encoding="utf-8"))
     build(plan, count_only="--count" in sys.argv)

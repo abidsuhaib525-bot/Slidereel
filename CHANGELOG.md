@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (2026-12-20)
+
+- **Fix:** Python 3.10/3.11 SyntaxError (backslash inside an f-string in `portrait-circles`).
+- **Fix:** Windows reads every text/JSON file as UTF-8 (Arabic text, em dashes) and log output never crashes on cp1252 consoles.
+
 ## 1.0.0 (2026-12-20): first public release
 
 - **Scene Library:** 19 parametrised kits. 17 were rebuilt from the author's original decks; 2 adapted

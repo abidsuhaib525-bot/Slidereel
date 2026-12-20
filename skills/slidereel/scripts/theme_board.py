@@ -181,7 +181,7 @@ if __name__ == "__main__":
     hist = None
     if a.history and os.path.exists(a.history):
         import json
-        raw = json.load(open(a.history)) if a.history.endswith(".json") else {}
+        raw = json.load(open(a.history, encoding="utf-8")) if a.history.endswith(".json") else {}
         hist = {"accents": list(raw.get("accents", [])), "canvases": list(raw.get("canvases", [])),
                 "fonts": list(raw.get("fonts", []))}
         for x in raw.get("themes", []):      # older ideas_used.json format

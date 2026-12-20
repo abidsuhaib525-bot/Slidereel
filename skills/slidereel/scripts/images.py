@@ -268,7 +268,7 @@ class ImagePlan:
         return tuple(self.slots[sid]["focus"])
 
     def write(self, md_name="IMAGE_PLAN.md"):
-        with open(os.path.join(self.folder, "image_plan.json"), "w") as f:
+        with open(os.path.join(self.folder, "image_plan.json"), "w", encoding="utf-8") as f:
             json.dump(dict(topic=self.topic, style=self.style, slots=list(self.slots.values())), f, indent=2)
         L = [f"# Images for: {self.topic or 'your presentation'}", "",
              "Generate (ChatGPT / Gemini / Midjourney / any image tool) or find each image below,",
@@ -282,7 +282,7 @@ class ImagePlan:
                   f"**Or search Google Images for:** `{s['search']}` "
                   "(Tools → Usage rights → Creative Commons; pick ≥ 1920 px wide, no watermark)", ""]
         path = os.path.join(self.folder, md_name)
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8") as f:
             f.write("\n".join(L))
         return path
 
