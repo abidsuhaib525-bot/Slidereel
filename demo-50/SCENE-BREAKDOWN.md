@@ -1,62 +1,60 @@
-# Noor Digital Group — 50-slide demo VARIETY variant: scene-by-scene breakdown
+# Noor Digital Group — 48-slide demo VARIETY variant C: scene-by-scene breakdown
 
-This variant proves the new freshness system: **light ivory theme** (previous variant was dark navy),
-**split-welcome opener** (accent panel sweep instead of the diagonal word), journey timeline moved
-earlier, and two new divider kits (quote-focus, ticker-divider) inside the deck. 14 scenes,
-36 Morph transitions, Fade at every scene boundary, checker 0 errors / 0 warnings.
+Structural-variety proof: **no wheel, no tabs, no portrait circles, no ring dial** — the mechanisms
+the previous variants repeated are all absent. Curtain opener, violet theme, and three brand-new
+mechanisms (bento-grid, accordion, path-journey). 15 scenes, 33 Morph transitions, Fade at every
+scene boundary, checker 0 errors / 0 warnings.
 
 | # | Scene | Transition | What's on screen |
 |---|---|---|---|
-| 1 | **split-welcome** — New opener — panel sweep | Fade 0.8s | Accent panel parked off-left (build-up), ghost initial waiting |
-| 2 | **split-welcome** — New opener — panel sweep | Morph 1.6s | Panel sweeps in: 'NOOR GROUP' + 'Annual review & vision' |
-| 3 | **hero-tabs** — Who we are — tabs | Fade 0.8s | Hero: kicker + 'One group, three crafts' + sub |
-| 4 | **hero-tabs** — Who we are — tabs | Morph 1.8s | Tab 1 · The group — 'A group built on craft' |
-| 5 | **hero-tabs** — Who we are — tabs | Morph 1.3s | Tab 2 · The crafts — 'Brands people remember' |
-| 6 | **hero-tabs** — Who we are — tabs | Morph 1.3s | Tab 3 · The method — 'Small teams, senior hands' |
-| 7 | **hero-tabs** — Who we are — tabs | Morph 1.3s | Tab 4 · The road ahead — 'Global by design' |
-| 8 | **morph-timeline** — Journey 2019-2025 | Fade 0.8s | Headline + empty timeline (nothing lit yet) |
-| 9 | **morph-timeline** — Journey 2019-2025 | Morph 1.3s | 2019 · Founded |
-| 10 | **morph-timeline** — Journey 2019-2025 | Morph 1.3s | 2021 · First studio |
-| 11 | **morph-timeline** — Journey 2019-2025 | Morph 1.3s | 2023 · Motion lab opens |
-| 12 | **morph-timeline** — Journey 2019-2025 | Morph 1.3s | 2025 · One group (walker at the end) |
-| 13 | **quote-focus** — Client voices (new) | Fade 0.8s | Quote 1 — 'Noor rebuilt our brand and our confidence.' (Ayesha) |
-| 14 | **quote-focus** — Client voices (new) | Morph 1.6s | Quote 2 — 'The rare studio that argues with you, kindly.' (Omar) |
-| 15 | **camera-tour** — Studio tour (Prezi-style) | Fade 0.8s | Full campus canvas overview + title |
-| 16 | **camera-tour** — Studio tour (Prezi-style) | Morph 1.6s | Stop 01 · Reception & gallery (zoom 1.6x) |
-| 17 | **camera-tour** — Studio tour (Prezi-style) | Morph 1.6s | Stop 02 · Design studio, sun close-up (2.6x, tilt -5deg) |
-| 18 | **camera-tour** — Studio tour (Prezi-style) | Morph 1.6s | Stop 03 · Motion lab, peak close-up (2.2x, tilt +6deg) |
-| 19 | **camera-tour** — Studio tour (Prezi-style) | Morph 1.6s | Zoom back out to the full canvas |
-| 20 | **part-wheel** — Services wheel | Fade 0.8s | Branding (wheel turns, photo swaps) |
-| 21 | **part-wheel** — Services wheel | Morph 1.8s | Digital products |
-| 22 | **part-wheel** — Services wheel | Morph 1.8s | Motion & film |
-| 23 | **part-wheel** — Services wheel | Morph 1.8s | Strategy |
-| 24 | **ticker-divider** — Section divider (new) | Fade 0.8s | 'The numbers' at rest — topics band parked |
-| 25 | **ticker-divider** — Section divider (new) | Morph 1.4s | Topic words drift sideways in the band |
-| 26 | **ring-dial** — The numbers | Fade 0.8s | 120+ projects shipped |
-| 27 | **ring-dial** — The numbers | Morph 1.6s | 46 retainer clients |
-| 28 | **ring-dial** — The numbers | Morph 1.6s | 12 countries |
-| 29 | **ring-dial** — The numbers | Morph 1.6s | 18 design awards |
-| 30 | **ring-dial** — The numbers | Morph 1.6s | 94% client retention |
-| 31 | **ring-dial** — The numbers | Morph 1.6s | 8 years young |
-| 32 | **spotlight-tour** — Craft areas spotlight | Fade 0.8s | Grey overview + title |
-| 33 | **spotlight-tour** — Craft areas spotlight | Morph 1.5s | Lens opens — Branding (left detail in colour) |
-| 34 | **spotlight-tour** — Craft areas spotlight | Morph 1.5s | Lens travels — Digital products (centre) |
-| 35 | **spotlight-tour** — Craft areas spotlight | Morph 1.5s | Lens travels — Motion & film (right detail) |
-| 36 | **spotlight-tour** — Craft areas spotlight | Morph 1.5s | Back to the grey overview |
-| 37 | **numbered-steps** — How we work | Fade 0.8s | Steps parked off-right, dim (build-up) |
-| 38 | **numbered-steps** — How we work | Morph 1.6s | Discover, Design, Deliver slide in, lit |
-| 39 | **portrait-circles** — The leads | Fade 0.8s | Portrait circles assemble |
-| 40 | **portrait-circles** — The leads | Morph 1.6s | Names + roles revealed under each circle |
-| 41 | **pocket-cards** — Group companies | Fade 0.8s | First company cards rise from pockets |
-| 42 | **pocket-cards** — Group companies | Morph 1.4s | Next cards rise |
-| 43 | **pocket-cards** — Group companies | Morph 1.2s | More cards join |
-| 44 | **pocket-cards** — Group companies | Morph 1.4s | All six companies on show |
-| 45 | **block-reflow** — Manifesto | Fade 0.8s | Statement 1 · 'Design is a promise kept daily' |
-| 46 | **block-reflow** — Manifesto | Morph 1.6s | Statement 2 · 'Motion carries meaning, not noise' |
-| 47 | **block-reflow** — Manifesto | Morph 1.6s | Statement 3 · 'Clarity beats cleverness' |
-| 48 | **block-reflow** — Manifesto | Morph 1.6s | Statement 4 · 'We ship, then we sharpen' |
-| 49 | **credits-roll** — Closing | Fade 0.8s | Credits just entering at the bottom edge |
-| 50 | **credits-roll** — Closing | Morph 2.4s | Rolls up to 'Thank you' + group line |
+| 1 | **curtain-ribbons** — Statement opener | Fade 0.8s | Ribbons closed (build-up) |
+| 2 | **curtain-ribbons** — Statement opener | Morph 2.0s | Ribbons open — 'Design, in motion' + subtitle |
+| 3 | **glass-pills** — Studio pills | Fade 0.8s | Pills assemble — overview settle |
+| 4 | **glass-pills** — Studio pills | Morph 1.6s | Focus — Who we are |
+| 5 | **glass-pills** — Studio pills | Morph 1.6s | Focus — What we make |
+| 6 | **glass-pills** — Studio pills | Morph 1.6s | Focus — Where we go next |
+| 7 | **slash-reveal** — Work divider | Fade 0.8s | First line parks in |
+| 8 | **slash-reveal** — Work divider | Morph 1.6s | 'Selected work / 2019 — today' revealed by the slash |
+| 9 | **bento-grid** — At a glance (new) | Fade 0.8s | Tile expands — 120+ Projects shipped |
+| 10 | **bento-grid** — At a glance (new) | Morph 1.5s | Tile expands — 46 Retainer clients |
+| 11 | **bento-grid** — At a glance (new) | Morph 1.5s | Tile expands — 12 Countries |
+| 12 | **bento-grid** — At a glance (new) | Morph 1.5s | Tile expands — 18 Design awards |
+| 13 | **bento-grid** — At a glance (new) | Morph 1.5s | Tile expands — 94% Retention |
+| 14 | **bento-grid** — At a glance (new) | Morph 1.5s | Tile expands — 8 yrs Senior-led |
+| 15 | **path-journey** — Road so far (new) | Fade 0.8s | Dot at start — 2019 Founded lights up |
+| 16 | **path-journey** — Road so far (new) | Morph 1.4s | 2020 First client |
+| 17 | **path-journey** — Road so far (new) | Morph 1.4s | 2021 First studio |
+| 18 | **path-journey** — Road so far (new) | Morph 1.4s | 2022 Digital opens |
+| 19 | **path-journey** — Road so far (new) | Morph 1.4s | 2023 Motion lab |
+| 20 | **path-journey** — Road so far (new) | Morph 1.4s | 2025 One group — dot reaches the end |
+| 21 | **quote-focus** — Client voices | Fade 0.8s | Quote 1 — Ayesha (CMO, FinEdge) |
+| 22 | **quote-focus** — Client voices | Morph 1.6s | Quote 2 — Omar (Founder, PakCart) |
+| 23 | **hex-collage** — Recent launches | Fade 0.8s | Honeycomb collage settles |
+| 24 | **hex-collage** — Recent launches | Morph 1.6s | Spotlight tile 1 |
+| 25 | **hex-collage** — Recent launches | Morph 1.6s | Spotlight tile 2 |
+| 26 | **accordion** — Four crafts (new) | Fade 0.8s | Panel opens — Branding |
+| 27 | **accordion** — Four crafts (new) | Morph 1.5s | Panel opens — Digital |
+| 28 | **accordion** — Four crafts (new) | Morph 1.5s | Panel opens — Motion |
+| 29 | **accordion** — Four crafts (new) | Morph 1.5s | Panel opens — Strategy |
+| 30 | **section-zoom** — Next chapter | Fade 0.8s | Section title card |
+| 31 | **section-zoom** — Next chapter | Morph 1.8s | Zoom into the section |
+| 32 | **section-zoom** — Next chapter | Morph 1.5s | Settles back out |
+| 33 | **icon-circles** — Who we serve | Fade 0.8s | Icon circles assemble |
+| 34 | **icon-circles** — Who we serve | Morph 1.6s | Titles + bodies revealed |
+| 35 | **text-morph** — How it starts | Fade 0.8s | Research first |
+| 36 | **text-morph** — How it starts | Morph 1.7s (byWord) | Design honestly (words travel) |
+| 37 | **text-morph** — How it starts | Morph 1.7s (byWord) | Ship proudly |
+| 38 | **knockout-pan** — Thanks | Fade 0.8s | Giant word enters |
+| 39 | **knockout-pan** — Thanks | Morph 1.8s | Word pans across the photo |
+| 40 | **knockout-pan** — Thanks | Morph 1.8s | Word flies out |
+| 41 | **numbered-steps** — How we work | Fade 0.8s | Steps parked off-right, dim (build-up) |
+| 42 | **numbered-steps** — How we work | Morph 1.6s | Discover, Design, Deliver slide in, lit |
+| 43 | **block-reflow** — Manifesto | Fade 0.8s | Statement 1 · 'Design is a promise kept daily' |
+| 44 | **block-reflow** — Manifesto | Morph 1.6s | Statement 2 · 'Motion carries meaning, not noise' |
+| 45 | **block-reflow** — Manifesto | Morph 1.6s | Statement 3 · 'Clarity beats cleverness' |
+| 46 | **block-reflow** — Manifesto | Morph 1.6s | Statement 4 · 'We ship, then we sharpen' |
+| 47 | **credits-roll** — Closing | Fade 0.8s | Credits just entering at the bottom edge |
+| 48 | **credits-roll** — Closing | Morph 2.4s | Rolls up to 'Thank you' + group line |
 
 ## How to watch
 
