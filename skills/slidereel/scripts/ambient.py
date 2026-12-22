@@ -63,7 +63,7 @@ def _actors(kind, T):
                 ("floor", "circle", 1500, 260, lambda m: radial(hi, .14 if m == "bold" else .07), None),
                 ("glint", "circle", 380, 380, lambda m: radial(acc, .22 if m == "bold" else .12), None)]
     if kind == "blocks":
-        return [("blk1", "rect", 520, 1080, lambda m: (acc, .92 if m == "bold" else .85), None),
+        return [("blk1", "rect", 520, 1080, lambda m: (acc, .80 if m == "bold" else .85), None),
                 ("blk2", "rect", 260, 260, lambda m: (mix(acc, txt, .55), .9 if m == "bold" else .25), None),
                 ("bar", "rect", 900, 14, lambda m: (txt, .8 if m == "bold" else .35), None),
                 ("dot1", "circle", 120, 120, lambda m: (acc2, .95 if m == "bold" else .6), None),
@@ -71,8 +71,8 @@ def _actors(kind, T):
     if kind == "lines":
         return [("h1", "rect", 1300, 2, lambda m: (txt, .45 if m == "bold" else .22), None),
                 ("h2", "rect", 900, 2, lambda m: (txt, .35 if m == "bold" else .16), None),
-                ("v1", "rect", 2, 700, lambda m: (txt, .45 if m == "bold" else .22), None),
-                ("v2", "rect", 2, 500, lambda m: (acc, .8 if m == "bold" else .45), None),
+                ("v1", "rect", 2, 120, lambda m: (txt, .45 if m == "bold" else .22), None),
+                ("v2", "rect", 2, 120, lambda m: (acc, .8 if m == "bold" else .45), None),
                 ("d1", "circle", 22, 22, lambda m: (acc, 1), None),
                 ("d2", "circle", 12, 12, lambda m: (txt, .7), None)]
     if kind == "rings":
@@ -107,27 +107,35 @@ def _layout(kind, actors, mode, rng, prev=None):
         rot = 0
         if kind == "slashes":
             rot = rng.choice([-1, 1]) * rng.uniform(18, 58)
-            cx, cy = (rng.uniform(300, 1620), rng.uniform(150, 930)) if bold else anchors[i]
-            if not bold:
-                ww *= 0.8
+            # bold slashes anchor at the EDGES (never the centre): a 1500px bar centred mid-slide
+            # sweeps straight through the title zone behind the text — edge anchors keep the
+            # diagonal drama in the corners where no headline sits.
+            cx, cy = rng.choice(BOLD_ANCHORS) if bold else anchors[i]
+            ww *= 0.72 if bold else 0.8
         elif kind == "lines":
+            # Lines hug the page edges ONLY (top strip y=26, bottom strip y=1054, side margins
+            # x<88 / x>1832): a hairline crossing the headline/kicker/brand zone reads as a
+            # strikethrough behind the glyphs — the classic "line through the text" bug.
             if nm.startswith("h"):
-                cx, cy = rng.uniform(500, 1420), rng.choice([rng.uniform(40, 200), rng.uniform(880, 1040)])
+                cx, cy = rng.uniform(500, 1420), rng.choice([26, 1054])
             elif nm.startswith("v"):
-                cx, cy = rng.choice([rng.uniform(40, 220), rng.uniform(1700, 1880)]), rng.uniform(250, 830)
+                # short ticks in the BOTTOM corners only: a tall vertical at any x can cross a
+                # centred full-width title, but the bottom corners (below the content zone,
+                # clear of the page number at bottom-right) are always empty.
+                cx, cy, hh = rng.choice([60, 1860]), 990, 120
             else:
                 cx, cy = anchors[i]
                 cx, cy = min(max(cx, 60), 1860), min(max(cy, 60), 1020)
         elif kind == "blocks":
             side = "R" if bold else rng.choice(["L", "R"])          # bold block stays right: titles sit left/centre
             if nm == "blk1":
-                ww = (rng.uniform(300, 420) if bold else rng.uniform(24, 56))
+                ww = (rng.uniform(240, 340) if bold else rng.uniform(24, 56))
                 hh = 1080 if rng.random() < .7 else rng.uniform(500, 800)
                 cx = ww / 2 if side == "L" else 1920 - ww / 2
                 cy = 540 if hh == 1080 else rng.choice([hh / 2, 1080 - hh / 2])
             elif nm == "bar":
                 ww, hh = rng.uniform(500, 1100), (14 if bold else 6)
-                cx, cy = rng.uniform(ww / 2, 1920 - ww / 2), rng.choice([rng.uniform(40, 120), rng.uniform(960, 1050)])
+                cx, cy = rng.uniform(ww / 2, 1920 - ww / 2), rng.choice([26, 1054])   # edge strips only, never through text
             else:
                 cx, cy = anchors[i]
         elif kind == "orbit" and nm.startswith("star"):

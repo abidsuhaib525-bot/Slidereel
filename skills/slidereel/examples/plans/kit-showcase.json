@@ -338,6 +338,369 @@
    }
   },
   {
+   "kit": "camera-tour",
+   "data": {
+    "image": "map",
+    "kicker": "Pakistan Studies",
+    "title": "From the sea to *K2*",
+    "sub": "One canvas, four stops",
+    "stops": [
+     {
+      "kicker": "Stop 01",
+      "title": "Karachi, the port",
+      "body": "Where the tour begins, on the Arabian Sea.",
+      "focus": [
+       0.22,
+       0.78
+      ],
+      "zoom": 2.4
+     },
+     {
+      "kicker": "Stop 02",
+      "title": "Lahore, the heartland",
+      "body": "Mughal monuments and thirteen gates.",
+      "focus": [
+       0.42,
+       0.42
+      ],
+      "zoom": 2.2,
+      "angle": -6
+     },
+     {
+      "kicker": "Stop 03",
+      "title": "Hunza, the north",
+      "body": "Valleys under the Karakoram.",
+      "focus": [
+       0.38,
+       0.16
+      ],
+      "zoom": 2.6,
+      "angle": 5
+     }
+    ]
+   }
+  },
+  {
+   "kit": "spotlight-tour",
+   "data": {
+    "image": "team-photo",
+    "title": "Spotlight: *who does what*",
+    "sub": "One person in colour at a time",
+    "stops": [
+     {
+      "title": "Ayesha leads",
+      "body": "Research and the opening argument.",
+      "focus": [
+       0.3,
+       0.4
+      ]
+     },
+     {
+      "title": "Bilal builds",
+      "body": "Design and the final visuals.",
+      "focus": [
+       0.68,
+       0.45
+      ]
+     },
+     {
+      "title": "Hira presents",
+      "body": "Delivery and questions.",
+      "focus": [
+       0.5,
+       0.7
+      ],
+      "radius": 280
+     }
+    ]
+   }
+  },
+  {
+   "kit": "morph-timeline",
+   "data": {
+    "kicker": "05 — Journey",
+    "title": "How the *project* grew",
+    "points": [
+     {
+      "date": "Week 1",
+      "title": "Topic chosen",
+      "body": "One question, four members, three weeks."
+     },
+     {
+      "date": "Week 2",
+      "title": "Research sprint",
+      "body": "Sources gathered and checked."
+     },
+     {
+      "date": "Week 3",
+      "title": "Build and rehearse",
+      "body": "Slides, timing and a practice run."
+     },
+     {
+      "date": "Demo day",
+      "title": "Present",
+      "body": "Questions at the end."
+     }
+    ]
+   }
+  },
+  {
+   "kit": "text-morph",
+   "variant": "byChar",
+   "data": {
+    "kicker": "One word becomes another",
+    "phrases": [
+     {
+      "text": "PLAN",
+      "sub": "Start with a question"
+     },
+     {
+      "text": "PLAY",
+      "sub": "Then make it move"
+     },
+     {
+      "text": "READY",
+      "sub": "Then present it"
+     }
+    ]
+   }
+  },
+  {
+   "kit": "split-welcome",
+   "data": {
+    "word": "Fresh *every time*",
+    "sub": "No two decks open alike",
+    "kicker": "New opener"
+   }
+  },
+  {
+   "kit": "quote-focus",
+   "data": {
+    "quotes": [
+     {
+      "text": "Variety is the soul of attention.",
+      "by": "Studio notes"
+     },
+     {
+      "text": "Same opener, same yawn.",
+      "by": "Every presenter, ever"
+     }
+    ]
+   }
+  },
+  {
+   "kit": "ticker-divider",
+   "data": {
+    "number": "02",
+    "title": "Selected *work*",
+    "words": [
+     "Branding",
+     "Digital",
+     "Motion",
+     "Strategy",
+     "Stories"
+    ],
+    "caption": "Selected work — 2019 to today"
+   }
+  },
+  {
+   "kit": "bento-grid",
+   "data": {
+    "kicker": "Overview",
+    "title": "What we do *best*",
+    "items": [
+     {
+      "stat": "120+",
+      "title": "Brands launched",
+      "body": "Identity systems, end to end."
+     },
+     {
+      "stat": "46",
+      "title": "Retainer clients",
+      "body": "Stay with us year after year."
+     },
+     {
+      "stat": "12",
+      "title": "Countries served",
+      "body": "Clients on four continents."
+     },
+     {
+      "stat": "94%",
+      "title": "Client retention",
+      "body": "Most return for phase two."
+     }
+    ]
+   }
+  },
+  {
+   "kit": "accordion",
+   "data": {
+    "kicker": "The studio",
+    "title": "Four crafts, *one roof*",
+    "panels": [
+     {
+      "title": "Branding",
+      "body": "Identity systems that age well, built to survive the market."
+     },
+     {
+      "title": "Digital",
+      "body": "Websites and apps designed end to end, then measured."
+     },
+     {
+      "title": "Motion",
+      "body": "Launch films and social cut-downs that people finish."
+     }
+    ]
+   }
+  },
+  {
+   "kit": "path-journey",
+   "data": {
+    "kicker": "Journey",
+    "title": "The road *so far*",
+    "points": [
+     {
+      "label": "2019",
+      "title": "Founded",
+      "body": "Three friends, one borrowed desk."
+     },
+     {
+      "label": "2021",
+      "title": "First studio",
+      "body": "Twelve people, one whiteboard."
+     },
+     {
+      "label": "2023",
+      "title": "Motion lab",
+      "body": "Film and animation join the group."
+     },
+     {
+      "label": "2025",
+      "title": "One group",
+      "body": "Three crafts under one name."
+     }
+    ]
+   }
+  },
+  {
+   "kit": "big-signoff",
+   "data": {
+    "word": "Thank you",
+    "sub": "See you at the next one",
+    "contacts": [
+     "hello@slidereel.studio",
+     "slidereel.studio",
+     "@slidereel"
+    ]
+   }
+  },
+  {
+   "kit": "letter-build",
+   "data": {
+    "word": "SlideReel",
+    "sub": "Every deck opens differently now",
+    "kicker": "New opener"
+   }
+  },
+  {
+   "kit": "door-open",
+   "data": {
+    "word": "Welcome in",
+    "sub": "The doors are open",
+    "kicker": "A different hello"
+   }
+  },
+  {
+   "kit": "filmstrip-rail",
+   "data": {
+    "kicker": "Selected work",
+    "title": "The *rail*",
+    "items": [
+     {
+      "stat": "01",
+      "title": "Brand identities",
+      "body": "Marks that survive the market."
+     },
+     {
+      "stat": "02",
+      "title": "Digital products",
+      "body": "Interfaces people enjoy."
+     },
+     {
+      "stat": "03",
+      "title": "Motion films",
+      "body": "Stories in twenty-four frames."
+     },
+     {
+      "stat": "04",
+      "title": "Campaigns",
+      "body": "Launches people remember."
+     }
+    ]
+   }
+  },
+  {
+   "kit": "ring-close",
+   "data": {
+    "word": "Thank you",
+    "sub": "See you at the next one"
+   }
+  },
+  {
+   "kit": "image-word",
+   "data": {
+    "word": "HALEEM"
+   }
+  },
+  {
+   "kit": "chapter-menu",
+   "data": {
+    "title": "What you will hear",
+    "tiles": [
+     {
+      "title": "Origins"
+     },
+     {
+      "title": "The ritual"
+     },
+     {
+      "title": "Ingredients"
+     },
+     {
+      "title": "Serving"
+     }
+    ]
+   }
+  },
+  {
+   "kit": "funnel-flow",
+   "data": {
+    "title": "From grain to bowl",
+    "stages": [
+     {
+      "title": "Soak",
+      "body": "lentils and wheat rest overnight"
+     },
+     {
+      "title": "Simmer",
+      "body": "six hours on a low flame, stirred constantly"
+     },
+     {
+      "title": "Shred"
+     },
+     {
+      "title": "Serve"
+     }
+    ]
+   }
+  },
+  {
+   "kit": "parallax-pan",
+   "data": {
+    "word": "Lahore"
+   }
+  },
+  {
    "kit": "credits-roll",
    "data": {
     "title": "The end",

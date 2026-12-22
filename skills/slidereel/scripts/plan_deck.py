@@ -5,6 +5,10 @@ plan_deck.py — the Scene Library planner.
     python3 plan_deck.py families                   # the style families (DESIGN.md) and their kit chains
     python3 plan_deck.py suggest --slides 20 --family heritage --members 6 --history work/ideas_used.json
                                                     # -> work/deck_plan.json skeleton that adds up EXACTLY
+    python3 plan_deck.py brief --title "Noor Haleem" --brand "Noor" --topic "traditional recipe heritage"
+                                                    # -> design brief: archetype/theme/fonts/opener/closer/mechanisms for this topic
+    python3 plan_deck.py suggest --slides 20 --topic "startup product launch" --title "Acme" --brand "Acme"
+                                                    # -> skeleton whose family/theme/opener/closer come FROM the topic
     python3 plan_deck.py record work/deck_plan.json --history work/ideas_used.json
                                                     # after delivery: remember family/kits/variants used
 
@@ -27,7 +31,8 @@ def kit_slides(kit, variant=None, n=None, data=None):
     """Slides a scene produces. n = number of items (tabs/parts/topics/members) where it matters."""
     data = data or {}
     if kit in ("curtain-ribbons", "diagonal-welcome", "slash-reveal", "credits-roll", "icon-circles",
-               "diamond-trio", "numbered-steps", "portrait-circles"):
+               "diamond-trio", "numbered-steps", "portrait-circles", "split-welcome", "ticker-divider",
+               "door-open", "parallax-pan", "chapter-menu"):
         return 2
     if kit == "knockout-pan":
         return 2 + (1 if data.get("photo2") else 0) + (1 if data.get("exit") == "fly" else 0)
@@ -37,10 +42,21 @@ def kit_slides(kit, variant=None, n=None, data=None):
         return 2 if variant == "quick" else 3
     if kit == "hex-hub":
         return 1
+    if kit == "big-signoff":
+        return 3
+    if kit in ("letter-build", "ring-close", "image-word"):
+        return 3
     if kit in ("hero-tabs", "glass-pills"):
         return 1 + n
-    if kit in ("part-wheel", "ring-dial", "block-reflow"):
+    if kit in ("part-wheel", "ring-dial", "block-reflow", "quote-focus", "bento-grid", "accordion", "path-journey",
+              "filmstrip-rail", "funnel-flow"):
         return n
+    if kit in ("camera-tour", "spotlight-tour"):
+        return (n or 2) + 2                       # overview + one stop per item + zoom back out
+    if kit == "morph-timeline":
+        return 1 + (n or 3)                       # empty line, then one point lights up per slide
+    if kit == "text-morph":
+        return n or 2                             # one slide per phrase
     if kit == "model-orbit":
         return 1 + n
     if kit == "pocket-cards":
@@ -54,7 +70,10 @@ def kit_slides(kit, variant=None, n=None, data=None):
 
 # item ranges (min, max) for kits whose length is flexible
 RANGE = {"hero-tabs": (3, 7), "glass-pills": (1, 4), "part-wheel": (3, 6), "ring-dial": (4, 8),
+         "quote-focus": (1, 3), "bento-grid": (3, 6), "accordion": (2, 5), "path-journey": (2, 6),
+         "filmstrip-rail": (3, 6), "funnel-flow": (2, 5),
          "block-reflow": (2, 5), "model-orbit": (2, 6),
+         "camera-tour": (2, 6), "spotlight-tour": (2, 6), "morph-timeline": (3, 7), "text-morph": (2, 5),
          "custom": (1, 4)}
 
 # ---- style families (mirrors DESIGN.md) ----------------------------------------------------------
@@ -104,12 +123,21 @@ FAMILIES = {
                   ("hex-collage", ["spotlight"]), ("TEAM", None), ("credits-roll", ["up"])],
         "pool": ["ring-dial", "numbered-steps", "diamond-trio"],
     },
+    "tour": {
+        "mood": "Prezi-style camera journey — one big canvas (map, dashboard, poster, diagram) the camera "
+                "pans/zooms across and zooms back out from; a colour spotlight travels a grey photo, and a "
+                "timeline builds itself point by point",
+        "chain": [("camera-tour", ["centre", "left"]), ("morph-timeline", ["horizontal", "vertical"]),
+                  ("spotlight-tour", ["circle", "rect"]), ("TEAM", None),
+                  ("text-morph", ["byChar", "byWord"]), ("credits-roll", ["up"])],
+        "pool": ["hero-tabs", "section-zoom", "icon-circles", "numbered-steps"],
+    },
 }
 
 
 AMBIENT = {"heritage": ["spotlight", "orbs"], "showcase": ["slashes", "blocks"], "atlas": ["lines", "rings"],
            "zoom-map": ["rings", "lines"], "editorial": ["lines", "blocks"], "chapters": ["orbs", "spotlight"],
-           "object": ["orbit", "rings"]}
+           "object": ["orbit", "rings"], "tour": ["lines", "rings"]}
 
 
 def load_history(path):
@@ -121,17 +149,28 @@ def load_history(path):
     return {}
 
 
-def suggest(slides, family=None, members=0, history=None, seed=None, sections=3, team_kit=None):
+def suggest(slides, family=None, members=0, history=None, seed=None, sections=3, team_kit=None,
+            topic="", title="", brand=""):
     hist = history or {}
     rng = random.Random(seed)
     used_fam = hist.get("families", [])
     used_var = set(hist.get("kit_variants", []))
+    brief = design_brief(title, brand, topic) if topic else None
+    if not family and brief and brief.get("family") in FAMILIES:
+        family = brief["family"]
     if not family:
         fams = [f for f in FAMILIES if f not in used_fam[-3:]] or list(FAMILIES)
         family = rng.choice(fams)
     fam = FAMILIES[family]
+    chain = list(fam["chain"])
+    if brief:
+        # topic-matched opener/closer lead the skeleton (only where the chain beat is one)
+        if chain and chain[0][0] in OPENERS and brief["opener"] != chain[0][0]:
+            chain[0] = (brief["opener"], _kit_variants(brief["opener"]))
+        if chain and chain[-1][0] == "credits-roll" and brief["closer"] != "credits-roll":
+            chain[-1] = (brief["closer"], _kit_variants(brief["closer"]))
     scenes = []
-    for kit, variants in fam["chain"]:
+    for kit, variants in chain:
         if kit == "TEAM":
             if members:
                 tk = team_kit or ("pocket-cards" if members <= 8 and "pocket-cards" not in hist.get("kits", [])[-2:]
@@ -158,6 +197,14 @@ def suggest(slides, family=None, members=0, history=None, seed=None, sections=3,
 
     # grow: flexible items first, then extra kits from the pool (never the same kit twice in a row)
     pool = [k for k in fam["pool"] if k not in {s["kit"] for s in scenes}] + list(fam["pool"])
+    if brief:
+        _bp = [v for v in brief["mechanisms"].values() if v not in {s["kit"] for s in scenes}]
+        _seen, _pool = set(), []
+        for _k in _bp + pool:
+            if _k not in _seen:
+                _seen.add(_k)
+                _pool.append(_k)
+        pool = _pool
     guard = 0
     while total() < slides and guard < 200:
         guard += 1
@@ -204,7 +251,8 @@ def suggest(slides, family=None, members=0, history=None, seed=None, sections=3,
                 break
             scenes.pop(drop[len(drop) // 2])
     if total() > slides and sections > 1 and any(s["kit"] == "section-zoom" for s in scenes):
-        return suggest(slides, family, members, history, seed, sections - 1, team_kit)
+        return suggest(slides, family, members, history, seed, sections - 1, team_kit,
+                             topic=topic, title=title, brand=brand)
     # exact fit with a custom beat if still short (a signature moment)
     gap = slides - total()
     if gap > 0:
@@ -235,6 +283,27 @@ TEMPLATES = {
     "model-orbit": {"model": "<.glb path | slot | Khronos sample>", "title": "", "kicker": "", "sub": "",
                     "character": False, "shots": "N × {kicker, title, body}"},
     "block-reflow": {"statements": "N × {kicker, title, body, number?}"},
+    "camera-tour": {"image": "slot_id (hi-res!)", "title": "", "kicker": "", "sub": "",
+                    "stops": "N × {kicker?, title, body?, focus:[fx,fy], zoom?, angle?}"},
+    "spotlight-tour": {"image": "slot_id", "title": "", "kicker": "", "sub": "",
+                       "stops": "N × {kicker?, title, body?, focus:[fx,fy], radius?}"},
+    "morph-timeline": {"kicker": "", "title": "", "points": "N × {date?, title, body?}"},
+    "text-morph": {"kicker": "", "phrases": "N × {text, sub?}"},
+    "split-welcome": {"word": "", "sub": "", "kicker": "", "image": "slot_id?"},
+    "quote-focus": {"quotes": "N × {text, by} (1-3)"},
+    "ticker-divider": {"number": "", "title": "", "words": "[str] (4-6)", "caption": ""},
+    "bento-grid": {"kicker": "", "title": "", "items": "N × {stat?, title, body?} (3-6)"},
+    "accordion": {"kicker": "", "title": "", "panels": "N × {title, body} (2-5)"},
+    "path-journey": {"kicker": "", "title": "", "points": "N × {label?, title, body?} (2-6)"},
+    "big-signoff": {"word": "", "sub": "", "contacts": "[str] (2-4)"},
+    "letter-build": {"word": "≤10 chars", "sub": "", "kicker": ""},
+    "door-open": {"word": "", "sub": "", "kicker": "", "image": "slot_id?"},
+    "filmstrip-rail": {"kicker": "", "title": "", "items": "N × {stat?, title, body?, image?: slot_id} (3-6)"},
+    "ring-close": {"word": "", "sub": ""},
+    "image-word": {"word": "", "sub": "", "kicker": "", "image": "slot_id?"},
+    "chapter-menu": {"kicker": "", "title": "", "tiles": "N × {title, sub?} (4-6)"},
+    "funnel-flow": {"kicker": "", "title": "", "stages": "N × {title, body?} (2-5)"},
+    "parallax-pan": {"word": "", "sub": "", "kicker": ""},
 }
 
 
@@ -251,9 +320,16 @@ def main():
     s.add_argument("--history")
     s.add_argument("--seed", type=int)
     s.add_argument("--out", default="work/deck_plan.json")
+    s.add_argument("--topic", default="", help="what the deck is about — drives the design brief")
+    s.add_argument("--title", default="")
+    s.add_argument("--brand", default="")
     r = sub.add_parser("record")
     r.add_argument("plan")
     r.add_argument("--history", required=True)
+    bp = sub.add_parser("brief")
+    bp.add_argument("--title", default="")
+    bp.add_argument("--brand", default="")
+    bp.add_argument("--topic", default="")
     a = ap.parse_args()
 
     if a.cmd == "list":
@@ -270,7 +346,8 @@ def main():
             print(f"\n{f}: {d['mood']}\n   {chain}\n   extra kits: {', '.join(d['pool'])}")
     elif a.cmd == "suggest":
         hist = load_history(a.history)
-        fam, scenes, tot = suggest(a.slides, a.family, a.members, hist, a.seed, a.sections)
+        fam, scenes, tot = suggest(a.slides, a.family, a.members, hist, a.seed, a.sections,
+                                     topic=a.topic or "", title=a.title or "", brand=a.brand or "")
         amb_used = hist.get("ambients", [])[-1:] if hist else []
         amb = next((x for x in AMBIENT.get(fam, ["lines"]) if x not in amb_used), AMBIENT.get(fam, ["lines"])[0])
         plan = {"title": "", "brand": "", "out": "work/deck.pptx", "expect": a.slides, "family": fam,
@@ -280,6 +357,17 @@ def main():
                 "images": {"folder": "work/images", "style": "photo", "topic": "", "slots": []},
                 "scenes": []}
         print(f"family: {fam} — {FAMILIES[fam]['mood']}   ambient scene layer: {amb}")
+        if a.topic:
+            _b = design_brief(a.title or "", a.brand or "", a.topic)
+            plan["title"], plan["brand"] = a.title or "", a.brand or ""
+            plan["theme"] = {"base": _b["theme"], "head": _b["fonts"]["head"],
+                             "body": _b["fonts"]["body"], "mono": _b["fonts"]["mono"]}
+            if fam == _b["family"]:
+                plan["ambient"] = _b["ambient"]
+            plan["brief"] = _b
+            print(f"design brief: {_b['archetype']} (matched {', '.join(_b['matched']) or '—'}) "
+                  f"theme={_b['theme']} opener={_b['opener']} closer={_b['closer']} pace={_b['pace']}")
+            print(f"  {_b['note']}")
         run = 0
         for sc in scenes:
             n = kit_slides(sc["kit"], sc.get("variant"), sc.get("n"), {"exit": sc.get("exit")})
@@ -299,6 +387,8 @@ def main():
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
         json.dump(plan, open(a.out, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
         print("skeleton ->", a.out, "  (fill every data field; keep the item counts or re-run --count)")
+    elif a.cmd == "brief":
+        print(json.dumps(design_brief(a.title, a.brand, a.topic), indent=1, ensure_ascii=False))
     elif a.cmd == "record":
         plan = json.load(open(a.plan, encoding="utf-8"))
         h = load_history(a.history)
@@ -319,6 +409,272 @@ def main():
         print("recorded in", a.history)
     else:
         ap.print_help()
+
+
+
+# ---------------------------------------------------------------- freshness rotation
+# Websites never open the same way twice; decks should not either. These helpers pick the
+# opener scene and the theme deterministically from the deck's identity, so the same deck
+# always rebuilds identically but two different decks rarely open alike.
+OPENERS = ["diagonal-welcome", "split-welcome", "curtain-ribbons", "slash-reveal",
+           "knockout-pan", "text-morph", "hero-tabs", "letter-build", "door-open",
+           "image-word", "parallax-pan"]
+
+
+def _seeded(title="", brand="", salt=""):
+    import hashlib
+    return int(hashlib.md5(f"{salt}|{brand}|{title}".lower().encode()).hexdigest(), 16)
+
+
+def opener_for(title="", brand="", topic=""):
+    """Opener kit for this deck (rotate — never reuse the previous deck's opener)."""
+    if topic:
+        return design_brief(title, brand, topic)["opener"]
+    return OPENERS[_seeded(title, brand, "opener") % len(OPENERS)]
+
+
+def theme_for(title="", brand="", topic=""):
+    """Preset theme for this deck — offset from the opener pick so the pair varies together."""
+    from morphkit import PRESETS
+    names = sorted(PRESETS)
+    if topic:
+        return design_brief(title, brand, topic)["theme"]
+    return names[(_seeded(title, brand, "theme") + 1) % len(names)]
+
+POOLS = {
+    "open": OPENERS,
+    "proof": ["camera-tour", "spotlight-tour", "bento-grid", "hex-collage", "section-zoom", "filmstrip-rail"],
+    "data": ["ring-dial", "morph-timeline", "path-journey", "numbered-steps", "funnel-flow"],
+    "agenda": ["chapter-menu"],
+    "people": ["portrait-circles", "icon-circles", "diamond-trio", "pocket-cards"],
+    "services": ["part-wheel", "glass-pills", "accordion", "hero-tabs"],
+    "divider": ["quote-focus", "ticker-divider", "curtain-ribbons", "slash-reveal"],
+    "close": ["credits-roll", "big-signoff", "block-reflow", "text-morph", "ring-close"],
+}
+
+
+def scene_pool_for(title="", brand="", topic=""):
+    """One mechanism per pool, seeded by deck identity — structural freshness: consecutive
+    decks share almost no scene mechanisms (no wheel-tabs-circles skeleton on repeat)."""
+    if topic:
+        return design_brief(title, brand, topic)["mechanisms"]
+    return {pool: kits[_seeded(title, brand, pool) % len(kits)] for pool, kits in POOLS.items()}
+
+CLOSERS = POOLS["close"]
+
+
+def closer_for(title="", brand="", topic=""):
+    """Closing scene for this deck — rotate it: a 'Thank you' must never end every deck the same way."""
+    if topic:
+        return design_brief(title, brand, topic)["closer"]
+    return CLOSERS[_seeded(title, brand, "close") % len(CLOSERS)]
+
+
+# ---------------------------------------------------------------- design engine (topic -> design)
+# One Skill's template series teaches the lesson: Cover -> Agenda -> About -> Timeline -> Process.
+# A deck's design should be DERIVED from its topic, not picked at random. The topic chooses the
+# archetype; the archetype fixes the theme family, font pairing, opener/closer pools, section
+# mechanisms, pace and beat structure. Inside the archetype the seeded pick still varies per
+# deck, so two food decks differ — but neither looks like a tech pitch deck. Same topic + title
+# + brand rebuilds identically (md5 seed), different topics never collide.
+
+
+def _kit_variants(kit):
+    """All registered variants of a kit (for suggest's topic-matched opener/closer swaps)."""
+    try:
+        from kits import KITS
+        vs = KITS.get(kit, {}).get("variants") or []
+    except Exception:
+        vs = []
+    return list(vs) or [None]
+
+
+ARCHETYPES = {
+    "report": {
+        "family": "editorial",
+        "keywords": ["annual report", "financial report", "quarterly", "results", "annual",
+                     "finance", "financial", "metrics", "performance review", "audit",
+                     "budget", "earnings", "report", "statistics", "figures"],
+        "themes": ["klein", "ivory", "noir"],
+        "openers": ["slash-reveal", "split-welcome"],
+        "closers": ["text-morph", "credits-roll"],
+        "pools": {"data": ["funnel-flow", "morph-timeline", "ring-dial"],
+                  "proof": ["bento-grid", "section-zoom"], "divider": ["ticker-divider"]},
+        "fonts": {"head": "Inter Tight SemiBold", "body": "Inter Tight", "mono": "Geist Mono"},
+        "pace": "calm",
+        "structure": ["opener", "data", "proof", "data", "closer"],
+        "mood": "boardroom calm — figures first, one insight per slide, quiet confidence",
+    },
+    "process": {
+        "family": "chapters",
+        "keywords": ["how it works", "process", "workflow", "steps", "production",
+                     "manufacturing", "making of", "pipeline", "procedure", "method",
+                     "assembly", "step by step", "from grain", "recipe process"],
+        "themes": ["klein", "forest", "ivory"],
+        "openers": ["knockout-pan", "parallax-pan", "split-welcome"],
+        "closers": ["credits-roll", "text-morph"],
+        "pools": {"agenda": ["chapter-menu"],
+                  "data": ["funnel-flow", "path-journey", "numbered-steps"],
+                  "proof": ["spotlight-tour", "camera-tour"]},
+        "fonts": {"head": "Oswald SemiBold", "body": "Inter Tight", "mono": "Geist Mono"},
+        "pace": "steady",
+        "structure": ["opener", "agenda", "data", "proof", "closer"],
+        "mood": "the making-of arc — cover, a chapter menu, then each stage lights up in turn",
+    },
+    "heritage": {
+        "family": "heritage",
+        "keywords": ["recipe", "cuisine", "heritage", "culture", "cultural", "history",
+                     "historical", "tradition", "traditional", "faith", "spiritual", "sacred",
+                     "classical", "folk", "artisan", "handicraft", "vintage", "ancient",
+                     "poetry", "poet", "calligraphy", "manuscript", "heirloom", "old city"],
+        "themes": ["emerald", "forest", "noir"],
+        "openers": ["curtain-ribbons", "split-welcome", "door-open"],
+        "closers": ["credits-roll", "big-signoff"],
+        "pools": {"proof": ["spotlight-tour", "hex-collage"],
+                  "data": ["morph-timeline", "ring-dial"],
+                  "divider": ["quote-focus", "curtain-ribbons"]},
+        "fonts": {"head": "Playfair Display SemiBold", "body": "Geist", "mono": "Geist Mono"},
+        "pace": "calm",
+        "structure": ["opener", "proof", "data", "divider", "people", "closer"],
+        "mood": "reverent, gold-on-deep — one photo at a time, slow pans, serif voice",
+    },
+    "journey": {
+        "family": "tour",
+        "keywords": ["travel", "tour", "trip", "journey", "destination", "explore",
+                     "exploring", "adventure", "holiday", "vacation", "trek", "hiking",
+                     "mountain", "beach", "island", "road trip", "wander", "expedition"],
+        "themes": ["forest", "emerald", "klein"],
+        "openers": ["parallax-pan", "hero-tabs", "image-word"],
+        "closers": ["big-signoff", "ring-close"],
+        "pools": {"proof": ["camera-tour", "filmstrip-rail"], "agenda": ["chapter-menu"],
+                  "divider": ["quote-focus", "ticker-divider"]},
+        "fonts": {"head": "Instrument Serif", "body": "Geist", "mono": "Geist Mono Medium"},
+        "pace": "steady",
+        "structure": ["opener", "agenda", "proof", "divider", "closer"],
+        "mood": "photo-led touring — layered parallax, zoom stops, places in sequence",
+    },
+    "pitch": {
+        "family": "showcase",
+        "keywords": ["startup", "pitch deck", "product launch", "launch", "sales",
+                     "marketing", "brand", "growth", "investor", "demo day", "saas",
+                     "software", "platform", "business", "revenue", "customers"],
+        "themes": ["ultraviolet", "noir", "klein"],
+        "openers": ["letter-build", "text-morph", "diagonal-welcome"],
+        "closers": ["ring-close", "big-signoff"],
+        "pools": {"proof": ["bento-grid", "filmstrip-rail"],
+                  "data": ["funnel-flow", "ring-dial"], "divider": ["ticker-divider"]},
+        "fonts": {"head": "Archivo Black", "body": "Inter Tight", "mono": "Geist Mono"},
+        "pace": "fast",
+        "structure": ["opener", "proof", "data", "closer"],
+        "mood": "poster energy — kinetic word opener, metric bento, fast beats",
+    },
+    "showcase": {
+        "family": "showcase",
+        "keywords": ["portfolio", "showcase", "gallery", "creative", "exhibition",
+                     "photography", "photographer", "artwork", "campaigns", "selected work",
+                     "our work", "projects", "film"],
+        "themes": ["ultraviolet", "noir", "ivory"],
+        "openers": ["image-word", "letter-build", "slash-reveal"],
+        "closers": ["ring-close", "big-signoff"],
+        "pools": {"proof": ["filmstrip-rail", "bento-grid", "hex-collage"],
+                  "divider": ["quote-focus"]},
+        "fonts": {"head": "Unbounded SemiBold", "body": "Inter Tight", "mono": "Geist Mono Medium"},
+        "pace": "fast",
+        "structure": ["opener", "proof", "proof", "divider", "closer"],
+        "mood": "work-as-hero — photo-filled word, the rail, big numbers",
+    },
+    "people": {
+        "family": "chapters",
+        "keywords": ["team", "introducing", "introduction", "about us", "community",
+                     "school", "students", "members", "staff", "volunteers", "our people",
+                     "meet the", "class of", "teachers"],
+        "themes": ["ivory", "emerald", "klein"],
+        "openers": ["door-open", "split-welcome"],
+        "closers": ["big-signoff", "credits-roll"],
+        "pools": {"people": ["portrait-circles", "pocket-cards"],
+                  "divider": ["quote-focus", "ticker-divider"],
+                  "proof": ["hex-collage", "glass-pills"]},
+        "fonts": {"head": "Bricolage Grotesque SemiBold", "body": "Geist", "mono": "Geist Mono"},
+        "pace": "steady",
+        "structure": ["opener", "people", "divider", "proof", "closer"],
+        "mood": "warm introductions — doors open, faces in circles, one voice at a time",
+    },
+    "celebration": {
+        "family": "chapters",
+        "keywords": ["welcome", "thank you", "birthday", "wedding", "celebration",
+                     "celebrate", "festival", "party", "anniversary", "graduation",
+                     "congratulations", "reunion", "happy"],
+        "themes": ["ivory", "ultraviolet", "emerald"],
+        "openers": ["door-open", "diagonal-welcome", "split-welcome"],
+        "closers": ["big-signoff", "ring-close"],
+        "pools": {"divider": ["ticker-divider", "quote-focus"],
+                  "proof": ["filmstrip-rail", "hex-collage"]},
+        "fonts": {"head": "Bebas Neue", "body": "Geist", "mono": "Geist Mono"},
+        "pace": "fast",
+        "structure": ["opener", "proof", "divider", "closer"],
+        "mood": "the room feels it — a swinging-door hello, ticker energy, a sign-off to remember",
+    },
+}
+
+_ALL_PAIRINGS = []
+for _A in ARCHETYPES.values():
+    if _A["fonts"] not in _ALL_PAIRINGS:
+        _ALL_PAIRINGS.append(_A["fonts"])
+
+
+def classify_topic(topic="", title="", brand=""):
+    """(archetype, [matched keywords]) — keyword scoring over topic + title + brand.
+    Phrase keywords (containing a space) weigh double, so 'annual report' beats a stray
+    'sales'. No match -> 'general' (seeded rotation, the pre-engine behaviour)."""
+    text = f"{topic} {title} {brand}".lower()
+    best, best_score, matched = "general", 0, []
+    for name, A in ARCHETYPES.items():
+        hits, score = [], 0
+        for kw in A["keywords"]:
+            if kw in text:
+                hits.append(kw)
+                score += 2 if " " in kw else 1
+        if score > best_score:
+            best, best_score, matched = name, score, hits
+    return best, matched
+
+
+def design_brief(title="", brand="", topic=""):
+    """The full design decision for a deck, derived from its topic. Deterministic per
+    (title, brand, topic); JSON-friendly so the planner, builder and agent all read the
+    same brief. theme/fonts/opener/closer/mechanisms/ambient/pace/structure."""
+    from morphkit import PRESETS
+    name, matched = classify_topic(topic, title, brand)
+    A = ARCHETYPES.get(name, {})
+
+    def pick(lst, salt):
+        lst = list(lst or [])
+        return lst[_seeded(title, brand, salt) % len(lst)] if lst else None
+
+    theme = pick(A.get("themes"), "brief-theme") or pick(sorted(PRESETS), "brief-theme")
+    opener = pick(A.get("openers") or OPENERS, "brief-opener")
+    closer = pick(A.get("closers") or CLOSERS, "brief-close")
+    mech = dict(scene_pool_for(title, brand))
+    for pool, kits in (A.get("pools") or {}).items():
+        k = pick(kits, "brief-" + pool)
+        if k:
+            mech[pool] = k
+    mech["open"], mech["close"] = opener, closer
+    family = A.get("family")
+    amb_all = sorted({a for v in AMBIENT.values() for a in v})
+    ambient = pick(AMBIENT.get(family, []), "brief-ambient") or pick(amb_all, "brief-ambient")
+    fonts = dict(pick(A.get("fonts") and [A["fonts"]] or _ALL_PAIRINGS, "brief-fonts")
+                 or {"head": "", "body": "", "mono": ""})
+    return {
+        "archetype": name, "matched": matched, "topic": topic,
+        "family": family, "theme": theme, "fonts": fonts,
+        "opener": opener, "closer": closer, "mechanisms": mech,
+        "ambient": ambient, "pace": A.get("pace", "steady"),
+        "structure": A.get("structure",
+                            ["opener", "agenda", "proof", "data", "people", "divider", "closer"]),
+        "seed": _seeded(title, brand, "brief|" + (topic or name).lower()),
+        "note": A.get("mood", "no topic keywords matched — seeded rotation across all pools"),
+    }
 
 
 if __name__ == "__main__":

@@ -102,13 +102,13 @@ PRESETS = {
                  head="Geist SemiBold", head_b="Geist", body="Geist", mono="Geist Mono",
                  serif="Instrument Serif", light="Geist Light", track=-3.0),
     # Warm editorial ivory, serif headlines, vermilion accent. Brands, culture, strategy, education.
-    "ivory": dict(bg="#F3F0E8", surface="#FFFFFF", line="#141413", text="#141413", muted="#75716A",
-                  accent="#FF4F1F", accent2="#141413", on_accent="#FFFFFF", dark=False,
+    "ivory": dict(bg="#F3F0E8", surface="#FFFFFF", line="#141413", text="#141413", muted="#696660",
+                  accent="#C73E18", accent2="#141413", on_accent="#FFFFFF", dark=False,
                   head="Instrument Serif", head_b="Instrument Serif", body="Inter Tight",
                   mono="Geist Mono", serif="Instrument Serif", light="Inter Tight Light", track=-1.5),
     # Deep ink + ultraviolet/cyan aurora. AI, data, futuristic launches.
     "ultraviolet": dict(bg="#07060B", surface="#12101A", line="#FFFFFF", text="#F3F1FA",
-                        muted="#8E8AA3", accent="#8C6CFF", accent2="#3DDCFF", on_accent="#FFFFFF",
+                        muted="#8E8AA3", accent="#775CD9", accent2="#3DDCFF", on_accent="#FFFFFF",
                         dark=True, head="Inter Tight SemiBold", head_b="Inter Tight", body="Inter Tight",
                         mono="Geist Mono", serif="Instrument Serif", light="Inter Tight Light", track=-3.0),
     # Swiss modern: paper white, black type, Klein blue. Reports, finance, consulting, research.
@@ -969,8 +969,10 @@ def headline(s, name, text, x, y, w, h, T, size=64, accent: str | None = None, c
 
 
 def label(s, name, text, x, y, T, w=700, color=None, size=12, align="left", alpha=None):
-    """Small technical label: mono, uppercase, slight tracking. e.g. '01 — STRATEGY'."""
-    return add_text(s, name, text.upper(), x, y, w, size * 2.6, size=size, font=T["mono"],
+    """Small technical label: mono, uppercase, slight tracking. e.g. '01 — STRATEGY'.
+    The box is two lines tall so a long label wraps (and auto-fits) instead of overflowing;
+    one-line labels are top-anchored, so the taller box never changes the rendered look."""
+    return add_text(s, name, text.upper(), x, y, w, size * 5.0, size=size, font=T["mono"],
                     color=color or T["muted"], spacing=1, align=align, alpha=alpha, fit=True)
 
 
@@ -1012,8 +1014,25 @@ def hairline(s, name, x, y, w, T, alpha=None):
                     alpha=alpha if alpha is not None else (0.14 if T.get("dark", True) else 0.18))
 
 
+def pill_w(text, T, size=13):
+    """Width a mono pill needs for `text` (+padding), clamped — so pills fit their words."""
+    try:
+        import fonts as _fonts
+        need = _fonts.measure(text.upper(), T["mono"], size, spacing_pt=1) + 64
+    except Exception:
+        need = len(text) * size * 1.35 + 64
+    return max(280.0, min(780.0, need))
+
+
 def pill(s, name, text, x, y, w, T, h=52, solid=True, size=13, target=None):
-    """Accent CTA / nav pill (mono label inside)."""
+    """Accent CTA / nav pill (mono label inside). The text auto-fits the pill width, so a
+    long word shrinks instead of spilling over the pill's rounded ends."""
+    try:
+        import fonts as _fonts
+        size = _fonts.fit_size(text.upper(), T["mono"], size, max(w - 48, 40), h, spacing_pt=1,
+                               wrap_text=False)
+    except Exception:
+        pass
     if solid:
         return add_button(s, name, text.upper(), x, y, w, h, fill=T["accent"], color=T["on_accent"],
                           line=None, size=size, font=T["mono"], bold=False, spacing=1, target=target)
@@ -1085,13 +1104,25 @@ def derive_colors(bg, accent, text=None, accent2=None):
     Dark canvas -> warm/cool-matched near-white text; light canvas -> near-black text tinted to the
     canvas hue. Surface is one step off the canvas, muted ink is 55 % of the way to the text, and
     on_accent is whichever of black/white reads better on the accent."""
-    dark = _lum(bg) < 0.25
     if text is None:
-        text = mix(bg, "#FFFFFF", 0.93) if dark else mix(bg, "#000000", 0.92)
+        # Pick whichever pole (near-white / near-black tint of the canvas) actually READS on
+        # this bg: on mid-tone canvases a luminance threshold alone can choose the side that
+        # tops out below 4.5:1, while the other pole clears it comfortably.
+        _tw, _tb = mix(bg, "#FFFFFF", 0.93), mix(bg, "#000000", 0.92)
+        text = _tw if _contrast(_tw, bg) >= _contrast(_tb, bg) else _tb
+    dark = _lum(text) > _lum(bg)
     surface = mix(bg, "#FFFFFF", 0.06) if dark else mix(bg, "#FFFFFF", 0.65)
     on_accent = "#FFFFFF" if _contrast(accent, "#FFFFFF") >= _contrast(accent, "#0B0B0C") else "#0B0B0C"
+    # muted carries body copy, so guarantee it reads on the canvas (>= 4.5:1) for ANY custom
+    # bg/text pair: blend toward the text colour until it clears the bar. The 0.9 cap only
+    # binds on pathological mid-tone canvases, where muted≈text is the right trade.
+    _mk = 0.5
+    muted = mix(bg, text, _mk)
+    while _contrast(muted, bg) < 4.5 and _mk < 0.9:
+        _mk += 0.05
+        muted = mix(bg, text, _mk)
     return dict(bg=bg, surface=surface, line=text if not dark else "#FFFFFF", text=text,
-                muted=mix(bg, text, 0.5), accent=accent,
+                muted=muted, accent=accent,
                 accent2=accent2 or mix(accent, text, 0.5), on_accent=on_accent, dark=dark,
                 bg2=surface, panel=surface)
 

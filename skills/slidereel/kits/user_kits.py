@@ -13,7 +13,7 @@ import re
 from kits import kit
 from morphkit import (OFF_R, PX, add_glass, add_image, add_image_shape, add_knockout, add_path, add_shape,
                       add_text, big_number, blank_slide, body, card, display, group, hairline, headline,
-                      label, mix, orbit_point, pill, qn, scene, set_bg_image, set_morph, add_waterfall,
+                      label, mix, orbit_point, pill, qn, scene, set_bg_image, set_morph, set_fade, add_waterfall,
                       _sub)
 
 ARABIC = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]")
@@ -100,11 +100,13 @@ def curtain_ribbons(ctx, d, variant):
             add_text(s, "!!curpre", pre, 160, 360 if not open_ else 140, 1600, 260 if ar else 160,
                      size=72 if ar else 44, font=T.get("arabic", "Amiri") if ar else T["head"], color=T["text"],
                      align="center", anchor="middle", alpha=0 if open_ else 1, fit=True)
-        label(s, "!!curk", d.get("kicker", ""), 0, 360, T, w=1920, align="center", color=T["accent"],
+        # Bottom-anchored title stack (kicker parked clear above): a substituted wider font wraps
+        # the title to 3 lines and grows UP, never onto the subtitle below.
+        label(s, "!!curk", d.get("kicker", ""), 0, 216, T, w=1920, align="center", color=T["accent"],
               alpha=1 if open_ else 0)
-        headline(s, "!!curt", d["title"], 400, 380, 1120, 360, T, size=90, align="center",
-                 alpha=1 if open_ else 0)
-        body(s, "!!curs", d.get("subtitle", ""), 460, 770, 1000, 80, T, size=20, align="center",
+        headline(s, "!!curt", d["title"], 400, 410, 1120, 360, T, size=90, align="center",
+                 anchor="bottom", alpha=1 if open_ else 0)
+        body(s, "!!curs", d.get("subtitle", ""), 460, 800, 1000, 80, T, size=20, align="center",
              alpha=1 if open_ else 0)
 
     return scene(ctx.prs, 2, draw, durations=[1.0, 2.0], bg=T["bg"], first="fade", tag="curtain-ribbons")
@@ -145,7 +147,7 @@ def knockout_pan(ctx, d, variant):
         ctx.furniture(s, page=False)
 
     durs = [1.0, 1.8] + ([2.2] if p2 else []) + ([1.8] if d.get("exit") == "fly" else [])
-    return scene(ctx.prs, len(frames), draw, durations=durs, bg=T["bg"], auto=[0], tag="knockout-pan")
+    return scene(ctx.prs, len(frames), draw, durations=durs, bg=T["bg"], first="fade", auto=[0], tag="knockout-pan")
 
 
 # =====================================================================================
@@ -159,9 +161,9 @@ def diagonal_welcome(ctx, d, variant):
     def tri(k):
         if top:
             pts = [(0, 0), (1920, 0), (0, 620)]
-            return [(x, y - (700 if k == 0 else 0)) for x, y in pts]
+            return [(x, y - (540 if k == 0 else 0)) for x, y in pts]   # k=0: a corner still peeks in
         pts = [(1920, 1080), (0, 1080), (1920, 460)]
-        return [(x, y + (700 if k == 0 else 0)) for x, y in pts]
+        return [(x, y + (540 if k == 0 else 0)) for x, y in pts]
 
     def draw(s, k):
         add_path(s, "!!dwtri", tri(k), width=0, closed=True,
@@ -196,7 +198,7 @@ def slash_reveal(ctx, d, variant):
         add_shape(s, "!!srdot", "circle", sx + 70, 330, 34, 34, fill=T["text"])
         ctx.furniture(s, page=False)
 
-    return scene(ctx.prs, 2, draw, durations=[0.8, 1.6], bg=T["bg"], tag="slash-reveal")
+    return scene(ctx.prs, 2, draw, durations=[0.8, 1.6], bg=T["bg"], first="fade", tag="slash-reveal")
 
 
 # =====================================================================================
@@ -218,9 +220,11 @@ def hero_tabs(ctx, d, variant):
         a = k - 1
         add_image(s, "!!htb", hero, 0, 0, 1920, 1080 if h else BH, focus=ctx.focus(d.get("hero")))
         _scrim(s, "!!htsc", T, "bottom", 0.9 if h else 0.75, 0, 0, 1920, 1080 if h else BH)
-        label(s, "!!htk", d.get("kicker", ""), M, 640 if h else 56, T, color=T["accent"])
+        # Hero title BOTTOM-anchored above the sub: under a substituted (wider) font it wraps to
+        # two lines and grows UP the photo instead of spilling onto the sub-line.
+        label(s, "!!htk", d.get("kicker", ""), M, 340 if h else 56, T, color=T["accent"])
         headline(s, "!!htt", d["title"], M, 670 if h else 92, 1400 if h else 1000, 260 if h else 110, T,
-                 size=120 if h else 48)
+                 size=120 if h else 48, anchor="bottom" if h else "top")
         body(s, "!!hts", d.get("sub", ""), M, 950, 1000, 60, T, size=20, alpha=1 if h else 0, color=T["text"])
         # panel rises from the bottom
         add_shape(s, "!!htp", "rect", 0, 1080 if h else BH, 1920, 1080 - BH, fill=T["surface"])
@@ -248,8 +252,15 @@ def hero_tabs(ctx, d, variant):
         for i, tb in enumerate(tabs):
             on, fut = i == a, i > a
             x = M if on else (2300 if fut else M)
-            label(s, f"!!htck{i}", f"{i + 1:02d} — {tb['name']}", x, 540, T, color=T["accent"], alpha=1 if on else 0)
-            headline(s, f"!!htch{i}", tb.get("heading", tb["name"]), x, 585, 760, 180, T, size=52, alpha=1 if on else 0)
+            label(s, f"!!htck{i}", f"{i + 1:02d} — {tb['name']}", x, 478, T, color=T["accent"], alpha=1 if on else 0)
+            try:
+                import fonts as _f
+                _hs = _f.fit_size(tb.get("heading", tb["name"]), T["head"], 52, 760 * 0.75, 200,
+                                  leading=0.95, min_pt=20)
+            except Exception:
+                _hs = 52
+            headline(s, f"!!htch{i}", tb.get("heading", tb["name"]), x, 520, 760, 220, T, size=_hs,
+                     anchor="bottom", alpha=1 if on else 0)
             body(s, f"!!htcb{i}", tb.get("body", ""), x, 790, 720, 200, T, size=18, alpha=1 if on else 0)
             ph = ctx.img(tb.get("image"))
             if ph:
@@ -257,7 +268,7 @@ def hero_tabs(ctx, d, variant):
                           focus=ctx.focus(tb.get("image")), alpha=1 if on else 0)
         ctx.furniture(s, page=not h, color=T["text"], brand=False)
 
-    return scene(ctx.prs, n + 1, draw, durations=[1.4, 1.8] + [1.3] * (n - 1), bg=T["bg"], tag="hero-tabs")
+    return scene(ctx.prs, n + 1, draw, durations=[1.4, 1.8] + [1.3] * (n - 1), bg=T["bg"], first="fade", tag="hero-tabs")
 
 
 # =====================================================================================
@@ -292,8 +303,8 @@ def glass_pills(ctx, d, variant):
             on = j == k - 1
             fut = j > k - 1
             y = 300 if on else (300 + 900 if fut else 300 - 900)
-            label(s, f"!!gpk{j}", it.get("kicker", ""), tx, y, T, color=T["accent"], alpha=1 if on else 0)
-            headline(s, f"!!gpt{j}", it["title"], tx, y + 40, 880, 260, T, size=60, alpha=1 if on else 0)
+            label(s, f"!!gpk{j}", it.get("kicker", ""), tx, y - 72, T, color=T["accent"], alpha=1 if on else 0)
+            headline(s, f"!!gpt{j}", it["title"], tx, y + 40, 880, 260, T, size=60, anchor="bottom", alpha=1 if on else 0)
             body(s, f"!!gpb{j}", it.get("body", ""), tx, y + 320, 820, 300, T, size=19, alpha=1 if on else 0,
                  color=T["text"])
         ctx.furniture(s)
@@ -303,7 +314,10 @@ def glass_pills(ctx, d, variant):
         s = blank_slide(ctx.prs, ph)
         s._element.find(qn("p:cSld")).set("name", f"mk:glass-pills:{k}")
         draw(s, k)
-        set_morph(s, 1.0 if k == 0 else 1.6, advance_after=0 if k == 0 else None)
+        if k == 0:
+            set_fade(s, 0.8, advance_after=0)
+        else:
+            set_morph(s, 1.6)
         out.append(s)
     return out
 
@@ -350,8 +364,10 @@ def part_wheel(ctx, d, variant):
         for i, p in enumerate(parts):
             off = i - k
             y = 300 + off * 1100
-            label(s, f"!!pwk{i}", p.get("kicker") or f"Part {i + 1:02d}", 1000, y, T, color=T["accent"], w=800)
-            headline(s, f"!!pwh{i}", p["title"], 1000, y + 40, 800, 240, T, size=62)
+            # Bottom-anchored title: under a substituted wider font it wraps to 3 lines and grows
+            # UP toward the kicker (parked clear above) instead of spilling onto the body copy.
+            label(s, f"!!pwk{i}", p.get("kicker") or f"Part {i + 1:02d}", 1000, y - 150, T, color=T["accent"], w=800)
+            headline(s, f"!!pwh{i}", p["title"], 1000, y - 58, 800, 338, T, size=62, anchor="bottom")
             body(s, f"!!pwb{i}", p.get("body", ""), 1000, y + 300, 720, 200, T, size=19, color=T["text"])
         ctx.furniture(s)
 
@@ -360,7 +376,10 @@ def part_wheel(ctx, d, variant):
         s = blank_slide(ctx.prs, ctx.blurred(photos[k], f"pw{k}_{abs(hash(photos[k])) % 9999}"))
         s._element.find(qn("p:cSld")).set("name", f"mk:part-wheel:{k}")
         draw(s, k)
-        set_morph(s, 1.8)
+        if k == 0:
+            set_fade(s, 0.8)
+        else:
+            set_morph(s, 1.8)
         out.append(s)
     return out
 
@@ -404,12 +423,12 @@ def ring_dial(ctx, d, variant):
         for i, t in enumerate(tops):
             off = i - k
             y = 300 + off * 1100
-            label(s, f"!!rdk{i}", f"{i + 1:02d} / {n:02d}", tx, y, T, color=T["accent"])
-            headline(s, f"!!rdh{i}", t["title"], tx, y + 40, 860, 200, T, size=60)
+            label(s, f"!!rdk{i}", f"{i + 1:02d} / {n:02d}", tx, y - 120, T, color=T["accent"])
+            headline(s, f"!!rdh{i}", t["title"], tx, y + 40, 860, 200, T, size=60, anchor="bottom")
             body(s, f"!!rdb{i}", t.get("body", ""), tx, y + 260, 800, 300, T, size=19, color=T["text"])
         ctx.furniture(s)
 
-    return scene(ctx.prs, n, draw, dur=1.6, bg=ctx.tex("ring"), tag="ring-dial")
+    return scene(ctx.prs, n, draw, dur=1.6, bg=ctx.tex("ring"), first="fade", tag="ring-dial")
 
 
 # =====================================================================================
@@ -420,6 +439,8 @@ def ring_dial(ctx, d, variant):
              "then shrinks into a header pill that stays on the following content slides.")
 def section_zoom(ctx, d, variant):
     T = ctx.T
+    from morphkit import pill_w as _pill_w
+    pw = _pill_w(d["title"], T, 13)
     ph = ctx.photo(d.get("photo"), "sec_" + d["title"][:8])
     glass_bg = ctx.blurred(ph, "sec_" + re.sub(r"\W", "", d["title"])[:12])
     kind = "circle" if variant == "circle" else "hex"
@@ -436,9 +457,9 @@ def section_zoom(ctx, d, variant):
         _icon(s, ctx, "!!szi", d.get("icon") or d["title"], 960 - isz / 2 if f != "small" else 1675 - isz / 2, iy, isz,
               T["text"])
         if f == "header":
-            pill(s, "!!szpill", d["title"], 960 - 180, 108, 360, T, solid=True, size=13)
+            pill(s, "!!szpill", d["title"], 960 - pw / 2, 108, pw, T, solid=True, size=13)
         else:
-            add_shape(s, "!!szpill", "pill", 960 - 180, 108, 360, 52, fill=(T["accent"], 0))
+            add_shape(s, "!!szpill", "pill", 960 - pw / 2, 108, pw, 52, fill=(T["accent"], 0))
         display(s, "!!szt", d["title"], 260, 470 if f == "big" else 620, 1400, 300, T, size=200, align="center",
                 alpha=1 if f == "big" else 0)
         body(s, "!!szs", d.get("sub", ""), 460, 780, 1000, 60, T, size=20, align="center", color=T["text"],
@@ -452,7 +473,10 @@ def section_zoom(ctx, d, variant):
         s = blank_slide(ctx.prs, glass_bg)
         s._element.find(qn("p:cSld")).set("name", f"mk:section-zoom:{k}")
         draw(s, k)
-        set_morph(s, {"small": 1.0, "big": 1.8, "header": 1.5}[f], advance_after=0 if f == "big" else None)
+        if k == 0:
+            set_fade(s, 0.8, advance_after=0 if f == "big" else None)
+        else:
+            set_morph(s, {"big": 1.8, "header": 1.5}[f], advance_after=0 if f == "big" else None)
         out.append(s)
     ctx.section = (d["title"], d.get("icon"))
     return out
@@ -493,7 +517,7 @@ def hex_hub(ctx, d, variant):
         if sec.get("anchor"):
             ctx.link(hx, sec["anchor"])
     ctx.furniture(s, page=False)
-    set_morph(s, 1.4)
+    set_fade(s, 0.8)
     add_waterfall(s, hexes, step=0.12, dur=0.5, start_delay=0.2)
     return [s]
 
@@ -533,7 +557,13 @@ def pocket_cards(ctx, d, variant):
                       fill={"linear": 90, "stops": [(0, mix(T["surface"], T["text"], 0.10)), (1, T["surface"])]},
                       line=(T["accent"], 1.5, 0.8 if up else 0.2))
             nm = grp[i]["name"] if have else ""
-            headline(s, f"!!pcn{i}", nm, x + 40, cy + 40, W_ - 80, 120, T, size=40, align="center")
+            try:
+                import fonts as _f
+                _ns = _f.fit_size(nm, T["head"], 40, (W_ - 80) * 0.75, 116, leading=0.95, min_pt=18)
+            except Exception:
+                _ns = 40
+            headline(s, f"!!pcn{i}", nm, x + 40, cy + 40, W_ - 80, 120, T, size=_ns, align="center",
+                     anchor="bottom", alpha=1 if up else 0)
             label(s, f"!!pcs{i}", grp[i].get("sub", "") if have else "", x + 40, cy + 170, T, w=W_ - 80,
                   align="center", color=T["accent"], alpha=1 if up else 0)
             add_shape(s, f"!!pcp{i}", "round", x, 600, W_, 300, radius=26,
@@ -546,7 +576,7 @@ def pocket_cards(ctx, d, variant):
 
     durs = [1.2 if f[1] == -1 else 1.4 for f in frames]
     auto = [k for k, f in enumerate(frames) if f[1] not in (-1, 99) and variant == "each" and d.get("auto")]
-    return scene(ctx.prs, len(frames), draw, durations=durs, bg=ctx.tex("team"), tag="pocket-cards", auto=auto)
+    return scene(ctx.prs, len(frames), draw, durations=durs, bg=ctx.tex("team"), first="fade", tag="pocket-cards", auto=auto)
 
 
 # =====================================================================================
@@ -558,14 +588,15 @@ def credits_roll(ctx, d, variant):
     lines = d.get("lines", [])
 
     def draw(s, k):
-        y = 1150 if k == 0 else 220
+        y = 1072 if k == 0 else 220   # k=0: title sliver entering at the bottom edge (never a blank frame,
+        # and clear of the y=1054 ambient strip)
         display(s, "!!crt", d.get("title", "The end"), 0, y, 1920, 220, T, size=170, align="center")
         label(s, "!!crs", d.get("sub", ""), 0, y + 250, T, w=1920, align="center", color=T["accent"])
         for i, ln in enumerate(lines):
             headline(s, f"!!crl{i}", ln, 0, y + 320 + i * 64 + (300 * (1 - k)) * (i + 1) / max(len(lines), 1),
                      1920, 60, T, size=30, align="center")
 
-    return scene(ctx.prs, 2, draw, durations=[0.8, 3.2], bg=ctx.tex("credits"), tag="credits-roll")
+    return scene(ctx.prs, 2, draw, durations=[0.8, 2.4], bg=ctx.tex("credits"), first="fade", tag="credits-roll")
 
 
 # =====================================================================================
@@ -590,12 +621,17 @@ def hex_collage(ctx, d, variant):
                             cy + dy * HH * 1.06 * spread - h / 2, w, h, focus=ctx.focus(d["images"][i]),
                             line=(T["accent"], 2, 0.9) if big else (T["bg"], 4))
         a = 0 if k == 0 else 1
-        label(s, "!!hck", d.get("kicker", ""), 1120, 330, T, color=T["accent"], alpha=a)
-        headline(s, "!!hct", d["title"], 1120, 370, 700, 250, T, size=60, alpha=a)
+        label(s, "!!hck", d.get("kicker", ""), 1120, 246, T, color=T["accent"], alpha=a)
+        try:
+            import fonts as _f
+            _hs = _f.fit_size(d["title"], T["head"], 60, 700 * 0.75, 242, leading=0.95, min_pt=24)
+        except Exception:
+            _hs = 60
+        headline(s, "!!hct", d["title"], 1120, 370, 700, 250, T, size=_hs, anchor="bottom", alpha=a)
         body(s, "!!hcb", d.get("body", ""), 1120, 650, 680, 300, T, size=19, alpha=a, color=T["text"])
         ctx.furniture(s)
 
-    return scene(ctx.prs, n, draw, durations=[1.0, 1.6, 1.6], bg=T["bg"], auto=[0], tag="hex-collage")
+    return scene(ctx.prs, n, draw, durations=[1.0, 1.6, 1.6], bg=T["bg"], first="fade", auto=[0], tag="hex-collage")
 
 
 # =====================================================================================
@@ -626,11 +662,11 @@ def icon_circles(ctx, d, variant):
                   D * 0.36, T["on_accent"] if on else T["text"])
             headline(s, f"!!ich{i}", it["title"], x - 40, y + D + 30, D + 80, 60, T, size=28, align="center",
                      alpha=0 if k == 0 else 1)
-            body(s, f"!!icb{i}", it.get("body", ""), x - 40, y + D + 96, D + 80, 120, T, size=15, align="center",
+            body(s, f"!!icb{i}", it.get("body", ""), x - 40, y + D + 96, D + 80, 168, T, size=15, align="center",
                  alpha=0 if k == 0 else 1)
         ctx.furniture(s)
 
-    return scene(ctx.prs, 2, draw, durations=[1.0, 1.6], bg=ctx.tex("icons"), auto=[0], tag="icon-circles")
+    return scene(ctx.prs, 2, draw, durations=[1.0, 1.6], bg=ctx.tex("icons"), first="fade", auto=[0], tag="icon-circles")
 
 
 # =====================================================================================
@@ -641,11 +677,11 @@ def diamond_trio(ctx, d, variant):
     T, M = ctx.T, ctx.M
     items = d["items"][:4]
     n = len(items)
-    S_ = 300
+    S_ = 276
     if variant == "triangle" and n == 3:
-        pos = [(960 - 190, 500), (960 + 190, 500), (960, 720)]
+        pos = [(960 - 265, 510), (960 + 265, 510), (960, 855)]
     else:
-        pos = [(960 + (i - (n - 1) / 2) * 400, 600) for i in range(n)]
+        pos = [(960 + (i - (n - 1) / 2) * 440, 600) for i in range(n)]
 
     def draw(s, k):
         label(s, "!!dtk", d.get("kicker", ""), M, 160, T, color=T["accent"])
@@ -659,13 +695,18 @@ def diamond_trio(ctx, d, variant):
                       shadow=(40, 14, 0.35))
             ink = T["on_accent"] if on else T["text"]
             _icon(s, ctx, f"!!dti{i}", it.get("icon") or it["title"], cx - 24, cy - 92, 48, ink)
-            headline(s, f"!!dth{i}", it["title"], cx - 130, cy - 34, 260, 60, T, size=26, align="center", color=ink,
+            try:
+                import fonts as _f
+                _ds = _f.fit_size(it["title"], T["head"], 26, 280 * 0.74, 61, leading=1.14, min_pt=12)
+            except Exception:
+                _ds = 26
+            headline(s, f"!!dth{i}", it["title"], cx - 140, cy - 36, 280, 64, T, size=_ds, align="center", color=ink,
                      alpha=0 if k == 0 else 1)
-            body(s, f"!!dtb{i}", it.get("body", ""), cx - 120, cy + 30, 240, 90, T, size=14, align="center", color=ink,
+            body(s, f"!!dtb{i}", it.get("body", ""), cx - 150, cy + 22, 300, 140, T, size=13, align="center", color=ink,
                  alpha=0 if k == 0 else 1)
         ctx.furniture(s)
 
-    return scene(ctx.prs, 2, draw, durations=[1.0, 1.7], bg=ctx.tex("diamonds"), auto=[0], tag="diamond-trio")
+    return scene(ctx.prs, 2, draw, durations=[1.0, 1.7], bg=ctx.tex("diamonds"), first="fade", auto=[0], tag="diamond-trio")
 
 
 # =====================================================================================
@@ -680,7 +721,12 @@ def numbered_steps(ctx, d, variant):
 
     def draw(s, k):
         label(s, "!!nsk", d.get("kicker", ""), M, 160, T, color=T["accent"])
-        headline(s, "!!nst", d["title"], M, 200, 1500, 120, T, size=58)
+        try:
+            import fonts as _f
+            _ts = _f.fit_size(d["title"], T["head"], 58, 1500 * 0.75, 116, leading=0.95, min_pt=20)
+        except Exception:
+            _ts = 58
+        headline(s, "!!nst", d["title"], M, 200, 1500, 120, T, size=_ts)
         for i, st in enumerate(steps):
             y = 380 + i * (RH + 16)
             xo = (i % 2) * 120 if variant == "zigzag" else 0
@@ -690,12 +736,20 @@ def numbered_steps(ctx, d, variant):
                        size=RH * 0.38, align="center", color=T["on_accent"])
             add_shape(s, f"!!nsp{i}", "round", (420 + xo + RH + 16) if on else 2000, y, 960, RH, radius=22,
                       fill=T["surface"], line=(T["line"], 1, 0.12))
-            headline(s, f"!!nsh{i}", st["title"], (460 + xo + RH + 16) if on else 2040, y + 18, 880, 50, T, size=28)
-            body(s, f"!!nsb{i}", st.get("body", ""), (460 + xo + RH + 16) if on else 2040, y + 64, 880, RH - 70, T,
-                 size=15)
+            headline(s, f"!!nsh{i}", st["title"], (460 + xo + RH + 16) if on else 2040, y + 10, 880, 48, T, size=28,
+                     anchor="bottom")
+            # Body pre-fitted once (same size every keyframe) with an 8.5pt floor: at 5 steps the
+            # row box is only ~52px tall and add_text's 10pt floor still overflows long copy.
+            try:
+                import fonts as _f
+                _bs = _f.fit_size(st.get("body", ""), T["body"], 15, 880, (RH - 68) * 0.96, leading=1.5, min_pt=8.5)
+            except Exception:
+                _bs = 15
+            add_text(s, f"!!nsb{i}", st.get("body", ""), (460 + xo + RH + 16) if on else 2040, y + 64, 880, RH - 68,
+                     size=_bs, font=T["body"], color=T["muted"], line_spacing=1.25)
         ctx.furniture(s)
 
-    return scene(ctx.prs, 2, draw, durations=[1.0, 1.6], bg=ctx.tex("steps"), tag="numbered-steps")
+    return scene(ctx.prs, 2, draw, durations=[1.0, 1.6], bg=ctx.tex("steps"), first="fade", tag="numbered-steps")
 
 
 # =====================================================================================
@@ -726,7 +780,7 @@ def portrait_circles(ctx, d, variant):
     pos = {}
     for r, idx in enumerate(rows):
         for j, i in enumerate(idx):
-            pos[i] = (960 + (j - (len(idx) - 1) / 2) * (D + 140), 330 + r * (D + 170) + (90 if len(rows) == 1 else 0))
+            pos[i] = (960 + (j - (len(idx) - 1) / 2) * (D + 140), 300 + r * (D + 150) + (90 if len(rows) == 1 else 0))
 
     def draw(s, k):
         headline(s, "!!prt", d.get("title", "Our team"), 0, 100, 1920, 140, T, size=64, align="center")
@@ -736,10 +790,12 @@ def portrait_circles(ctx, d, variant):
                 cx, cy = 960, 520
             add_image(s, f"!!prp{i}", pics[i], cx - D / 2, cy, D, D, mask="circle", fit="cover",
                       line=(T["accent"], 3, 0.9), alpha=1 if k else 0.0)
-            headline(s, f"!!prn{i}", m["name"], cx - 160, cy + D + 18, 320, 50, T, size=28, align="center",
-                     alpha=1 if k else 0)
-            label(s, f"!!prr{i}", m.get("role", ""), cx - 160, cy + D + 72, T, w=320, align="center", color=T["accent"],
+            # Name BOTTOM-anchored to a fixed baseline; role sits below with air — a long name in a
+            # substituted wider font wraps UP toward the photo, never onto the role line.
+            headline(s, f"!!prn{i}", m["name"], cx - 160, cy + D + 2, 320, 84, T, size=28, align="center",
+                     anchor="bottom", alpha=1 if k else 0)
+            label(s, f"!!prr{i}", m.get("role", ""), cx - 160, cy + D + 98, T, w=320, align="center", color=T["accent"],
                   alpha=1 if k else 0)
         ctx.furniture(s)
 
-    return scene(ctx.prs, 2, draw, durations=[1.0, 1.6], bg=ctx.tex("team"), auto=[0], tag="portrait-circles")
+    return scene(ctx.prs, 2, draw, durations=[1.0, 1.6], bg=ctx.tex("team"), first="fade", auto=[0], tag="portrait-circles")

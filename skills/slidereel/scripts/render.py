@@ -6,7 +6,9 @@ but every slide IS a keyframe, so the stills show exactly where things land).
 
 Writes outdir/slide-NN.png and outdir/contact.png (grid of all slides).
 Note: LibreOffice ignores some effects (glass bg fill, glow, soft edges);
-PowerPoint will look better, never worse, than these previews.
+PowerPoint will look better, never worse, than these previews. Without LibreOffice the
+script falls back to Spire.Presentation (pip install Spire.Presentation) — its free trial
+stamps an "Evaluation Warning" strip on previews, so use it for layout QA only.
 """
 import glob
 import os
@@ -47,19 +49,40 @@ def _pdf_to_pngs(pdf, outdir):
         page.get_pixmap(dpi=60).save(os.path.join(outdir, f"slide-{i:02d}.png"))
 
 
+def _render_spire(pptx, outdir):
+    """Fallback when LibreOffice is absent: Spire.Presentation rasterises each slide directly
+    (its PDF export caps at 10 pages in the trial, but per-slide images do not)."""
+    from spire.presentation import Presentation
+    prs = Presentation()
+    prs.LoadFromFile(pptx)
+    try:
+        for i in range(prs.Slides.Count):
+            img = prs.Slides[i].SaveAsImage()
+            with open(os.path.join(outdir, f"slide-{i + 1:02d}.png"), "wb") as f:
+                f.write(bytes(img.ToArray()))
+    finally:
+        prs.Dispose()
+    print("render: LibreOffice not found — used Spire.Presentation (trial watermark strip on previews)")
+
+
 def render(pptx, outdir, cols=4):
     os.makedirs(outdir, exist_ok=True)
-    soffice = find_soffice()
-    if not soffice:
-        raise SystemExit("render: LibreOffice not found — install it for previews (the deck itself is fine; "
-                         "previews are optional QA)")
-    tmp = tempfile.mkdtemp()
-    subprocess.run([soffice, "--headless", "--convert-to", "pdf", "--outdir", tmp, pptx],
-                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
-    pdf = glob.glob(os.path.join(tmp, "*.pdf"))[0]
     for f in glob.glob(os.path.join(outdir, "slide-*.png")):
         os.remove(f)
-    _pdf_to_pngs(pdf, outdir)
+    soffice = find_soffice()
+    if soffice:
+        tmp = tempfile.mkdtemp()
+        subprocess.run([soffice, "--headless", "--convert-to", "pdf", "--outdir", tmp, pptx],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+        pdf = glob.glob(os.path.join(tmp, "*.pdf"))[0]
+        _pdf_to_pngs(pdf, outdir)
+    else:
+        try:
+            _render_spire(pptx, outdir)
+        except ImportError:
+            raise SystemExit("render: LibreOffice not found — install it for previews, or "
+                             "`pip install Spire.Presentation` for watermarked previews "
+                             "(the deck itself is fine; previews are optional QA)")
     files = sorted(glob.glob(os.path.join(outdir, "slide-*.png")),
                    key=lambda f: int(os.path.basename(f)[6:-4]))
     tiles = []

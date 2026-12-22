@@ -207,16 +207,20 @@ class ImagePlan:
         self.warnings: list[str] = []
 
     def slot(self, sid, subject, aspect="16:9", slide=None, use="", search=None, prompt=None,
-             focus=(0.5, 0.5), grade_mode=None, cutout=False):
+             focus=(0.5, 0.5), grade_mode=None, cutout=False, zoom=1.0):
         """subject: WHAT is in the picture (concrete, visual, no abstractions).
         aspect: the box it fills (16:9 full-bleed, 3:2 half slide, 1:1 / 4:5 portraits, 3:1 banner).
-        cutout=True -> transparent PNG of the subject only (for layering/parallax)."""
+        cutout=True -> transparent PNG of the subject only (for layering/parallax).
+        zoom: how far a camera-tour stop zooms into this image (1 = no zoom). A 3x zoom needs a
+        source at least ~1920*3 px on the long side or the zoomed stop goes soft (pro_morph.md)."""
         w, h = ASPECTS.get(aspect, (1920, 1080))
         orient = "wide landscape" if w > h * 1.2 else ("tall portrait" if h > w * 1.2 else "square")
         if prompt is None:
             bits = [subject, self.style_words, f"{orient} composition, {aspect} aspect ratio"]
             if cutout:
                 bits.append("isolated subject on a fully transparent background, clean edges")
+            elif zoom and zoom > 1:
+                bits.append(f"ultra high resolution, {zoom:g}x zoom will be applied, crisp fine detail everywhere")
             else:
                 bits.append("leave calm negative space for text" if "full-bleed" in use or "behind" in use
                             else "subject clearly framed")
@@ -225,7 +229,7 @@ class ImagePlan:
         if search is None:
             search = subject.split(",")[0] + (" png transparent" if cutout else " high resolution photo")
         self.slots[sid] = dict(id=sid, subject=subject, aspect=aspect, slide=slide, use=use, search=search,
-                               prompt=prompt, focus=list(focus), grade=grade_mode, cutout=cutout,
+                               prompt=prompt, focus=list(focus), grade=grade_mode, cutout=cutout, zoom=float(zoom or 1.0),
                                file=f"{sid}.{'png' if cutout else 'jpg'}")
         return self
 
@@ -250,10 +254,15 @@ class ImagePlan:
         with Image.open(src) as im:
             longest = max(im.size)
         need = 1400 if s["aspect"] in ("16:9", "21:9", "3:1") else 800
+        zoom = float(s.get("zoom") or 1.0)
+        if zoom > 1:                               # camera-tour: the zoomed stop must still be sharp
+            need = max(need, int(1920 * zoom))
         if longest < need:
             self.warnings.append(f"{sid}: only {longest}px on the long side (needs ≥ {need}px for "
-                                 f"'{s['use'] or s['aspect']}') — will look soft; find/generate a bigger one")
-        out = prepare(src, os.path.join(self.folder, "_prep"), name=sid)
+                                 f"'{s['use'] or s['aspect']}'" + (f" at {zoom:g}x camera zoom" if zoom > 1 else "") +
+                                 ") — will look soft; find/generate a bigger one")
+        out = prepare(src, os.path.join(self.folder, "_prep"), name=sid,
+                      max_side=max(2560, int(1920 * zoom)) if zoom > 1 else 2560)
         if s.get("grade"):
             gout = os.path.join(self.folder, "_prep", f"{sid}_g" + os.path.splitext(out)[1])
             out = grade(out, gout, self.T, s["grade"])

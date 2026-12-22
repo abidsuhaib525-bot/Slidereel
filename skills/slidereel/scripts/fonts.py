@@ -129,13 +129,20 @@ def text_block(text, family, size_pt, width_px, bold=False, italic=False, spacin
 
 def fit_size(text, family, size_pt, width_px, height_px, bold=False, italic=False, spacing_pt=0.0,
              leading=1.2, wrap_text=True, min_pt=10):
-    """Largest size <= size_pt whose wrapped text fits the box (and never wraps a single word)."""
+    """Largest size <= size_pt whose wrapped text fits the box (and never wraps a single word).
+
+    Candidates are evaluated at the values that will actually be written to the pptx XML
+    (sz and spc are stored as integer hundredths of a point, truncated). Fitting at the
+    unrounded size/spacing could pass a knife-edge wrap that flips to an extra line once
+    written — evaluating the truncated values keeps builder and checker in exact agreement."""
     s = size_pt
     while s > min_pt:
-        w, h, n = text_block(text, family, s, width_px, bold, italic, spacing_pt * s / size_pt, leading, wrap_text)
-        longest_word = max((measure(x, family, s, bold, italic) for x in re.split(r"\s+", text) if x), default=0)
-        if w <= width_px * 1.01 and h <= height_px * 1.02 and longest_word <= width_px:
-            return s
+        sr = int(s * 100) / 100.0                      # XML sz truncation
+        spc = int(spacing_pt * s / size_pt * 100) / 100.0   # XML spc truncation (scales with size)
+        w, h, n = text_block(text, family, sr, width_px, bold, italic, spc, leading, wrap_text)
+        longest_word = max((measure(x, family, sr, bold, italic, spc) for x in re.split(r"\s+", text) if x), default=0)
+        if w <= width_px and h <= height_px and longest_word <= width_px:
+            return sr
         s *= 0.95
     return min_pt
 

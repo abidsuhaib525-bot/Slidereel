@@ -1,6 +1,7 @@
 ---
 name: slidereel
-description: Design and build cinematic, Morph-animated PowerPoint (.pptx) decks where every slide is a keyframe. Decks are assembled from a Scene Library of tested multi-layer kits (curtain reveals, knockout fly-throughs, tab navigation, part wheels, ring dials, zoom hubs, member pocket cards, Swiss block reflows, orbiting 3D models), chained in a style family over a moving ambient scene layer, with colours and fonts (any Google Font) designed from the topic. Runs a short intake (topic, theme, images, exact slide count, members), proposes topic-specific themes, writes a JSON plan with the exact slide count, builds it in one command, checks motion, overflow and contrast, and ships the deck plus its fonts. Use it whenever someone wants a presentation, slides or a PPT that should look animated, cinematic, premium or "morph style" — class and university projects, group presentations with member slides, pitch decks, product or 3D showcases — or wants a dull deck redesigned, even if they never say "morph".
+description: Design and build cinematic, Morph-animated PowerPoint (.pptx) decks where every slide is a keyframe. Decks are assembled from a Scene Library of tested multi-layer kits (curtain reveals, knockout fly-throughs, tab navigation, part wheels, ring dials, zoom hubs, member pocket cards, Swiss block reflows, orbiting 3D models, Prezi-style camera tours over one
+canvas, colour spotlight lenses over grey photos, one-by-one timeline builds), chained in a style family over a moving ambient scene layer, with colours and fonts (any Google Font) designed from the topic. Runs a short intake (topic, theme, images, exact slide count, members), proposes topic-specific themes, writes a JSON plan with the exact slide count, builds it in one command, checks motion, overflow and contrast, and ships the deck plus its fonts. Use it whenever someone wants a presentation, slides or a PPT that should look animated, cinematic, premium or "morph style" — class and university projects, group presentations with member slides, pitch decks, product or 3D showcases — or wants a dull deck redesigned, even if they never say "morph".
 ---
 
 # SlideReel: cinematic Morph decks for PowerPoint
@@ -101,14 +102,61 @@ Read `references/themes.md` now.
 ### 3. Family + outline
 1. Write the 5-line **Creative Brief** (`ideation.md` §1: truth, tension, feeling, audience, the
    theme's world).
-2. Choose a **style family** from `DESIGN.md` that fits the mood. Don't reuse the family of the
+2. Choose a **style family** from `DESIGN.md` that fits the mood — or derive it from the topic
+   with the design engine (§3c) and override only for a reason. Don't reuse the family of the
    user's previous deck (see `ideas_used.json`).
 3. Split the content into the family's shape. For example, atlas = 4–7 parallel topics (tabs),
-   heritage = 3–6 parts, zoom-map = 2–4 chapters.
+   heritage = 3–6 parts, zoom-map = 2–4 chapters. If ONE image *is* the content (a map, dashboard,
+   diagram, photo to search feature by feature), use the **tour** pattern instead: `camera-tour` /
+   `spotlight-tour` (read `references/pro_morph.md` first — hi-res and colour rules there).
 4. Pick the **1–2 signature moments**: where the topic deserves its own scene. Use the hero object
    and Verb Rule from `ideation.md` for these only.
 5. Show the user, in a few lines, the family, the outline and the signature idea. Proceed unless
    they object.
+
+### 3b. Freshness — never open the same way twice
+
+Websites never open alike; decks must not either. Before planning scenes:
+- **Rotate the opener**: `from plan_deck import opener_for` — picks from diagonal-welcome,
+  split-welcome, curtain-ribbons, slash-reveal, knockout-pan, text-morph, hero-tabs,
+  letter-build, door-open, image-word, parallax-pan by deck identity (title + brand) — or
+  topic-matched when a topic is given (§3c). Never reuse the previous deck's opener for the
+  same audience.
+- **Rotate the theme**: `theme_for(title, brand)` (offset from the opener pick, over the six
+  presets). The same dark navy on every deck is a tell.
+- **Vary the middle**: a quiet divider (`quote-focus`) or a `ticker-divider` every ~12 slides;
+  vary the ambient dressing; don't march through a family chain in the identical order twice.
+- **Rotate mechanisms, not just colours**: `from plan_deck import scene_pool_for` returns one
+  seeded kit per pool (open / proof / data / people / services / divider / agenda / close). Build the
+  outline from two different decks' pools and they should share almost no scene mechanisms —
+  if both decks have a wheel, tabs and circles, redo one of them (bento-grid, accordion and
+  path-journey exist precisely so services/data/journey don't always mean wheel/tabs/timeline).
+- **Rotate the closer too**: `closer_for(title, brand)` picks from credits-roll, big-signoff,
+  block-reflow, text-morph, ring-close. A "Thank you" must never end every deck identically —
+  if the last deck closed on the credits roll, this one closes differently.
+
+### 3c. Design engine — the topic designs the deck
+
+Kits alone don't make a deck fresh; the DESIGN must be derived from the topic. Before the kit
+plan, run `from plan_deck import design_brief; b = design_brief(title, brand, topic)` (or
+`plan_deck.py brief --title … --brand … --topic …`). It classifies the topic into an archetype —
+**heritage** (food/culture/faith), **journey** (travel/places), **pitch** (startup/product),
+**report** (annual/finance/data), **people** (team/school/community), **showcase**
+(portfolio/work), **process** (how-it-works/making-of), **celebration** (welcome/thank-you/event)
+— and fixes, per archetype: the theme-preset family, the font pairing, the opener and closer
+pools, the section mechanisms, the ambient layer, the pace (calm / steady / fast) and the beat
+structure (the template-series arc: cover → agenda → proof/data → divider → closer). Inside the
+archetype the pick is still seeded by title + brand, so consecutive decks differ — but a food
+deck never opens like a pitch deck, and a report never closes like a birthday invite.
+- **Use the brief's theme + fonts** as the starting theme (override only with a reason you can
+  say out loud). Theme is derived, not drawn at random.
+- **Build the outline from `b["structure"]`** beats with `b["mechanisms"]` kits; the first beat
+  uses `b["opener"]`, the last `b["closer"]`. `opener_for(title, brand, topic)`,
+  `theme_for(…topic)`, `closer_for(…topic)` and `scene_pool_for(…topic)` all read the same brief.
+- `plan_deck.py suggest --slides N --topic "…" --title "…" --brand "…"` bakes the brief into the
+  skeleton (topic-matched family, opener/closer swapped in, brief theme + fonts, brief in the
+  JSON for the record). If the topic matches nothing (`general`), the legacy seeded rotation
+  applies — still fresh, just not topic-flavoured.
 
 ### 4. Kit plan (exact slide count)
 ```bash
@@ -179,6 +227,9 @@ python3 $SK/scripts/render.py work/deck.pptx work/prev          # then LOOK at c
 - **sparse slides**: under 4 visible objects. That is fine for a poster beat but flat for content.
 - **3D**: more than one model, renamed models, flat camera moves (< 1.5× size and < 30° orbit) and
   jumps over 90°
+- **duration**: a Morph over 2.5 s (cutscene territory; pro range 0.75–2 s, `pro_morph.md` §5)
+- **text size morphs**: the same `!!` text changing point size >30% (keep pt constant, morph the box)
+- **charts under Morph**: native charts only crossfade — shapes or a frozen picture instead
 - **parked bloat**: more than 60 off-canvas objects on a slide
 - **speaker notes**: how many slides have none
 
@@ -218,7 +269,8 @@ and `plan_deck.py suggest --history` read this file.
 - Type does the heavy lifting: a refined or a bold voice, used consistently. Mono labels.
   Big numbers.
 - 1920×1080 canvas, 112 px margins, 12-column grid. Brand label top-left, navigation bottom-right.
-- Timing: 1.2–1.6 s for content, 2.5–3 s for camera moves. Only Morph and Fade. No bounces or spins.
+- Timing: 0.75–1.2 s for content, 1.0–1.6 s for pan/zoom, at most ~2 s for a hero camera move.
+  Only Morph and Fade. No bounces or spins. (Morph's 2 s default is too slow live — `pro_morph.md` §5.)
 
 ## Morph rules that never break
 - **Same object = same name** on both slides, prefixed `!!`. Names are unique per slide; no
@@ -233,6 +285,12 @@ and `plan_deck.py suggest --history` read this file.
 - Text that changes in a same-named box crossfades. Use `option="byWord"/"byChar"` for word motion.
 - Pass-through keyframes get `advance_after=0` (or `auto=[k]` in `scene`).
 - Dim text with `mix()` colours, not transparency. Use `alpha=0` only for fully hidden states.
+- **Text keeps its point size** between keyframes (fit once to the longest string); morph position/box,
+  not pt. Never type *inside* a morphing shape — shape `!!box` + separate text `!!box-text`.
+- **Don't morph scene breaks or charts.** New topic with nothing in common → short Fade/cut. Native
+  charts, video and SmartArt don't morph (shapes R12, or a frozen picture for chart zooms).
+- **Zooming into a picture needs the pixels**: a Z× camera stop needs ≥1920×Z px on the long side
+  (declare `zoom=` on the image slot). Spotlight lenses move the *crop*, never the picture.
 - Keep slides light: ~60 shapes, ~90 counting parked ones. Drop parked elements that neither
   neighbouring keyframe needs. Images ≤ 2560 px (`prepare()` handles this).
 
@@ -261,6 +319,7 @@ and `plan_deck.py suggest --history` read this file.
 | `ambient.apply(prs, "orbs", modes, T)` (plan key `"ambient"`) | deck-wide scene layer behind every slide |
 | `add_model3d(s, "!!model", glb, x, y, w, h, rotx, roty, rotz)` · `model3d.py samples/fetch/info/preview` | native 3D model that morphs (orbit/tilt/zoom) |
 | `kits.Ctx` / `run_kit(ctx, name, data, variant)` | use kits inside a hand-written build script |
+| `camera-tour` · `spotlight-tour` · `morph-timeline` · `text-morph` kits | pro playbook patterns (`references/pro_morph.md`): canvas camera, lens, timeline build, byWord/byChar text |
 
 Fills: `"#hex"`, `("#hex", alpha)`, `{"linear": deg, "stops": [(pos, "#hex", alpha?)…]}`,
 `{"radial": True, …}`, `None`. Lines: `None | "#hex" | ("#hex", width_px, alpha)`.
@@ -271,6 +330,7 @@ Fills: `"#hex"`, `("#hex", alpha)`, `{"linear": deg, "stops": [(pos, "#hex", alp
 | `DESIGN.md` | every deck: design language, style families, what looks cheap |
 | `references/kits.md` | step 4: kit catalog, data fields, plan example, custom scenes, adding new kits |
 | `references/morph_craft.md` | before any custom scene, or when a transition looks wrong: object roles, visible-motion thresholds, staggering, rhythm, opacity layers, contrast, narrative structures |
+| `references/pro_morph.md` | when the deck is a camera tour / spotlight / timeline / word-morph, or a transition feels slow or blinky: duration bands, hi-res zoom rule, crop-not-drag lens, same-size text rule, when NOT to morph, failure checklist |
 | `references/style_worlds.md` | step 2 and step 4: 51 visual worlds (mood, palette seed, signature gesture, matching ambient set) |
 | `references/models3d.md` | when the topic is an object or the user has a .glb: sourcing, licences, camera language |
 | `references/ideation.md` | step 3 (creative brief) and for the 1–2 signature scenes: hero object, verb rule, cinematic grammar, art-director review |

@@ -85,5 +85,10 @@ user can combine; just re-render.
 Notice what stays constant: each accent is an **object** (stain, ticker, ink), each canvas is a
 **surface** (paper, glass, night). That is the habit to copy, not the hex values.
 
+**Camera/spotlight decks:** the canvas image takes the theme's `match` treatment (never
+duotone — stops must stay legible). A `spotlight-tour` photo keeps **natural colour**; only
+its grey twin is tinted toward your `bg` (the kit's `mono` grade), and the lens ring + caption
+use your one accent. State the image treatment in the option one-liner as usual.
+
 If the user gives brand colours or a logo: every option keeps their accent; options then differ in
 canvas (dark/light), type (`pair`) and image treatment instead.

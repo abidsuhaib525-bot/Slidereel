@@ -50,7 +50,11 @@ def load_custom(path, func):
 
 
 LIST_FIELD = {"hero-tabs": "tabs", "glass-pills": "items", "part-wheel": "parts", "ring-dial": "topics",
-              "pocket-cards": "members", "model-orbit": "shots", "block-reflow": "statements"}
+              "pocket-cards": "members", "model-orbit": "shots", "block-reflow": "statements",
+              "camera-tour": "stops", "spotlight-tour": "stops", "morph-timeline": "points",
+              "text-morph": "phrases", "quote-focus": "quotes", "bento-grid": "items",
+              "accordion": "panels", "path-journey": "points", "filmstrip-rail": "items",
+              "chapter-menu": "tiles", "funnel-flow": "stages"}
 
 
 def count(plan):

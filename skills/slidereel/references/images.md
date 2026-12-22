@@ -30,6 +30,10 @@ Rules for slots:
   photo in a Pakistan deck is wrong (it is in India); a generic mosque labelled "Faisal
   Mosque" is wrong. Check every image against the slide text before placing it.
 - About 1 image per content keyframe-group; a 15-slide deck typically needs 8–14 images.
+- **Zoomed into? Declare it.** If a `camera-tour` stop zooms Z× into this image, pass
+  `zoom=Z` to the slot: the prompt asks for ultra-high resolution, `plan.get()` keeps
+  ≥1920×Z px instead of the usual 2560 cap, and `plan.report()` warns if the file is too
+  small. A 3× zoom on a 2560 px file lands on blur — that is the #1 camera-tour failure.
 
 ## 2. Get the images — in this order
 
@@ -62,7 +66,8 @@ user didn't), re-run the build script — `plan.get()` picks them up automatical
 Mixed is fine: search the real places, generate the metaphors, ask for the rest.
 
 ## 3. Prepare (automatic in `plan.get`)
-- `prepare()` resizes to ≤ 2560 px, converts to JPG (PNG only if real transparency), fixes
+- `prepare()` resizes to ≤ 2560 px (≤ 1920×`zoom` px for zoom slots — never shrink a camera-tour
+  canvas below what its deepest stop needs), converts to JPG (PNG only if real transparency), fixes
   orientation, takes the first frame of GIFs. Keeps decks small — the author's original decks were
   15–52 MB because photos went in uncompressed. Target: whole deck < 20 MB.
 - `plan.report()` lists missing slots and low-resolution images — fix or mention them.
@@ -82,7 +87,9 @@ Mixed is fine: search the real places, generate the metaphors, ask for the rest.
 | **Knockout word** | photo underneath + `add_knockout("HERITAGE")` on top; next keyframe `zoom=3.5, alpha=0` | chapter dividers, thank-you |
 | **Image-filled text** | `add_text(..., image_fill=path)` (editable text; renders in PowerPoint only) | when the word must stay editable |
 | **Frosted dial / glass** | blurred copy of the slide's photo as slide background + `useBgFill` shapes | wheels, hubs over photos |
-| **Ken Burns** | same photo slightly larger/shifted on the next keyframe (2.5–3 s) | any photo slide with time to breathe |
+| **Ken Burns** | same photo slightly larger/shifted on the next keyframe (1.6–2 s) | any photo slide with time to breathe |
+| **Camera canvas** | one picture, box moves/scales/rotates per stop (`camera-tour` kit, R31) | maps, dashboards, diagrams, posters — the picture IS the deck |
+| **Spotlight lens** | aligned colour copy cropped to a lens over the grey photo (`spotlight-tour` kit, R32) | team photos, anatomy, one region of a map — move the crop, never the picture |
 | **Portrait circles** | `mask="circle"`, 160–220 px, name in `headline` 22 pt + role `label` | team slides |
 
 Placement rules:

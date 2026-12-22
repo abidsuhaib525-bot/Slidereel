@@ -12,6 +12,11 @@ problems that silently ruin Morph:
   WARN   text that overflows its box or overlaps other text (measured with the real fonts)
   WARN   a mechanic (scene tag) used > 3 times, or the same mechanic in two scenes in a row
   ERROR  slide count differs from --expect N (the user's requested count)
+  WARN   a Morph longer than 2.5 s (feels like a cutscene; pro range 0.75-2 s, see references/pro_morph.md)
+  WARN   a native chart on a Morph slide (charts only crossfade; build bars from shapes or Paste-as-Picture)
+  WARN   the same !! text changes font size >30% between keyframes (keep the pt size, morph the box/position)
+  WARN   a line/shape drawn over (or strikethrough-behind) visible text: thin shapes crossing the
+         used text rect, or a filled shape later in z-order covering >20% of a text
   INFO   elements that appear/disappear (they fade instead of moving — park them
          off-canvas on the neighbour slide if you want a fly-in)
 Exit code 1 if any ERROR.
@@ -90,7 +95,7 @@ def transition(root):
 PX = 6350.0
 
 
-def _text_rects(root, slide_w_px=1920, slide_h_px=1080):
+def _text_rects(root, slide_w_px=1920, slide_h_px=1080, width_scale=1.0):
     """Visible text shapes -> list of (name, box, used_rect, overflow_px). Uses the real fonts."""
     import os
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -120,7 +125,7 @@ def _text_rects(root, slide_w_px=1920, slide_h_px=1080):
         rins = int(bp.get("rIns", 91440)) / PX if bp is not None else 14.4
         tins = int(bp.get("tIns", 45720)) / PX if bp is not None else 7.2
         bins = int(bp.get("bIns", 45720)) / PX if bp is not None else 7.2
-        tw = max(1, w - lins - rins)
+        tw = max(1, (w - lins - rins) * width_scale)   # <1.0 simulates a wider substitute font
         used_w = used_h = 0
         visible = False
         broken = []
@@ -161,6 +166,8 @@ def _text_rects(root, slide_w_px=1920, slide_h_px=1080):
                     if fonts.measure(word, fam, sz, bold, spacing_pt=spc) > tw * 1.01:
                         broken.append(word)
             used_w, used_h = max(used_w, bw), used_h + bh
+        if width_scale != 1.0 and not wrap_:
+            used_w = used_w / width_scale   # unwrapped lines simply get wider under substitution
         if not visible:
             continue
         name = sp.find(".//p:cNvPr", NS).get("name", "")
@@ -207,6 +214,75 @@ def geometry(root, emu_per_px=6350):
              int(ext.get("cx")) / emu_per_px, int(ext.get("cy")) / emu_per_px, int(xf.get("rot", 0)) / 60000]
         out[norm(nv.get("name", ""))] = g
     return out
+
+
+def _text_sizes(root):
+    """norm(name) -> (font size pt, box w px, box h px) of the first run of every text shape."""
+    out = {}
+    tree = root.find(".//p:cSld/p:spTree", NS)
+    if tree is None:
+        return out
+    for sp in tree.findall(".//p:sp", NS):
+        tx = sp.find("p:txBody", NS)
+        if tx is None:
+            continue
+        rPr = tx.find(".//a:r/a:rPr", NS)
+        if rPr is None:
+            continue
+        nv = sp.find(".//p:cNvPr", NS)
+        xf = sp.find("p:spPr/a:xfrm", NS)
+        if nv is not None and rPr.get("sz") and xf is not None:
+            ext = xf.find("a:ext", NS)
+            w = int(ext.get("cx")) / 6350 if ext is not None else 0
+            h = int(ext.get("cy")) / 6350 if ext is not None else 0
+            out[norm(nv.get("name", ""))] = (int(rPr.get("sz")) / 100, w, h)
+    return out
+
+
+def _shape_boxes(root, emu_per_px=6350):
+    """Top-level shapes in z-order with rotated AABBs: (name, tag, (x,y,w,h), filled, alpha0, has_text)."""
+    import math as _math
+    tree = root.find(".//p:cSld/p:spTree", NS)
+    out = []
+    if tree is None:
+        return out
+    for el in tree:
+        tag = etree.QName(el).localname
+        if tag not in ("sp", "pic", "grpSp", "graphicFrame", "cxnSp"):
+            continue
+        nv = el.find(".//p:cNvPr", NS)
+        xf = el.find("p:spPr/a:xfrm", NS)
+        if xf is None:
+            xf = el.find("p:grpSpPr/a:xfrm", NS)
+        if xf is None:
+            continue
+        off, ext = xf.find("a:off", NS), xf.find("a:ext", NS)
+        if off is None or ext is None:
+            continue
+        x, y = int(off.get("x")) / emu_per_px, int(off.get("y")) / emu_per_px
+        w, h = int(ext.get("cx")) / emu_per_px, int(ext.get("cy")) / emu_per_px
+        rot = int(xf.get("rot", 0)) / 60000
+        if rot % 360:
+            th = _math.radians(rot); cx, cy = x + w / 2, y + h / 2
+            pts = [(cx + dx * _math.cos(th) - dy * _math.sin(th), cy + dx * _math.sin(th) + dy * _math.cos(th))
+                   for dx, dy in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))]
+            xs = [q[0] for q in pts]; ys = [q[1] for q in pts]
+            x, y, w, h = min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)
+        filled = alpha0 = False
+        spPr = el.find("p:spPr", NS)
+        if spPr is not None:
+            for ch in spPr:
+                if etree.QName(ch).localname in ("solidFill", "gradFill", "blipFill", "pattFill"):
+                    filled = True
+                    a = ch.find(".//a:alpha", NS)
+                    if a is not None and int(a.get("val", 100000)) < 3000:
+                        alpha0 = True
+        has_text = tag == "sp" and el.find(".//p:txBody//a:t", NS) is not None
+        out.append(((nv.get("name", "") if nv is not None else ""), tag, (x, y, w, h), filled, alpha0, has_text))
+    return out
+
+
+CHART_EL = "{http://schemas.openxmlformats.org/drawingml/2006/chart}chart"
 
 
 def motion_strength(pg, cg):
@@ -257,6 +333,8 @@ def main(path, verbose=False, expect=None):
     moves = []
     prev_geo = {}
     prev_models = []
+    prev_sizes = {}
+    prev_used_h = {}
     notes_missing = 0
     for i, sp in enumerate(order, 1):
         root = etree.fromstring(z.read(sp))
@@ -298,6 +376,42 @@ def main(path, verbose=False, expect=None):
             if dy > 100:
                 msgs.append(f"  WARN  3D orbit jumps {dy:.0f}° — over ~90° disorients; add a keyframe"); warns += 1
         prev_models = mods
+        if kind == "MORPH" and dur and dur > 2.5:
+            msgs.append(f"  WARN  Morph runs {dur:.1f}s — over ~2s it feels like a cutscene the presenter "
+                        f"waits for; pro range is 0.75-1.5s for content, up to ~2s for a camera move")
+            warns += 1
+        if kind == "MORPH" and any(el.tag == CHART_EL for el in root.iter()):
+            msgs.append("  WARN  native chart on a Morph slide — charts do not morph, they crossfade; "
+                        "build the bars from shapes (recipes R12) or freeze the chart as a picture for zoom moves")
+            warns += 1
+        sizes = _text_sizes(root)
+        rects_all = _text_rects(root)   # reused by the text-layout checks below
+        cur_used_h = {norm(nm): used[3] for nm, _bx, used, _ov, _br in rects_all}
+        if kind == "MORPH" and prev_sizes:
+            worst = None
+            for nm in set(sizes) & set(prev_sizes):
+                a, aw, ah = prev_sizes[nm]; b, bw, bh = sizes[nm]
+                if a and b and max(a, b) / min(a, b) > 1.3 and (worst is None or max(a, b) / min(a, b) > worst[3]):
+                    # A safe "zoom morph": the GLYPH height scales with the font (no vertical
+                    # reflow mid-flight) and the box width narrows no faster than the glyphs (no
+                    # mid-morph re-wrap). Box height alone misjudges bottom-anchored hero titles
+                    # whose box is deliberately taller than the glyphs.
+                    fr = b / a
+                    uh_a, uh_b = prev_used_h.get(nm, 0), cur_used_h.get(nm, 0)
+                    hr = (uh_b / uh_a) if uh_a and uh_b else (bh / ah if ah and bh else 0)
+                    zoom_morph = bool(aw and bw) and hr and abs(hr - fr) / fr < 0.15 and (bw / aw) >= fr * 0.85
+                    worst = (nm, a, b, max(a, b) / min(a, b), zoom_morph)
+            if worst:
+                if worst[4]:
+                    msgs.append(f"  info  '{worst[0]}' shrinks {worst[1]:.0f}pt -> {worst[2]:.0f}pt with its box "
+                                f"(zoom morph — fine in PowerPoint 365, crossfades elsewhere)")
+                else:
+                    msgs.append(f"  WARN  '{worst[0]}' changes font size {worst[1]:.0f}pt -> {worst[2]:.0f}pt: "
+                                f"keep the point size the same on both keyframes and morph position/box instead "
+                                f"(size morphs crossfade and re-wrap outside PowerPoint 365)")
+                    warns += 1
+        prev_sizes = sizes
+        prev_used_h = cur_used_h
         parked = sum(1 for n, g in geo.items() if not (g[0] + g[2] > 0 and g[0] < 1920 and g[1] + g[3] > 0 and g[1] < 1080))
         if parked > 60:
             msgs.append(f"  WARN  {parked} parked (off-canvas) objects — drop the ones neither neighbour needs"); warns += 1
@@ -306,7 +420,11 @@ def main(path, verbose=False, expect=None):
             notes_missing += 0 if has_notes else 1
         visible = [n for n, g in geo.items() if n not in FURNITURE and not n.startswith("amb-") and g[0] + g[2] > 0 and g[0] < 1920
                    and g[1] + g[3] > 0 and g[1] < 1080]
-        if len(visible) < 4:
+        if len(visible) == 0:
+            msgs.append("  WARN  slide has NO visible content (everything parked off-canvas or transparent) — "
+                        "a blank frame reads as a glitch; give it a title beat, or park content just entering the edge")
+            warns += 1; flat += 1
+        elif len(visible) < 4:
             msgs.append(f"  info  only {len(visible)} visible objects — fine for a poster beat, flat if it is a content slide")
             flat += 1
         if kind == "MORPH" and prev is not None:
@@ -336,7 +454,7 @@ def main(path, verbose=False, expect=None):
                 msgs.append(f"  info  {len(new)} fade in, {len(gone)} fade out")
             msgs.append(f"  info  morphing pairs: {len(common)}")
         # text layout: overflow + overlaps (measured with the real fonts)
-        rects = _text_rects(root)
+        rects = rects_all
         for nm, box, used, ov, broken in rects:
             if ov > 12:
                 msgs.append(f"  WARN  text overflows its box by ~{int(ov)}px: '{nm}' (shorten, widen, or fit=True)")
@@ -352,6 +470,52 @@ def main(path, verbose=False, expect=None):
                 if inter > 0.04 * small and inter > 300:
                     msgs.append(f"  WARN  text overlaps: '{rects[i_][0]}' x '{rects[j_][0]}'")
                     warns += 1
+        # Font-substitution simulation: measure every block ~18% wider (as if the audience's
+        # PowerPoint/LibreOffice lacks the deck fonts and substitutes a wider face) and flag stacks that
+        # only collide that way — fragile layout, invisible to real-font measurement.
+        real_by = {nm: used for nm, _b, used, _o, _br in rects}
+        sim = _text_rects(root, width_scale=0.75)
+        sim_warned = 0
+        for i_ in range(len(sim)):
+            for j_ in range(i_ + 1, len(sim)):
+                if real_by.get(sim[i_][0]) and real_by.get(sim[j_][0]) and \
+                        _overlap(real_by[sim[i_][0]], real_by[sim[j_][0]]) > 0:
+                    continue   # already warned above with real fonts
+                a_, b_ = sim[i_][2], sim[j_][2]
+                inter = _overlap(a_, b_)
+                small = min(a_[2] * a_[3], b_[2] * b_[3]) or 1
+                if inter > 0.10 * small and inter > 600 and sim_warned < 2:
+                    msgs.append(f"  WARN  '{sim[i_][0]}' x '{sim[j_][0]}' collide if the font is substituted "
+                                f"(simulated wider type) — bottom-anchor the title or give the stack air")
+                    warns += 1; sim_warned += 1
+        boxes = _shape_boxes(root)
+        zof = {b[0]: i for i, b in enumerate(boxes)}
+        hits = []
+        for nm, _box, used, _ov, _br in rects:
+            zi = zof.get(nm, -1)
+            uarea = max(used[2] * used[3], 1)
+            for bi, (bnm, btag, bb, bfilled, balpha0, btext) in enumerate(boxes):
+                if bnm == nm or btext or balpha0 or "mask" in bnm:
+                    continue
+                bx, by, bw, bh = bb
+                if bx + bw <= 0 or by + bh <= 0 or bx >= 1920 or by >= 1080:
+                    continue
+                ix = max(0, min(bx + bw, used[0] + used[2]) - max(bx, used[0]))
+                iy = max(0, min(by + bh, used[1] + used[3]) - max(by, used[1]))
+                if ix <= 0 or iy <= 0:
+                    continue
+                if bh <= 12 and bw >= 70 and ix > 40 and iy >= max(1.0, bh * 0.5):
+                    hits.append(f"line '{bnm}' crosses text '{nm}'")
+                elif bw <= 12 and bh >= 70 and iy > 30 and ix >= max(1.0, bw * 0.5):
+                    hits.append(f"line '{bnm}' crosses text '{nm}'")
+                elif bi > zi and bfilled and btag in ("sp", "pic") and ix * iy > 0.2 * uarea and ix * iy > 400:
+                    hits.append(f"shape '{bnm}' covers text '{nm}'")
+        for htxt in hits[:6]:
+            msgs.append(f"  WARN  {htxt} — move it clear of the text or draw it behind (shapes/lines must never cross glyphs)")
+            warns += 1
+        if len(hits) > 6:
+            msgs.append(f"  WARN  …and {len(hits) - 6} more shape-over-text hits on this slide")
+            warns += 1
         cs = root.find("p:cSld", NS)
         tag = (cs.get("name") or "")
         if tag.startswith("mk:"):
