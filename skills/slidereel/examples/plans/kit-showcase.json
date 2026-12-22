@@ -1,355 +1,1008 @@
 {
- "title": "Kit Showcase",
- "brand": "SlideReel · Kit Showcase",
- "out": "work/Kit_Showcase.pptx",
- "theme": {
-  "base": "custom",
-  "bg": "#0A1411",
-  "accent": "#D9B26A",
-  "pair": "poster"
- },
- "scenes": [
-  {
-   "kit": "curtain-ribbons",
-   "data": {
-    "pre_text": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ",
-    "title": "Human rights in *Islam*",
-    "kicker": "Islamic Studies",
-    "subtitle": "Rights, duties and the balance between them"
-   }
+  "title": "Kit Showcase",
+  "brand": "SlideReel · Kit Showcase",
+  "out": "work/Kit_Showcase.pptx",
+  "theme": {
+    "base": "custom",
+    "bg": "#0A1411",
+    "accent": "#D9B26A",
+    "pair": "poster"
   },
-  {
-   "kit": "knockout-pan",
-   "data": {
-    "word": "Introduction",
-    "kicker": "Chapter one",
-    "sub": "Where it all begins",
-    "exit": "fly"
-   }
-  },
-  {
-   "kit": "diagonal-welcome",
-   "data": {
-    "word": "Welcome",
-    "sub": "A tour of every SlideReel kit"
-   }
-  },
-  {
-   "kit": "slash-reveal",
-   "data": {
-    "line1": "Presented by",
-    "line2": "Group 3"
-   }
-  },
-  {
-   "kit": "hero-tabs",
-   "data": {
-    "title": "Incredible *Pakistan*",
-    "kicker": "Pakistan Studies",
-    "sub": "Culture, history and landscapes",
-    "tabs": [
-     {
-      "name": "Geography",
-      "icon": "map",
-      "heading": "From the sea to K2",
-      "body": "The Arabian Sea in the south, K2 in the north."
-     },
-     {
-      "name": "Culture",
-      "icon": "palette",
-      "heading": "A gallery on wheels",
-      "body": "Truck art turns lorries into folk art."
-     },
-     {
-      "name": "Cuisine",
-      "icon": "utensils",
-      "heading": "Food that tells stories",
-      "body": "Karahi, biryani and nihari."
-     },
-     {
-      "name": "Wildlife",
-      "icon": "paw-print",
-      "heading": "The markhor",
-      "body": "The national animal."
-     }
-    ]
-   }
-  },
-  {
-   "kit": "glass-pills",
-   "data": {
-    "items": [
-     {
-      "kicker": "Lahore",
-      "title": "The city that never sleeps",
-      "body": "Food streets and Mughal monuments."
-     },
-     {
-      "kicker": "Lahore",
-      "title": "Gardens and gates",
-      "body": "Thirteen historic gates."
-     }
-    ]
-   }
-  },
-  {
-   "kit": "part-wheel",
-   "data": {
-    "parts": [
-     {
-      "title": "Roads to the roof of the world",
-      "body": "Khunjerab Pass at 4,693 m."
-     },
-     {
-      "title": "A coast built for trade",
-      "body": "Karachi is the main seaport."
-     },
-     {
-      "title": "Mughal grandeur",
-      "body": "Badshahi Mosque, 1673."
-     },
-     {
-      "title": "A modern landmark",
-      "body": "Faisal Mosque, 1986."
-     }
-    ]
-   }
-  },
-  {
-   "kit": "ring-dial",
-   "data": {
-    "topics": [
-     {
-      "title": "Twisted pair",
-      "body": "Two insulated copper wires twisted together.",
-      "icon": "cable"
-     },
-     {
-      "title": "Coaxial",
-      "body": "A copper core inside a braided shield.",
-      "icon": "circle-dot"
-     },
-     {
-      "title": "Fibre optics",
-      "body": "Light pulses through glass.",
-      "icon": "zap"
-     },
-     {
-      "title": "Radio",
-      "body": "Waves in every direction.",
-      "icon": "radio"
-     },
-     {
-      "title": "Microwave",
-      "body": "Dish to dish, line of sight.",
-      "icon": "satellite-dish"
-     },
-     {
-      "title": "Satellite",
-      "body": "A relay in orbit.",
-      "icon": "satellite"
-     }
-    ]
-   }
-  },
-  {
-   "kit": "hex-hub",
-   "data": {
-    "title": "Four *chapters*",
-    "sections": [
-     {
-      "title": "Opportunity",
-      "icon": "lightbulb",
-      "anchor": "s1"
-     },
-     {
-      "title": "Market",
-      "icon": "chart-pie"
-     },
-     {
-      "title": "Solution",
-      "icon": "puzzle"
-     },
-     {
-      "title": "Model",
-      "icon": "layers"
-     },
-     {
-      "title": "Team",
-      "icon": "users"
-     }
-    ]
-   }
-  },
-  {
-   "kit": "section-zoom",
-   "anchor": "s1",
-   "data": {
-    "title": "Opportunity",
-    "icon": "lightbulb",
-    "sub": "Why now"
-   }
-  },
-  {
-   "kit": "icon-circles",
-   "data": {
-    "kicker": "02 — Market",
-    "title": "Three *audiences*",
-    "items": [
-     {
-      "icon": "school",
-      "title": "Students",
-      "body": "1.2M learners"
-     },
-     {
-      "icon": "briefcase",
-      "title": "Teachers",
-      "body": "40k schools"
-     },
-     {
-      "icon": "building",
-      "title": "Institutes",
-      "body": "900 campuses"
-     }
-    ]
-   }
-  },
-  {
-   "kit": "diamond-trio",
-   "data": {
-    "kicker": "03 — Solution",
-    "title": "One platform, *three* parts",
-    "items": [
-     {
-      "title": "Learn",
-      "body": "Short lessons",
-      "icon": "book-open"
-     },
-     {
-      "title": "Practice",
-      "body": "Daily quizzes",
-      "icon": "pencil"
-     },
-     {
-      "title": "Prove",
-      "body": "Certificates",
-      "icon": "award"
-     }
-    ]
-   }
-  },
-  {
-   "kit": "numbered-steps",
-   "data": {
-    "kicker": "04 — Model",
-    "title": "How it *works*",
-    "steps": [
-     {
-      "title": "Sign up",
-      "body": "Free for students"
-     },
-     {
-      "title": "Pick a track",
-      "body": "Six tracks to choose from"
-     },
-     {
-      "title": "Earn",
-      "body": "Certificates employers trust"
-     }
-    ]
-   }
-  },
-  {
-   "kit": "hex-collage",
-   "data": {
-    "images": [
-     "a",
-     "b",
-     "c",
-     "d",
-     "e",
-     "f",
-     "g"
-    ],
-    "kicker": "Conclusion",
-    "title": "Seven *postcards*",
-    "body": "One country, seven very different pictures."
-   }
-  },
-  {
-   "kit": "pocket-cards",
-   "data": {
-    "title": "Group members",
-    "members": [
-     {
-      "name": "Ayesha",
-      "sub": "Roll 01"
-     },
-     {
-      "name": "Bilal",
-      "sub": "Roll 02"
-     },
-     {
-      "name": "Hira",
-      "sub": "Roll 03"
-     },
-     {
-      "name": "Omar",
-      "sub": "Roll 04"
-     },
-     {
-      "name": "Sana",
-      "sub": "Roll 05"
-     },
-     {
-      "name": "Zain",
-      "sub": "Roll 06"
-     }
-    ]
-   },
-   "variant": "batch"
-  },
-  {
-   "kit": "portrait-circles",
-   "data": {
-    "title": "Our *team*",
-    "members": [
-     {
-      "name": "Ali Raza",
-      "role": "Lead"
-     },
-     {
-      "name": "Fatima Noor",
-      "role": "Research"
-     },
-     {
-      "name": "Hamza Khan",
-      "role": "Design"
-     },
-     {
-      "name": "Ayesha Siddiqui",
-      "role": "Speaker"
-     },
-     {
-      "name": "Sana Ali",
-      "role": "Data"
-     }
-    ]
-   }
-  },
-  {
-   "kit": "credits-roll",
-   "data": {
-    "title": "The end",
-    "sub": "Made with SlideReel",
-    "lines": [
-     "Ayesha",
-     "Bilal",
-     "Hira",
-     "Omar"
-    ]
-   }
-  }
- ],
- "ambient": "orbs"
+  "scenes": [
+    {
+      "kit": "curtain-ribbons",
+      "data": {
+        "pre_text": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ",
+        "title": "Human rights in *Islam*",
+        "kicker": "Islamic Studies",
+        "subtitle": "Rights, duties and the balance between them"
+      }
+    },
+    {
+      "kit": "knockout-pan",
+      "data": {
+        "word": "Introduction",
+        "kicker": "Chapter one",
+        "sub": "Where it all begins",
+        "exit": "fly"
+      }
+    },
+    {
+      "kit": "diagonal-welcome",
+      "data": {
+        "word": "Welcome",
+        "sub": "A tour of every SlideReel kit"
+      }
+    },
+    {
+      "kit": "slash-reveal",
+      "data": {
+        "line1": "Presented by",
+        "line2": "Group 3"
+      }
+    },
+    {
+      "kit": "hero-tabs",
+      "data": {
+        "title": "Incredible *Pakistan*",
+        "kicker": "Pakistan Studies",
+        "sub": "Culture, history and landscapes",
+        "tabs": [
+          {
+            "name": "Geography",
+            "icon": "map",
+            "heading": "From the sea to K2",
+            "body": "The Arabian Sea in the south, K2 in the north."
+          },
+          {
+            "name": "Culture",
+            "icon": "palette",
+            "heading": "A gallery on wheels",
+            "body": "Truck art turns lorries into folk art."
+          },
+          {
+            "name": "Cuisine",
+            "icon": "utensils",
+            "heading": "Food that tells stories",
+            "body": "Karahi, biryani and nihari."
+          },
+          {
+            "name": "Wildlife",
+            "icon": "paw-print",
+            "heading": "The markhor",
+            "body": "The national animal."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "glass-pills",
+      "data": {
+        "items": [
+          {
+            "kicker": "Lahore",
+            "title": "The city that never sleeps",
+            "body": "Food streets and Mughal monuments."
+          },
+          {
+            "kicker": "Lahore",
+            "title": "Gardens and gates",
+            "body": "Thirteen historic gates."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "part-wheel",
+      "data": {
+        "parts": [
+          {
+            "title": "Roads to the roof of the world",
+            "body": "Khunjerab Pass at 4,693 m."
+          },
+          {
+            "title": "A coast built for trade",
+            "body": "Karachi is the main seaport."
+          },
+          {
+            "title": "Mughal grandeur",
+            "body": "Badshahi Mosque, 1673."
+          },
+          {
+            "title": "A modern landmark",
+            "body": "Faisal Mosque, 1986."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "ring-dial",
+      "data": {
+        "topics": [
+          {
+            "title": "Twisted pair",
+            "body": "Two insulated copper wires twisted together.",
+            "icon": "cable"
+          },
+          {
+            "title": "Coaxial",
+            "body": "A copper core inside a braided shield.",
+            "icon": "circle-dot"
+          },
+          {
+            "title": "Fibre optics",
+            "body": "Light pulses through glass.",
+            "icon": "zap"
+          },
+          {
+            "title": "Radio",
+            "body": "Waves in every direction.",
+            "icon": "radio"
+          },
+          {
+            "title": "Microwave",
+            "body": "Dish to dish, line of sight.",
+            "icon": "satellite-dish"
+          },
+          {
+            "title": "Satellite",
+            "body": "A relay in orbit.",
+            "icon": "satellite"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "hex-hub",
+      "data": {
+        "title": "Four *chapters*",
+        "sections": [
+          {
+            "title": "Opportunity",
+            "icon": "lightbulb",
+            "anchor": "s1"
+          },
+          {
+            "title": "Market",
+            "icon": "chart-pie"
+          },
+          {
+            "title": "Solution",
+            "icon": "puzzle"
+          },
+          {
+            "title": "Model",
+            "icon": "layers"
+          },
+          {
+            "title": "Team",
+            "icon": "users"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "section-zoom",
+      "anchor": "s1",
+      "data": {
+        "title": "Opportunity",
+        "icon": "lightbulb",
+        "sub": "Why now"
+      }
+    },
+    {
+      "kit": "icon-circles",
+      "data": {
+        "kicker": "02 — Market",
+        "title": "Three *audiences*",
+        "items": [
+          {
+            "icon": "school",
+            "title": "Students",
+            "body": "1.2M learners"
+          },
+          {
+            "icon": "briefcase",
+            "title": "Teachers",
+            "body": "40k schools"
+          },
+          {
+            "icon": "building",
+            "title": "Institutes",
+            "body": "900 campuses"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "diamond-trio",
+      "data": {
+        "kicker": "03 — Solution",
+        "title": "One platform, *three* parts",
+        "items": [
+          {
+            "title": "Learn",
+            "body": "Short lessons",
+            "icon": "book-open"
+          },
+          {
+            "title": "Practice",
+            "body": "Daily quizzes",
+            "icon": "pencil"
+          },
+          {
+            "title": "Prove",
+            "body": "Certificates",
+            "icon": "award"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "numbered-steps",
+      "data": {
+        "kicker": "04 — Model",
+        "title": "How it *works*",
+        "steps": [
+          {
+            "title": "Sign up",
+            "body": "Free for students"
+          },
+          {
+            "title": "Pick a track",
+            "body": "Six tracks to choose from"
+          },
+          {
+            "title": "Earn",
+            "body": "Certificates employers trust"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "hex-collage",
+      "data": {
+        "images": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g"
+        ],
+        "kicker": "Conclusion",
+        "title": "Seven *postcards*",
+        "body": "One country, seven very different pictures."
+      }
+    },
+    {
+      "kit": "pocket-cards",
+      "data": {
+        "title": "Group members",
+        "members": [
+          {
+            "name": "Ayesha",
+            "sub": "Roll 01"
+          },
+          {
+            "name": "Bilal",
+            "sub": "Roll 02"
+          },
+          {
+            "name": "Hira",
+            "sub": "Roll 03"
+          },
+          {
+            "name": "Omar",
+            "sub": "Roll 04"
+          },
+          {
+            "name": "Sana",
+            "sub": "Roll 05"
+          },
+          {
+            "name": "Zain",
+            "sub": "Roll 06"
+          }
+        ]
+      },
+      "variant": "batch"
+    },
+    {
+      "kit": "portrait-circles",
+      "data": {
+        "title": "Our *team*",
+        "members": [
+          {
+            "name": "Ali Raza",
+            "role": "Lead"
+          },
+          {
+            "name": "Fatima Noor",
+            "role": "Research"
+          },
+          {
+            "name": "Hamza Khan",
+            "role": "Design"
+          },
+          {
+            "name": "Ayesha Siddiqui",
+            "role": "Speaker"
+          },
+          {
+            "name": "Sana Ali",
+            "role": "Data"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "camera-tour",
+      "data": {
+        "image": "map",
+        "kicker": "Pakistan Studies",
+        "title": "From the sea to *K2*",
+        "sub": "One canvas, four stops",
+        "stops": [
+          {
+            "kicker": "Stop 01",
+            "title": "Karachi, the port",
+            "body": "Where the tour begins, on the Arabian Sea.",
+            "focus": [
+              0.22,
+              0.78
+            ],
+            "zoom": 2.4
+          },
+          {
+            "kicker": "Stop 02",
+            "title": "Lahore, the heartland",
+            "body": "Mughal monuments and thirteen gates.",
+            "focus": [
+              0.42,
+              0.42
+            ],
+            "zoom": 2.2,
+            "angle": -6
+          },
+          {
+            "kicker": "Stop 03",
+            "title": "Hunza, the north",
+            "body": "Valleys under the Karakoram.",
+            "focus": [
+              0.38,
+              0.16
+            ],
+            "zoom": 2.6,
+            "angle": 5
+          }
+        ]
+      }
+    },
+    {
+      "kit": "spotlight-tour",
+      "data": {
+        "image": "team-photo",
+        "title": "Spotlight: *who does what*",
+        "sub": "One person in colour at a time",
+        "stops": [
+          {
+            "title": "Ayesha leads",
+            "body": "Research and the opening argument.",
+            "focus": [
+              0.3,
+              0.4
+            ]
+          },
+          {
+            "title": "Bilal builds",
+            "body": "Design and the final visuals.",
+            "focus": [
+              0.68,
+              0.45
+            ]
+          },
+          {
+            "title": "Hira presents",
+            "body": "Delivery and questions.",
+            "focus": [
+              0.5,
+              0.7
+            ],
+            "radius": 280
+          }
+        ]
+      }
+    },
+    {
+      "kit": "morph-timeline",
+      "data": {
+        "kicker": "05 — Journey",
+        "title": "How the *project* grew",
+        "points": [
+          {
+            "date": "Week 1",
+            "title": "Topic chosen",
+            "body": "One question, four members, three weeks."
+          },
+          {
+            "date": "Week 2",
+            "title": "Research sprint",
+            "body": "Sources gathered and checked."
+          },
+          {
+            "date": "Week 3",
+            "title": "Build and rehearse",
+            "body": "Slides, timing and a practice run."
+          },
+          {
+            "date": "Demo day",
+            "title": "Present",
+            "body": "Questions at the end."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "text-morph",
+      "variant": "byChar",
+      "data": {
+        "kicker": "One word becomes another",
+        "phrases": [
+          {
+            "text": "PLAN",
+            "sub": "Start with a question"
+          },
+          {
+            "text": "PLAY",
+            "sub": "Then make it move"
+          },
+          {
+            "text": "READY",
+            "sub": "Then present it"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "split-welcome",
+      "data": {
+        "word": "Fresh *every time*",
+        "sub": "No two decks open alike",
+        "kicker": "New opener"
+      }
+    },
+    {
+      "kit": "quote-focus",
+      "data": {
+        "quotes": [
+          {
+            "text": "Variety is the soul of attention.",
+            "by": "Studio notes"
+          },
+          {
+            "text": "Same opener, same yawn.",
+            "by": "Every presenter, ever"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "ticker-divider",
+      "data": {
+        "number": "02",
+        "title": "Selected *work*",
+        "words": [
+          "Branding",
+          "Digital",
+          "Motion",
+          "Strategy",
+          "Stories"
+        ],
+        "caption": "Selected work — 2019 to today"
+      }
+    },
+    {
+      "kit": "bento-grid",
+      "data": {
+        "kicker": "Overview",
+        "title": "What we do *best*",
+        "items": [
+          {
+            "stat": "120+",
+            "title": "Brands launched",
+            "body": "Identity systems, end to end."
+          },
+          {
+            "stat": "46",
+            "title": "Retainer clients",
+            "body": "Stay with us year after year."
+          },
+          {
+            "stat": "12",
+            "title": "Countries served",
+            "body": "Clients on four continents."
+          },
+          {
+            "stat": "94%",
+            "title": "Client retention",
+            "body": "Most return for phase two."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "accordion",
+      "data": {
+        "kicker": "The studio",
+        "title": "Four crafts, *one roof*",
+        "panels": [
+          {
+            "title": "Branding",
+            "body": "Identity systems that age well, built to survive the market."
+          },
+          {
+            "title": "Digital",
+            "body": "Websites and apps designed end to end, then measured."
+          },
+          {
+            "title": "Motion",
+            "body": "Launch films and social cut-downs that people finish."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "path-journey",
+      "data": {
+        "kicker": "Journey",
+        "title": "The road *so far*",
+        "points": [
+          {
+            "label": "2019",
+            "title": "Founded",
+            "body": "Three friends, one borrowed desk."
+          },
+          {
+            "label": "2021",
+            "title": "First studio",
+            "body": "Twelve people, one whiteboard."
+          },
+          {
+            "label": "2023",
+            "title": "Motion lab",
+            "body": "Film and animation join the group."
+          },
+          {
+            "label": "2025",
+            "title": "One group",
+            "body": "Three crafts under one name."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "big-signoff",
+      "data": {
+        "word": "Thank you",
+        "sub": "See you at the next one",
+        "contacts": [
+          "hello@slidereel.studio",
+          "slidereel.studio",
+          "@slidereel"
+        ]
+      }
+    },
+    {
+      "kit": "letter-build",
+      "data": {
+        "word": "SlideReel",
+        "sub": "Every deck opens differently now",
+        "kicker": "New opener"
+      }
+    },
+    {
+      "kit": "door-open",
+      "data": {
+        "word": "Welcome in",
+        "sub": "The doors are open",
+        "kicker": "A different hello"
+      }
+    },
+    {
+      "kit": "filmstrip-rail",
+      "data": {
+        "kicker": "Selected work",
+        "title": "The *rail*",
+        "items": [
+          {
+            "stat": "01",
+            "title": "Brand identities",
+            "body": "Marks that survive the market."
+          },
+          {
+            "stat": "02",
+            "title": "Digital products",
+            "body": "Interfaces people enjoy."
+          },
+          {
+            "stat": "03",
+            "title": "Motion films",
+            "body": "Stories in twenty-four frames."
+          },
+          {
+            "stat": "04",
+            "title": "Campaigns",
+            "body": "Launches people remember."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "ring-close",
+      "data": {
+        "word": "Thank you",
+        "sub": "See you at the next one"
+      }
+    },
+    {
+      "kit": "image-word",
+      "data": {
+        "word": "HALEEM"
+      }
+    },
+    {
+      "kit": "chapter-menu",
+      "data": {
+        "title": "What you will hear",
+        "tiles": [
+          {
+            "title": "Origins"
+          },
+          {
+            "title": "The ritual"
+          },
+          {
+            "title": "Ingredients"
+          },
+          {
+            "title": "Serving"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "funnel-flow",
+      "data": {
+        "title": "From grain to bowl",
+        "stages": [
+          {
+            "title": "Soak",
+            "body": "lentils and wheat rest overnight"
+          },
+          {
+            "title": "Simmer",
+            "body": "six hours on a low flame, stirred constantly"
+          },
+          {
+            "title": "Shred"
+          },
+          {
+            "title": "Serve"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "parallax-pan",
+      "data": {
+        "word": "Lahore"
+      }
+    },
+    {
+      "kit": "gradient-title",
+      "data": {
+        "word": "HALEEM"
+      }
+    },
+    {
+      "kit": "text-slice",
+      "data": {
+        "word": "NOOR"
+      }
+    },
+    {
+      "kit": "chart-grow",
+      "data": {
+        "title": "Harvest by month",
+        "bars": [
+          {
+            "label": "Apr",
+            "value": 40,
+            "display": "40t"
+          },
+          {
+            "label": "May",
+            "value": 72,
+            "display": "72t"
+          },
+          {
+            "label": "Jun",
+            "value": 58,
+            "display": "58t"
+          },
+          {
+            "label": "Jul",
+            "value": 91,
+            "display": "91t"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "quiz-round",
+      "data": {
+        "question": "What makes haleem haleem?",
+        "options": [
+          {
+            "text": "A fast boil"
+          },
+          {
+            "text": "Six slow hours"
+          },
+          {
+            "text": "Extra salt"
+          },
+          {
+            "text": "A hot tandoor"
+          }
+        ],
+        "answer": 1,
+        "explain": "Time is the ingredient — the pot never leaves the flame."
+      }
+    },
+    {
+      "kit": "wipe-reveal",
+      "data": {
+        "title": "From grey to gold",
+        "sub": "Drag the handle: before, after"
+      }
+    },
+    {
+      "kit": "thumb-zoom",
+      "data": {
+        "title": "The journey",
+        "items": [
+          {
+            "title": "The old city",
+            "body": "where it began"
+          },
+          {
+            "title": "The river road",
+            "body": "north by water"
+          },
+          {
+            "title": "The high passes",
+            "body": "home at last"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "credits-roll",
+      "data": {
+        "title": "The end",
+        "sub": "Made with SlideReel",
+        "lines": [
+          "Ayesha",
+          "Bilal",
+          "Hira",
+          "Omar"
+        ]
+      }
+    },
+    {
+      "kit": "morph-panel-reveal",
+      "data": {
+        "title": "Four *steps*",
+        "kicker": "Process",
+        "marker": "numbers",
+        "steps": [
+          {
+            "title": "Point 1",
+            "body": "A short line of body text.",
+            "icon": "star"
+          },
+          {
+            "title": "Point 2",
+            "body": "A short line of body text.",
+            "icon": "zap"
+          },
+          {
+            "title": "Point 3",
+            "body": "A short line of body text.",
+            "icon": "leaf"
+          },
+          {
+            "title": "Point 4",
+            "body": "A short line of body text.",
+            "icon": "globe"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "morph-bubble-cluster",
+      "data": {
+        "title": "Key *ideas*",
+        "kicker": "Ideas",
+        "items": [
+          {
+            "title": "Point 1",
+            "body": "A short line of body text.",
+            "icon": "star"
+          },
+          {
+            "title": "Point 2",
+            "body": "A short line of body text.",
+            "icon": "zap"
+          },
+          {
+            "title": "Point 3",
+            "body": "A short line of body text.",
+            "icon": "leaf"
+          },
+          {
+            "title": "Point 4",
+            "body": "A short line of body text.",
+            "icon": "globe"
+          },
+          {
+            "title": "Point 5",
+            "body": "A short line of body text.",
+            "icon": "book"
+          },
+          {
+            "title": "Point 6",
+            "body": "A short line of body text.",
+            "icon": "cpu"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "morph-wheel-showcase",
+      "data": {
+        "items": [
+          {
+            "name": "Item 1",
+            "kicker": "Kicker",
+            "body": "Short body text."
+          },
+          {
+            "name": "Item 2",
+            "kicker": "Kicker",
+            "body": "Short body text."
+          },
+          {
+            "name": "Item 3",
+            "kicker": "Kicker",
+            "body": "Short body text."
+          },
+          {
+            "name": "Item 4",
+            "kicker": "Kicker",
+            "body": "Short body text."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "morph-chevron-zigzag",
+      "data": {
+        "title": "The *journey*",
+        "kicker": "Steps",
+        "steps": [
+          {
+            "title": "Point 1",
+            "body": "A short line of body text.",
+            "icon": "star"
+          },
+          {
+            "title": "Point 2",
+            "body": "A short line of body text.",
+            "icon": "zap"
+          },
+          {
+            "title": "Point 3",
+            "body": "A short line of body text.",
+            "icon": "leaf"
+          },
+          {
+            "title": "Point 4",
+            "body": "A short line of body text.",
+            "icon": "globe"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "morph-diagonal-slices",
+      "data": {
+        "title": "TKINTER",
+        "title2": "Widgets",
+        "kicker": "Week 16",
+        "body": "A short subtitle"
+      }
+    },
+    {
+      "kit": "knockout-curve-title",
+      "data": {
+        "title": "WIDGETS",
+        "kicker": "Week 16",
+        "body": "A short line"
+      },
+      "variant": "shift"
+    },
+    {
+      "kit": "morph-donut-menu",
+      "data": {
+        "title": "Our *menu*",
+        "kicker": "Agenda",
+        "items": [
+          {
+            "title": "Point 1",
+            "body": "A short line of body text.",
+            "icon": "star"
+          },
+          {
+            "title": "Point 2",
+            "body": "A short line of body text.",
+            "icon": "zap"
+          },
+          {
+            "title": "Point 3",
+            "body": "A short line of body text.",
+            "icon": "leaf"
+          },
+          {
+            "title": "Point 4",
+            "body": "A short line of body text.",
+            "icon": "globe"
+          },
+          {
+            "title": "Point 5",
+            "body": "A short line of body text.",
+            "icon": "book"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "morph-swipe-cards",
+      "data": {
+        "kicker": "Gallery",
+        "items": [
+          {
+            "title": "Card 1",
+            "subtitle": "Subtitle"
+          },
+          {
+            "title": "Card 2",
+            "subtitle": "Subtitle"
+          },
+          {
+            "title": "Card 3",
+            "subtitle": "Subtitle"
+          },
+          {
+            "title": "Card 4",
+            "subtitle": "Subtitle"
+          }
+        ]
+      }
+    }
+  ],
+  "ambient": "orbs"
 }

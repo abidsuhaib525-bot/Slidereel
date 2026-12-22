@@ -108,10 +108,16 @@ Theme choice is ALWAYS the user's: design and render 4 topic-specific options wi
 ## Motion
 | move | duration |
 |---|---|
-| content keyframe | 1.2–1.6 s |
-| dive / section opener | 1.2–1.6 s (+ auto-advance if empty) |
-| camera: parallax / push-in / closing | 2.5–3 s |
+| micro-move (indicator, dot, pill) | 0.4–0.75 s |
+| content keyframe | 0.75–1.2 s |
+| dive / section opener | 1.0–1.4 s (+ auto-advance if empty) |
+| camera: pan / zoom / spotlight travel | 1.0–1.6 s |
+| hero camera: parallax / 3D orbit / closing | 1.6–2.0 s (never over 2.5 s — `check_deck` warns) |
 | waterfall stagger | 0.10 s step, 0.45 s fade |
+
+Morph's own default is 2 s, which feels like waiting in a live room; the bands above are the
+pro-tutorial consensus (`pro_morph.md` §5). Calm families sit at the top of a band, energetic
+ones at the bottom. Auto-advance after a keyframe must exceed its Morph duration.
 Only Morph + Fade. Movement = camera or physics: scale + translate together, front layers move more.
 
 ## Copy

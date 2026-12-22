@@ -363,3 +363,69 @@ block changes per keyframe. Background photo can change per topic.
 A thin accent line at ~60° crosses the slide; keyframe 0 has the line short and the words
 "Presented by" parked behind a `bg`-coloured mask on one side of it; keyframe 1 the line grows
 and the mask slides away so the words appear "cut" by the slash. Then names follow (R28).
+
+---
+
+# Pro playbook family (R31–R36) — camera, spotlight, timeline, word morphs
+
+These come from the widely-taught Morph tutorials (Microsoft, BrightCarbon, XelPlus,
+Nuts & Bolts, One Skill — see `references/pro_morph.md` for the full playbook). R31–R34 are
+built as kits (`camera-tour`, `spotlight-tour`, `morph-timeline`, `text-morph`); the snippets
+below show the mechanics for custom scenes. Duration bands: `pro_morph.md` §5.
+
+## R31 Camera canvas tour (one picture, travelling camera)
+Same `!!cam` picture on every keyframe; only scale/translation/rotation change. Compute the
+box so the focus fraction `(fx, fy)` of the image lands on the camera target `(tx, ty)`:
+```python
+def cam_geom(iw, ih, fx, fy, zoom, angle, tx, ty):
+    s = min(1920 / iw, 1080 / ih) * zoom           # overview scale * zoom (overview = zoom 1)
+    vx, vy = (fx * iw - iw / 2) * s, (fy * ih - ih / 2) * s
+    th = math.radians(angle)                        # clockwise, like a shape rotation
+    rx, ry = vx * math.cos(th) - vy * math.sin(th), vx * math.sin(th) + vy * math.cos(th)
+    w, h = iw * s, ih * s
+    return (tx - rx - w / 2, ty - ry - h / 2, w, h, angle)   # centre = target - rotated offset
+pic = add_image(s, "!!cam", img, x, y, w, h, fit="stretch")  # box == image ratio: no distortion
+pic.rotation = angle
+```
+Source must be ≥ 1920×zoom px wide or the stop lands on blur (declare `zoom=` on the slot).
+End on the overview keyframe or the audience is lost in a corner of the picture.
+
+## R32 Spotlight lens (move the crop, not the picture)
+Bottom: theme-grey copy (`images.grade(..., "mono", 0.72)`), full frame. Top: the colour copy,
+same geometry, cropped so only the lens region shows. For the next stop change the **crop** —
+both pictures never move, so they stay registered:
+```python
+# display box of the photo on the slide: ox, oy, dw, dh (cover scale, centred)
+def lens_crop(cx, cy, r):                      # lens centre (slide px), radius r
+    return ((cx - r - ox) / dw, (cy - r - oy) / dh, 1 - (cx + r - ox) / dw, 1 - (cy + r - oy) / dh)
+add_image(s, "!!spotfg", img, cx - r, cy - r, 2 * r, 2 * r, fit="stretch",
+          crop=lens_crop(cx, cy, r), mask="circle", line=(T["accent"], 2.5, 0.9))
+```
+Never duotone a spotlight photo — colour vs grey is the effect. The `spotlight-tour` kit
+clamps the lens on-canvas and rides an accent ring with it.
+
+## R33 Word/character morph at a constant size
+`set_morph(slide, dur, option="byWord"|"byChar")` on the DESTINATION slide. One textbox, same
+box, **same pt size on every keyframe**: fit the size once to the longest phrase
+(`fonts.fit_size(..., wrap_text=False)`) and reuse it — `headline()` auto-fits per phrase and
+would break this. Type never goes inside a morphing shape (`!!box` + `!!box-text` separately).
+`byChar` only when letters truly rearrange (anagrams); the `text-morph` kit does this.
+
+## R34 Timeline build (one point per keyframe)
+Empty line keyframe, then each keyframe adds one point: progress rect ends exactly at the
+walker dot, the new card grows from a 44 px box at its node to full size, past cards stay.
+Separate per-slide icons fade instead of morphing unless both instances share the `!!` name.
+The `morph-timeline` kit (horizontal alternating / vertical left-rail) implements it.
+
+## R35 Invisible hotspots + summary hub that returns
+A no-fill/no-line shape over a diagram region, `link_to_slide(shape, target)` (BrightCarbon's
+interactive-Morph pattern). Pair with R13's hub-between-sections so the linear path always
+exists: hub → section → hub(visited) → section… Native Summary/Section Zoom objects can't be
+generated reliably by python-pptx; if the user wants them, tell them to Insert → Zoom in
+PowerPoint on the hub slides after delivery and delete the link shapes.
+
+## R36 Chart that must zoom (freeze it as a picture)
+Native charts only crossfade under Morph. If a chart has to grow/zoom, copy it and
+**Paste Special → Picture** for the morph slides (shapes morph as pictures), keeping the
+editable chart only where the audience needs the underlying data. For data that must *grow*,
+prefer shapes (R12). `check_deck.py` warns when a native chart sits on a Morph slide.

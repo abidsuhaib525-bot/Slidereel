@@ -92,8 +92,8 @@ def model_orbit(ctx, d, variant):
                  bh, T, size=19, align=al, color=T["text"])
         ctx.furniture(s)
 
-    return scene(ctx.prs, len(frames), draw, durations=[1.2] + [2.2] * len(shots), bg=ctx.tex("model"),
-                 tag="model-orbit")
+    return scene(ctx.prs, len(frames), draw, durations=[1.2] + [2.0] * len(shots), bg=ctx.tex("model"),
+                 first="fade", tag="model-orbit")
 
 
 # --------------------------------------------------------------------------------------------------
@@ -116,6 +116,7 @@ def block_reflow(ctx, d, variant):
     T, M = ctx.T, ctx.M
     st = d["statements"][:5]
     n = len(st)
+    _TW_MIN = min(t[3][2] for t in TILES)
     c1, c2 = T["accent"], mix(T["accent"], T["text"], 0.55)
 
     def draw(s, k):
@@ -137,10 +138,20 @@ def block_reflow(ctx, d, variant):
             off = 0 if on else (1100 if i > k else -1100)
             num = it.get("number") or f"{i + 1:02d}"
             big_number(s, f"!!br-n{i}", num, tx, ty + off, tw, 170, T, size=140, color=T["accent"])
-            label(s, f"!!br-k{i}", it.get("kicker", ""), tx, ty + 190 + off, T, w=tw, color=T["muted"])
-            headline(s, f"!!br-t{i}", it["title"], tx, ty + 230 + off, tw, min(220, th - 260), T, size=64)
-            body(s, f"!!br-x{i}", it.get("body", ""), tx, ty + 470 + off, min(tw, 900), 120, T, size=19,
+            label(s, f"!!br-k{i}", it.get("kicker", ""), tx, ty + 176 + off, T, w=tw, color=T["muted"])
+            # Title BOTTOM-anchored, and its size is fitted against a SUBSTITUTE-width budget
+            # (0.78 x the NARROWEST tile width): constant on every slide (tiles re-tile per
+            # slide, but a !! shape must keep one point size), and under a wider fallback font
+            # it still wraps inside the box instead of spilling onto the body (check_deck
+            # simulates exactly this).
+            try:
+                import fonts as _fonts
+                _ts = _fonts.fit_size(it["title"], T["head"], 64, _TW_MIN * 0.74, 250, leading=0.95, min_pt=28)
+            except Exception:
+                _ts = 64
+            headline(s, f"!!br-t{i}", it["title"], tx, ty + 212 + off, tw, 260, T, size=_ts, anchor="bottom")
+            body(s, f"!!br-x{i}", it.get("body", ""), tx, ty + 478 + off, min(tw, 900), 120, T, size=19,
                  color=T["text"])
         ctx.furniture(s)
 
-    return scene(ctx.prs, n, draw, dur=1.6, bg=T["bg"], tag="block-reflow")
+    return scene(ctx.prs, n, draw, dur=1.6, bg=T["bg"], first="fade", tag="block-reflow")

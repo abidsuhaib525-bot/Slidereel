@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.6.0 (2026-12-22)
+
+- **Scene Library: 52 kits** (was 19). New: camera-tour, spotlight-tour, morph-timeline, text-morph,
+  split-welcome, quote-focus, ticker-divider, bento-grid, accordion, path-journey, big-signoff,
+  letter-build, door-open, filmstrip-rail, ring-close, image-word, chapter-menu, funnel-flow,
+  parallax-pan, gradient-title, text-slice, chart-grow, quiz-round, wipe-reveal, thumb-zoom,
+  credits-roll, plus showcase kits: morph-panel-reveal, morph-bubble-cluster, morph-wheel-showcase,
+  morph-chevron-zigzag, morph-diagonal-slices, knockout-curve-title, morph-donut-menu, morph-swipe-cards.
+- **Fix:** showcase kits follow the theme canvas and text colours (no cream slides in dark decks).
+- **Fix:** member names stay hidden while pocket cards are face-down; number boxes no longer overflow.
+- **Docs:** new `references/pro_morph.md` and `references/oneskill_inventory.md`.
+
 ## 1.0.1 (2026-12-20)
 
 - **Fix:** Python 3.10/3.11 SyntaxError (backslash inside an f-string in `portrait-circles`).

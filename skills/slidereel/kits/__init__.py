@@ -116,11 +116,12 @@ class Ctx:
     section = None   # set by the section-zoom kit: (title, icon) -> header pill on following slides
 
     def furniture(self, s, page=True, color=None, brand=True):
-        from morphkit import label, pill
+        from morphkit import label, pill, pill_w
         T = self.T
         if self.section:
             title, icon = self.section
-            pill(s, "!!szpill", title, 960 - 180, 108, 360, T, solid=True, size=13)
+            pw = pill_w(title, T, 13)
+            pill(s, "!!szpill", title, 960 - pw / 2, 108, pw, T, solid=True, size=13)
             from icons import add_icon
             add_icon(s, "!!szi", self.icon(icon or title), 960 - 28, 40, 56, color=T["text"], stroke=1.6)
         if self.brand and brand:
@@ -148,3 +149,5 @@ def run_kit(ctx, name, data, variant=None, anchor=None):
 
 from . import user_kits  # noqa: E402,F401  (registers the kits)
 from . import library_kits  # noqa: E402,F401
+from . import pro_kits  # noqa: E402,F401  (camera-tour, spotlight-tour, morph-timeline, text-morph)
+from . import showcase_kits  # noqa: E402,F401  (v1.5 showcase kits)

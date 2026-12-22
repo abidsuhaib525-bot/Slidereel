@@ -37,8 +37,9 @@ fade (≤ 0.4 s) that starts *with* the transition (`add_waterfall(..., start_de
 spins or fly-ins on morph slides: the morph is the animation.
 
 ## 4. Rhythm across a deck
-- Not every transition has to be big. Alternate **L** (camera move, 2–3 s), **M** (content swap,
-  1.4–1.8 s) and **Q** (quiet hold or text change, 1.0–1.2 s). Never put two L moves back to back.
+- Not every transition has to be big. Alternate **L** (camera move, 1.6–2 s), **M** (content swap,
+  0.75–1.2 s) and **Q** (quiet hold or text change, 0.6–0.9 s). Never put two L moves back to back.
+  (Duration bands and why Morph's 2 s default is too slow: `pro_morph.md` §5.)
 - 8–10 slides: motion can cluster.
 - 12–18 slides: put the big moves at section changes, so they read as chapter punctuation.
 - 18+ slides: think in 3 acts, with one long, deliberate move between acts and calmer motion inside.
@@ -74,3 +75,38 @@ Before choosing kits, write one sentence: *what is the conclusion of this talk?*
 Each slide's title is an **argument** ("Cost fell 40 %"), not a topic ("Cost analysis"). Give every
 content slide **speaker notes** (`"notes"` in the plan): a minimal morph slide says little, so the
 narration carries it. `check_deck` counts the slides that have none.
+
+
+## 8. Camera moves over one canvas (the Prezi-style pattern)
+The most-taught Morph pattern (BrightCarbon, XelPlus, Nuts & Bolts, One Skill): keep ONE
+picture on every keyframe and move the "camera" — scale + translate (and tilt ≤ ~20°) — so
+different stops of the same map/photo/diagram fill the frame in turn, then zoom back out to
+the overview. The `camera-tour` kit implements it. Non-negotiables: the source must be sharp
+at the deepest zoom (≥1920 px × zoom on the long side — declare `zoom=` on the image slot);
+one movement per transition; always end on the overview. Full rules: `pro_morph.md` §1.
+
+## 9. Spotlight by crop, not by dragging
+Two aligned copies of one photo: grey (theme-tinted `mono` grade) underneath, colour on top
+cropped to a lens shape. Travel = change the **crop rectangle**, never drag the top picture —
+dragging breaks registration and the lens slides like a sticker. The `spotlight-tour` kit
+computes crop fractions that keep the lens aligned with the grey field. Never duotone a
+spotlight photo: natural colour vs grey IS the effect. (`pro_morph.md` §2.)
+
+## 10. Text: same point size, shape/text split
+- Keep the **font size in points identical** across keyframes for a morphing `!!` text. Size
+  morphs crossfade and re-wrap mid-flight (and only PowerPoint 365 even attempts them).
+  `check_deck.py` warns past a 30% size change. Make text loom by moving the box, not the pt.
+- The **box** must also stay the same size; a narrower destination box re-wraps while moving.
+- Never type *inside* a shape that morphs: shape `!!box` + separate text box `!!box-text`.
+- `byWord`/`byChar` live on the destination slide; `byChar` only for real letter rearrangement.
+  The `text-morph` kit fits one size to the longest phrase and holds it constant.
+
+## 11. Where Morph should stop
+- **Scene breaks:** Morph only where a scene continues. New topic / new kit with nothing in
+  common → short Fade or cut (kits already fade into their first keyframe). "Apply Morph to
+  all" is the classic amateur mistake.
+- **Charts never morph** (crossfade only): build bars from shapes (R12) or freeze as a picture.
+- **Video/GIF/SmartArt** restart or crossfade — don't ask them to morph.
+- **Freeforms:** same edit-point count, same winding direction, at most one hole.
+- Durations: micro 0.4–0.75 s, content 0.75–1.2 s, pan/zoom 1.0–1.6 s, hero camera ≤2 s;
+  `check_deck.py` warns over 2.5 s (`pro_morph.md` §5).

@@ -30,8 +30,9 @@ Use this order for every deck:
   house material. Use them for pills, hubs, dials and stages.
 - **Poster type:** display words like WELCOME, INTRODUCTION and THANK YOU are huge, cut out of a
   layer (knockout) or filled with a picture.
-- **Timing:** pass-through keyframes auto-advance (0 s), content holds at 1.4–1.8 s, and camera
-  moves run 2–3 s.
+- **Timing:** pass-through keyframes auto-advance (0 s), content morphs run 0.75–1.2 s, pan/zoom
+  camera moves 1.0–1.6 s and hero camera moves at most ~2 s (over 2.5 s feels like a cutscene —
+  `check_deck.py` warns). Morph's own 2 s default is too slow for live presenting (`pro_morph.md` §5).
 
 ## 2. Style families
 Pick one family per deck. Rotate between decks: `plan_deck.py suggest` avoids the last three used.
@@ -46,6 +47,7 @@ Families are starting chains; `suggest` grows or shrinks them to the exact slide
 | **editorial** | pitch, science, economics, data. Confident type, few photos | slash-reveal → ring-dial → numbered-steps → icon-circles → diamond-trio → team → knockout-pan | few; icons, numbers |
 | **chapters** | story, history, biography, process over time | knockout-pan → part-wheel → glass-pills → hex-collage → team → credits-roll | cinematic photos |
 | **object** | a product, device, vehicle, building, organ, animal or artefact: something you could turn in your hands | model-orbit (3D) → block-reflow → numbered-steps → team → credits-roll | a `.glb` model (+ few photos) |
+| **tour** | Prezi-style camera journey: one big canvas (map, dashboard, poster, diagram, photo) the camera pans/zooms across; documents, places, anatomy, product detail | camera-tour → morph-timeline → spotlight-tour → team → text-morph → credits-roll | ONE hi-res canvas (≥1920×zoom px) and/or one spotlight photo, natural colour |
 
 **Scene layer (`"ambient"` in the plan):** a deck-wide set of abstract actors behind every slide, which
 recompose on each one, so even a cut between two kits keeps moving. Sets: `orbs`, `slashes`, `orbit`,
@@ -53,7 +55,18 @@ recompose on each one, so even a cut between two kits keeps moving. Sets: `orbs`
 openers and section slides make it bold at an edge. `plan_deck suggest` picks one per family and rotates
 it between decks. For ideas per mood, see `references/style_worlds.md`.
 
+The **pro patterns** (`references/pro_morph.md`) cut across families: camera canvas tours when one
+image *is* the content, spotlight lenses when one photo must be searched feature by feature, and
+word/character morphs for openers and closers. Borrow the pattern, keep the family's skin.
+
 Mixing families is allowed when the topic asks for it (e.g. atlas tabs inside a zoom-map chapter).
+
+**Topic → family, derived:** `plan_deck.design_brief(title, brand, topic)` maps the topic to an
+archetype (heritage, journey, pitch, report, people, showcase, process, celebration), and each
+archetype names its family, theme-preset family, font pairing, opener/closer pools, mechanisms,
+pace and beat structure. Families stay the skeletons; the brief is how the topic picks one —
+seeded, so two decks on the same topic still differ, but a recipe deck and a pitch deck never
+share a skin.
 Keep **one** navigation system per deck as the backbone: tabs, wheel, dial, or hub. A second
 system may appear once.
 
