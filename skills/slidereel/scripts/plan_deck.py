@@ -44,12 +44,12 @@ def kit_slides(kit, variant=None, n=None, data=None):
         return 1
     if kit == "big-signoff":
         return 3
-    if kit in ("letter-build", "ring-close", "image-word"):
+    if kit in ("letter-build", "ring-close", "image-word", "gradient-title", "text-slice", "wipe-reveal"):
         return 3
     if kit in ("hero-tabs", "glass-pills"):
         return 1 + n
     if kit in ("part-wheel", "ring-dial", "block-reflow", "quote-focus", "bento-grid", "accordion", "path-journey",
-              "filmstrip-rail", "funnel-flow"):
+              "filmstrip-rail", "funnel-flow", "chart-grow"):
         return n
     if kit in ("camera-tour", "spotlight-tour"):
         return (n or 2) + 2                       # overview + one stop per item + zoom back out
@@ -63,6 +63,10 @@ def kit_slides(kit, variant=None, n=None, data=None):
         per = 4 if n > 5 else n
         groups = [min(per, n - i) for i in range(0, n, per)]
         return sum(2 if variant == "batch" else 1 + g for g in groups)
+    if kit == "quiz-round":
+        return 3 if data.get("explain") else 2
+    if kit == "thumb-zoom":
+        return 2 * (n or 3) + 1
     if kit == "custom":
         return n or 2
     raise KeyError(kit)
@@ -71,7 +75,7 @@ def kit_slides(kit, variant=None, n=None, data=None):
 # item ranges (min, max) for kits whose length is flexible
 RANGE = {"hero-tabs": (3, 7), "glass-pills": (1, 4), "part-wheel": (3, 6), "ring-dial": (4, 8),
          "quote-focus": (1, 3), "bento-grid": (3, 6), "accordion": (2, 5), "path-journey": (2, 6),
-         "filmstrip-rail": (3, 6), "funnel-flow": (2, 5),
+         "filmstrip-rail": (3, 6), "funnel-flow": (2, 5), "chart-grow": (2, 7), "thumb-zoom": (2, 4),
          "block-reflow": (2, 5), "model-orbit": (2, 6),
          "camera-tour": (2, 6), "spotlight-tour": (2, 6), "morph-timeline": (3, 7), "text-morph": (2, 5),
          "custom": (1, 4)}
@@ -304,6 +308,12 @@ TEMPLATES = {
     "chapter-menu": {"kicker": "", "title": "", "tiles": "N × {title, sub?} (4-6)"},
     "funnel-flow": {"kicker": "", "title": "", "stages": "N × {title, body?} (2-5)"},
     "parallax-pan": {"word": "", "sub": "", "kicker": ""},
+    "gradient-title": {"word": "", "sub": "", "kicker": "", "variant": "linear|radial"},
+    "text-slice": {"word": "", "sub": "", "kicker": ""},
+    "chart-grow": {"kicker": "", "title": "", "bars": "N × {label, value, display?} (2-7)"},
+    "quiz-round": {"kicker": "", "question": "", "options": "N × {text} (2-4)", "answer": 0, "explain": ""},
+    "wipe-reveal": {"image": "slot_id", "title": "", "sub": "", "before": "BEFORE", "after": "AFTER"},
+    "thumb-zoom": {"kicker": "", "title": "", "items": "N × {title, body?, image?: slot_id} (2-4)"},
 }
 
 
@@ -418,7 +428,7 @@ def main():
 # always rebuilds identically but two different decks rarely open alike.
 OPENERS = ["diagonal-welcome", "split-welcome", "curtain-ribbons", "slash-reveal",
            "knockout-pan", "text-morph", "hero-tabs", "letter-build", "door-open",
-           "image-word", "parallax-pan"]
+           "image-word", "parallax-pan", "gradient-title", "text-slice"]
 
 
 def _seeded(title="", brand="", salt=""):
@@ -443,9 +453,11 @@ def theme_for(title="", brand="", topic=""):
 
 POOLS = {
     "open": OPENERS,
-    "proof": ["camera-tour", "spotlight-tour", "bento-grid", "hex-collage", "section-zoom", "filmstrip-rail"],
-    "data": ["ring-dial", "morph-timeline", "path-journey", "numbered-steps", "funnel-flow"],
+    "proof": ["camera-tour", "spotlight-tour", "bento-grid", "hex-collage", "section-zoom", "filmstrip-rail",
+              "thumb-zoom", "wipe-reveal"],
+    "data": ["ring-dial", "morph-timeline", "path-journey", "numbered-steps", "funnel-flow", "chart-grow"],
     "agenda": ["chapter-menu"],
+    "play": ["quiz-round"],
     "people": ["portrait-circles", "icon-circles", "diamond-trio", "pocket-cards"],
     "services": ["part-wheel", "glass-pills", "accordion", "hero-tabs"],
     "divider": ["quote-focus", "ticker-divider", "curtain-ribbons", "slash-reveal"],
@@ -498,7 +510,7 @@ ARCHETYPES = {
         "themes": ["klein", "ivory", "noir"],
         "openers": ["slash-reveal", "split-welcome"],
         "closers": ["text-morph", "credits-roll"],
-        "pools": {"data": ["funnel-flow", "morph-timeline", "ring-dial"],
+        "pools": {"data": ["funnel-flow", "morph-timeline", "ring-dial", "chart-grow"],
                   "proof": ["bento-grid", "section-zoom"], "divider": ["ticker-divider"]},
         "fonts": {"head": "Inter Tight SemiBold", "body": "Inter Tight", "mono": "Geist Mono"},
         "pace": "calm",
@@ -530,7 +542,7 @@ ARCHETYPES = {
         "themes": ["emerald", "forest", "noir"],
         "openers": ["curtain-ribbons", "split-welcome", "door-open"],
         "closers": ["credits-roll", "big-signoff"],
-        "pools": {"proof": ["spotlight-tour", "hex-collage"],
+        "pools": {"proof": ["spotlight-tour", "hex-collage", "wipe-reveal"],
                   "data": ["morph-timeline", "ring-dial"],
                   "divider": ["quote-focus", "curtain-ribbons"]},
         "fonts": {"head": "Playfair Display SemiBold", "body": "Geist", "mono": "Geist Mono"},
@@ -546,7 +558,7 @@ ARCHETYPES = {
         "themes": ["forest", "emerald", "klein"],
         "openers": ["parallax-pan", "hero-tabs", "image-word"],
         "closers": ["big-signoff", "ring-close"],
-        "pools": {"proof": ["camera-tour", "filmstrip-rail"], "agenda": ["chapter-menu"],
+        "pools": {"proof": ["camera-tour", "filmstrip-rail", "thumb-zoom"], "agenda": ["chapter-menu"],
                   "divider": ["quote-focus", "ticker-divider"]},
         "fonts": {"head": "Instrument Serif", "body": "Geist", "mono": "Geist Mono Medium"},
         "pace": "steady",
@@ -559,10 +571,10 @@ ARCHETYPES = {
                      "marketing", "brand", "growth", "investor", "demo day", "saas",
                      "software", "platform", "business", "revenue", "customers"],
         "themes": ["ultraviolet", "noir", "klein"],
-        "openers": ["letter-build", "text-morph", "diagonal-welcome"],
+        "openers": ["letter-build", "text-morph", "diagonal-welcome", "gradient-title"],
         "closers": ["ring-close", "big-signoff"],
         "pools": {"proof": ["bento-grid", "filmstrip-rail"],
-                  "data": ["funnel-flow", "ring-dial"], "divider": ["ticker-divider"]},
+                  "data": ["funnel-flow", "ring-dial", "chart-grow"], "divider": ["ticker-divider"]},
         "fonts": {"head": "Archivo Black", "body": "Inter Tight", "mono": "Geist Mono"},
         "pace": "fast",
         "structure": ["opener", "proof", "data", "closer"],
@@ -574,9 +586,9 @@ ARCHETYPES = {
                      "photography", "photographer", "artwork", "campaigns", "selected work",
                      "our work", "projects", "film"],
         "themes": ["ultraviolet", "noir", "ivory"],
-        "openers": ["image-word", "letter-build", "slash-reveal"],
+        "openers": ["image-word", "letter-build", "slash-reveal", "text-slice"],
         "closers": ["ring-close", "big-signoff"],
-        "pools": {"proof": ["filmstrip-rail", "bento-grid", "hex-collage"],
+        "pools": {"proof": ["filmstrip-rail", "bento-grid", "hex-collage", "thumb-zoom"],
                   "divider": ["quote-focus"]},
         "fonts": {"head": "Unbounded SemiBold", "body": "Inter Tight", "mono": "Geist Mono Medium"},
         "pace": "fast",
@@ -593,7 +605,7 @@ ARCHETYPES = {
         "closers": ["big-signoff", "credits-roll"],
         "pools": {"people": ["portrait-circles", "pocket-cards"],
                   "divider": ["quote-focus", "ticker-divider"],
-                  "proof": ["hex-collage", "glass-pills"]},
+                  "proof": ["hex-collage", "glass-pills"], "play": ["quiz-round"]},
         "fonts": {"head": "Bricolage Grotesque SemiBold", "body": "Geist", "mono": "Geist Mono"},
         "pace": "steady",
         "structure": ["opener", "people", "divider", "proof", "closer"],
@@ -605,10 +617,10 @@ ARCHETYPES = {
                      "celebrate", "festival", "party", "anniversary", "graduation",
                      "congratulations", "reunion", "happy"],
         "themes": ["ivory", "ultraviolet", "emerald"],
-        "openers": ["door-open", "diagonal-welcome", "split-welcome"],
+        "openers": ["door-open", "diagonal-welcome", "split-welcome", "gradient-title"],
         "closers": ["big-signoff", "ring-close"],
         "pools": {"divider": ["ticker-divider", "quote-focus"],
-                  "proof": ["filmstrip-rail", "hex-collage"]},
+                  "proof": ["filmstrip-rail", "hex-collage"], "play": ["quiz-round"]},
         "fonts": {"head": "Bebas Neue", "body": "Geist", "mono": "Geist Mono"},
         "pace": "fast",
         "structure": ["opener", "proof", "divider", "closer"],

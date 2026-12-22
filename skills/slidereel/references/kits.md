@@ -314,7 +314,7 @@ in `plan_deck.CLOSERS`, rotated like the opener.
 ## image-word  ·  opener
 Inverted morph text: a giant word filled with a photo (the accent colour when no photo is given)
 rises from below the edge, settles centre-stage, then steps up as the kicker and sub-line arrive.
-Constant point size throughout — the words/characters morph beat, inverted. One of eleven
+Constant point size throughout — the words/characters morph beat, inverted. One of thirteen
 openers in `plan_deck.OPENERS`, rotated per deck.
 
 - **slides:** 3
@@ -346,13 +346,75 @@ so titles and annotations can never collide.
 ## parallax-pan  ·  opener
 Layered-parallax opener: three silhouette ridges and a sun pan sideways at three different
 speeds (far layers drift least) while the word settles over the foreground with kicker and
-sub-line — depth from pure Morph movement, no video needed. One of eleven openers, and the
+sub-line — depth from pure Morph movement, no video needed. One of thirteen openers, and the
 journey archetype's favourite first beat.
 
 - **slides:** 2
 - **data:** word, sub?, kicker?
 - **variants:** none  ·  no images needed
 - **learned from:** One Skill's parallax techniques (technique only)
+
+## gradient-title  ·  opener
+Gradient + glow title: a giant word filled with a theme gradient (accent → text → accent, linear
+or radial) rises from below the edge, settles centre-stage as its glow swells, then steps up as
+kicker and sub-line arrive. Constant point size throughout. One of thirteen openers.
+
+- **slides:** 3
+- **data:** word, sub?, kicker?
+- **variants:** linear (default) | radial  ·  no images needed
+- **learned from:** One Skill's gradient text & glowing title effects (technique only)
+
+## text-slice  ·  opener
+Text-slice reveal: the word is rendered once, cut into four horizontal bands (picture crops of a
+single image), and the bands fly in from alternating sides and lock into the word; a final
+glitch-settle steps the whole word up as kicker/sub arrive. The word itself is an image (needs the
+head font file; falls back to a plain accent word when unavailable).
+
+- **slides:** 3
+- **data:** word, sub?, kicker?
+- **variants:** none  ·  no images needed
+- **learned from:** One Skill's text-slice effect (technique only)
+
+## chart-grow  ·  data
+Animated bar chart built from shapes: bars grow one by one to value-proportional heights, value
+labels ride the growing tops, category labels stay put. Because the bars are shapes, Morph
+animates the growth — a native chart under Morph would only crossfade.
+
+- **slides:** number of bars (2-7)
+- **data:** kicker?, title, bars: [{label, value, display?}] (2-7)
+- **variants:** none  ·  no images needed
+- **learned from:** One Skill's chart-animation series (technique only)
+
+## quiz-round  ·  content
+Live-quiz beat: options rise in on cards; the correct answer fills with the accent and grows
+while the wrong ones sink and dim; an explanation strip rises last to land the point.
+
+- **slides:** 3 with `explain`, otherwise 2
+- **data:** kicker?, question, options: [{text}] (2-4), answer: index, explain?
+- **variants:** none  ·  no images needed
+- **learned from:** One Skill's interactive quiz tutorials (technique only)
+
+## wipe-reveal  ·  content
+Before/after slider: a greyscale copy of the photo wipes away left-to-right behind a travelling
+accent handle (the classic AI-image before/after beat), then a caption band lands the verdict.
+Without a photo it degrades to tinted panels on the same geometry. Best with landscape photos
+(cover-crop alignment).
+
+- **slides:** 3
+- **data:** image (slot), title, sub?, before?, after?
+- **variants:** none  ·  photo strongly recommended
+- **learned from:** One Skill's AI-image / brush-reveal techniques (technique only)
+
+## thumb-zoom  ·  content
+Scrolling slide-zoom rhythm, Morph-style: a rail of thumbnails; the featured thumb zooms to a
+full-bleed slide with its caption band; the view returns to the rail and the next thumb zooms —
+the menu → zoom → return beat of the scrolling slide zooms, without depending on the Slide Zoom
+feature (real schema documented in `pro_morph.md`). Photo-less items zoom as big titled panels.
+
+- **slides:** 2n+1 for n items (2-4)
+- **data:** kicker?, title, items: [{title, body?, image?: slot_id}] (2-4)
+- **variants:** none  ·  photos optional
+- **learned from:** One Skill's scrolling slide zooms (technique only)
 
 ## Plan example (heritage family, excerpt)
 ```json

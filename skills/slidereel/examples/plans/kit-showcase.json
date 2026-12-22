@@ -701,6 +701,95 @@
    }
   },
   {
+   "kit": "gradient-title",
+   "data": {
+    "word": "HALEEM"
+   }
+  },
+  {
+   "kit": "text-slice",
+   "data": {
+    "word": "NOOR"
+   }
+  },
+  {
+   "kit": "chart-grow",
+   "data": {
+    "title": "Harvest by month",
+    "bars": [
+     {
+      "label": "Apr",
+      "value": 40,
+      "display": "40t"
+     },
+     {
+      "label": "May",
+      "value": 72,
+      "display": "72t"
+     },
+     {
+      "label": "Jun",
+      "value": 58,
+      "display": "58t"
+     },
+     {
+      "label": "Jul",
+      "value": 91,
+      "display": "91t"
+     }
+    ]
+   }
+  },
+  {
+   "kit": "quiz-round",
+   "data": {
+    "question": "What makes haleem haleem?",
+    "options": [
+     {
+      "text": "A fast boil"
+     },
+     {
+      "text": "Six slow hours"
+     },
+     {
+      "text": "Extra salt"
+     },
+     {
+      "text": "A hot tandoor"
+     }
+    ],
+    "answer": 1,
+    "explain": "Time is the ingredient — the pot never leaves the flame."
+   }
+  },
+  {
+   "kit": "wipe-reveal",
+   "data": {
+    "title": "From grey to gold",
+    "sub": "Drag the handle: before, after"
+   }
+  },
+  {
+   "kit": "thumb-zoom",
+   "data": {
+    "title": "The journey",
+    "items": [
+     {
+      "title": "The old city",
+      "body": "where it began"
+     },
+     {
+      "title": "The river road",
+      "body": "north by water"
+     },
+     {
+      "title": "The high passes",
+      "body": "home at last"
+     }
+    ]
+   }
+  },
+  {
    "kit": "credits-roll",
    "data": {
     "title": "The end",

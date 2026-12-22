@@ -975,3 +975,329 @@ def parallax_pan(ctx, d, variant):
 
     return scene(ctx.prs, 2, draw, durations=[1.2, 1.8], bg=T["bg"], first="fade", tag="parallax-pan")
 
+
+@kit("gradient-title", "opener", "3",
+     data="word, sub?, kicker?; variant linear|radial", variants=("linear", "radial"))
+def gradient_title(ctx, d, variant):
+    """Glowing gradient title: a giant word filled with a theme gradient (accent -> text ->
+    accent) rises from below, settles centre-stage with its glow swelling, then steps up as
+    kicker and sub-line arrive — One Skill's gradient-text & glow title beat, constant pt."""
+    T = ctx.T
+    try:
+        import fonts as _f
+        _ws = _f.fit_size(d["word"], T["head"], 150, (1640 - 60) * 0.75, 285, leading=0.95, min_pt=40)
+    except Exception:
+        _ws = 130
+    if variant == "radial":
+        grad = {"radial": True, "stops": [(0, T["text"]), (0.55, T["accent"]), (1, T["accent"])]}
+    else:
+        grad = {"linear": 45, "stops": [(0, T["accent"]), (0.5, T["text"]), (1, T["accent"])]}
+
+    def draw(s, k):
+        wy = (1150, 330, 210)[k]
+        glow = (T["accent"], (6, 16, 11)[k], (0.35, 0.7, 0.55)[k])
+        add_text(s, "!!gtword", d["word"], 140, wy, 1640, 380, size=_ws, font=T["head"],
+                 bold=bool(T.get("head_bold")), align="center", anchor="middle",
+                 gradient=grad, glow=glow)
+        label(s, "!!gtk", d.get("kicker", ""), 0, 170, T, w=W, align="center",
+              color=T["accent"], alpha=1 if k == 2 else 0)
+        body(s, "!!gts", d.get("sub", ""), 510, 710, 900, 60, T, size=19, align="center",
+             alpha=1 if k == 2 else 0)
+        ctx.furniture(s, page=False)
+
+    return scene(ctx.prs, 3, draw, durations=[1.2, 1.6, 1.5], bg=T["bg"],
+                 first="fade", tag="gradient-title")
+
+
+@kit("text-slice", "opener", "3",
+     data="word, sub?, kicker?")
+def text_slice(ctx, d, variant):
+    """Text-slice opener: the word is rendered once, cut into horizontal bands, and the bands
+    fly in from alternating sides and lock into the word; a final glitch-settle steps the whole
+    word up as kicker/sub arrive. Bandaid-free slices via picture crops (same picture, four
+    windows) — falls back to a plain accent word when the head font file is unavailable."""
+    T = ctx.T
+    BANDS = 4
+    path = tw = th = None
+    try:
+        import hashlib
+        import fonts as _f
+        _ws = _f.fit_size(d["word"], T["head"], 150, 1500 * 0.75, 300, leading=0.95, min_pt=40)
+        fam = str(T["head"]).split("@")[0]
+        fp = _f.font_file(fam, bold=bool(T.get("head_bold"))) or _f.font_file(fam)
+        if fp:
+            from PIL import Image, ImageDraw, ImageFont
+            SS = 2
+            px = max(8, int(round(_ws * 2 * SS)))
+            font = ImageFont.truetype(fp, px)
+            probe = ImageDraw.Draw(Image.new("RGB", (4, 4)))
+            bbox = probe.textbbox((0, 0), d["word"], font=font)
+            wpx, hpx = bbox[2] - bbox[0] + 8, bbox[3] - bbox[1] + 8
+            img = Image.new("RGBA", (wpx, hpx), (0, 0, 0, 0))
+            dr = ImageDraw.Draw(img)
+            hx = d["accent"].lstrip("#")
+            rgb = tuple(int(hx[i:i + 2], 16) for i in (0, 2, 4))
+            dr.text((4 - bbox[0], 4 - bbox[1]), d["word"], font=font, fill=rgb + (255,))
+            key = hashlib.md5(f"{d['word']}|{fam}|{_ws}|{T['accent']}".encode()).hexdigest()[:12]
+            path = os.path.join(ctx.workdir, "_tex", f"slice_{key}.png")
+            img.save(path)
+            tw, th = wpx / SS, hpx / SS
+    except Exception:
+        path = None
+
+    def draw(s, k):
+        if path:
+            offs = ((-520, 430, -390, 510), (0, 0, 0, 0), (-70, 45, -35, 60))[k]
+            cy = (430, 430, 360)[k]
+            bh = th / BANDS
+            x0 = (W - tw) / 2
+            for i in range(BANDS):
+                add_image(s, f"!!ts{i}", path, x0 + offs[i], cy - th / 2 + i * bh, tw, bh,
+                          crop=(0, i / BANDS, 0, 1 - (i + 1) / BANDS), fit="stretch")
+        else:
+            wy = (1150, 330, 210)[k]
+            headline(s, "!!tsw", d["word"], 140, wy, 1640, 380, T, size=110, align="center",
+                     anchor="middle", color=T["accent"])
+        label(s, "!!tsk", d.get("kicker", ""), 0, 170, T, w=W, align="center",
+              color=T["accent"], alpha=1 if k == 2 else 0)
+        body(s, "!!tss", d.get("sub", ""), 510, 710, 900, 60, T, size=19, align="center",
+             alpha=1 if k == 2 else 0)
+        ctx.furniture(s, page=False)
+
+    return scene(ctx.prs, 3, draw, durations=[1.2, 1.5, 1.4], bg=T["bg"],
+                 first="fade", tag="text-slice")
+
+
+@kit("chart-grow", "data", "bars (2-7)",
+     data="kicker?, title, bars: [{label, value, display?}] (2-7)")
+def chart_grow(ctx, d, variant):
+    """Animated bar chart: bars grow one by one to their values (heights budgeted from the
+    data range), value labels ride the growing tops, category labels stay put. Built from
+    shapes, not a native chart — so Morph animates the growth instead of crossfading."""
+    T = ctx.T
+    bars = d["bars"][:7]
+    n = len(bars)
+    BASE, MAXH, MINH = 880, 440, 110
+    vals = [float(b.get("value", 0) or 0) for b in bars]
+    vmax = max(vals) or 1
+    full = [MINH + (v / vmax) * (MAXH - MINH) for v in vals]
+    slot = 1696 / n
+    bw = min(170, slot * 0.5)
+    try:
+        import fonts as _f
+        _hs = _f.fit_size(d["title"], T["head"], 48, 1500 * 0.75, 92, leading=0.95, min_pt=22)
+        _vs = [_f.fit_size(str(b.get("display", b.get("value", ""))), T["head"], 34,
+                           (bw + 90) * 0.75, 52, leading=0.95, min_pt=14) for b in bars]
+        _ls = [_f.fit_size(b["label"], T["body"], 20, (slot - 16) * 0.75, 34, leading=0.95, min_pt=11)
+               for b in bars]
+    except Exception:
+        _hs, _vs, _ls = 48, [34] * n, [20] * n
+
+    def draw(s, k):
+        label(s, "!!cgk", d.get("kicker", ""), 112, 150, T, color=T["accent"])
+        headline(s, "!!cgt", d["title"], 112, 180, 1500, 96, T, size=_hs, anchor="bottom")
+        add_shape(s, "!!cgbase", "rect", 112, BASE - 2, 1696, 4, fill=(T["text"], 0.4))
+        for i, b in enumerate(bars):
+            cx = 112 + slot * i + slot / 2
+            grown = i <= k
+            h = full[i] if grown else 10
+            add_shape(s, f"!!cg{i}", "round", cx - bw / 2, BASE - h, bw, h, radius=10,
+                      fill=T["accent"] if grown else T["surface"],
+                      line=(T["accent"], 1.5, 0.9 if grown else 0.3))
+            headline(s, f"!!cgv{i}", str(b.get("display", b.get("value", ""))),
+                     cx - (bw + 90) / 2, BASE - h - 58, bw + 90, 52, T, size=_vs[i],
+                     align="center", color=T["accent"] if grown else T["muted"],
+                     alpha=1 if grown else 0)
+            body(s, f"!!cgl{i}", b["label"], 112 + slot * i + 8, BASE + 18, slot - 16, 36, T,
+                 size=_ls[i], align="center", color=T["text"] if grown else T["muted"])
+        ctx.furniture(s)
+
+    return scene(ctx.prs, n, draw, durations=[1.2] + [1.0] * (n - 1), bg=T["bg"],
+                 first="fade", tag="chart-grow")
+
+
+@kit("quiz-round", "content", "2-3",
+     data="kicker?, question, options: [{text}] (2-4), answer: index, explain?")
+def quiz_round(ctx, d, variant):
+    """Live-quiz beat: options rise in, the right answer fills with the accent and grows while
+    the wrong ones sink and dim, then an explanation strip rises to land the point. The game
+    shown in One Skill's interactive-quiz tutorials, as a pure Morph sequence."""
+    T = ctx.T
+    opts = [(o["text"] if isinstance(o, dict) else str(o)) for o in d.get("options", [])][:4]
+    n = len(opts)
+    ans = min(int(d.get("answer", 0) or 0), n - 1) if n else 0
+    explain = d.get("explain", "")
+    has_ex = bool(explain)
+    CW, CHh, GAP = 820, 160, 28
+    x0 = (W - (2 * CW + GAP)) // 2
+    y0 = 452
+    try:
+        import fonts as _f
+        _qs = _f.fit_size(d["question"], T["head"], 44, 1696 * 0.75, 110, leading=0.95, min_pt=20)
+        _os = [_f.fit_size(o, T["body"], 26, (CW - 170) * 0.75, 92, leading=0.95, min_pt=13) for o in opts]
+        _es = _f.fit_size(explain or " ", T["body"], 22, 1696 * 0.75, 80, leading=0.95, min_pt=12)
+    except Exception:
+        _qs, _os, _es = 44, [26] * n, 22
+
+    def draw(s, k):
+        label(s, "!!qzk", d.get("kicker", ""), 112, 150, T, color=T["accent"])
+        headline(s, "!!qzt", d["question"], 112, 182, 1696, 150, T, size=_qs)
+        for i, o in enumerate(opts):
+            r_, c_ = divmod(i, 2)
+            gx = x0 + c_ * (CW + GAP)
+            gy = y0 + r_ * (CHh + GAP)
+            win = k >= 1 and i == ans
+            lose = k >= 1 and i != ans
+            if win:
+                gx -= 13; gy -= 9; cw, ch = CW + 26, CHh + 18
+            else:
+                cw, ch = CW, CHh
+            ty = gy + (1050 + c_ * 80 if k == 0 else (90 if lose else 0))
+            dim = mix(T["bg"], T["surface"], 0.45)
+            add_shape(s, f"!!qz{i}", "round", gx, ty, cw, ch, radius=20,
+                      fill=T["accent"] if win else (dim if lose else T["surface"]),
+                      line=(T["accent"], 2, 1 if win else 0.35))
+            cy = ty + ch / 2
+            add_shape(s, f"!!qzc{i}", "circle", gx + 28, cy - 27, 54, 54,
+                      fill=T["accent"] if win else (dim if lose else T["surface"]),
+                      line=(T["accent"], 1.5, 0.9))
+            headline(s, f"!!qzl{i}", "ABCD"[i], gx + 28, cy - 20, 54, 40, T, size=24,
+                     align="center", fit=False,
+                     color=T["on_accent"] if win else T["accent"],
+                     alpha=0.35 if lose else 1)
+            body(s, f"!!qzo{i}", o, gx + 112, ty + 30, cw - 140, ch - 36, T, size=_os[i],
+                 color=T["on_accent"] if win else (T["muted"] if lose else T["text"]),
+                 alpha=0.4 if lose else 1)
+        if has_ex:
+            ey = 880 if k == 2 else 880 + 520
+            add_shape(s, "!!qze", "round", 112, ey, 1696, 96, radius=18, fill=T["surface"],
+                      line=(T["accent"], 1.5, 0.4))
+            body(s, "!!qzx", explain, 140, ey + 16, 1650, 64, T, size=_es,
+                 alpha=1 if k == 2 else 0)
+        ctx.furniture(s)
+
+    return scene(ctx.prs, 3 if has_ex else 2, draw,
+                 durations=[1.2, 1.4] + ([1.4] if has_ex else []), bg=T["bg"],
+                 first="fade", tag="quiz-round")
+
+
+@kit("wipe-reveal", "content", "3",
+     data="image (slot), title, sub?, before?, after?")
+def wipe_reveal(ctx, d, variant):
+    """Before/after slider: a greyscale copy of the photo wipes away left-to-right behind a
+    travelling accent handle (the classic AI-image before/after beat), then a caption band
+    lands the verdict. Without a photo it degrades to tinted panels on the same geometry."""
+    T = ctx.T
+    ph = ctx.img(d.get("image")) if d.get("image") else None
+    gray = None
+    if ph:
+        try:
+            import hashlib
+            from PIL import Image
+            key = hashlib.md5(str(ph).encode()).hexdigest()[:12]
+            gray = os.path.join(ctx.workdir, "_tex", f"wipe_{key}.jpg")
+            if not os.path.exists(gray):
+                Image.open(ph).convert("L").convert("RGB").save(gray, quality=90)
+        except Exception:
+            gray = None
+    try:
+        import fonts as _f
+        _ts = _f.fit_size(d["title"], T["head"], 44, 1200 * 0.75, 92, leading=0.95, min_pt=20)
+    except Exception:
+        _ts = 44
+
+    def draw(s, k):
+        frac = (0.78, 0.48, 0.14)[k]
+        hx = frac * W
+        if gray:
+            add_image(s, "!!wpcol", ph, 0, 0, W, H, fit="cover")
+            add_image(s, "!!wpgray", gray, 0, 0, W, H, crop=(frac, 0, 0, 0), fit="stretch")
+        else:
+            add_shape(s, "!!wpcol", "rect", 0, 0, W, H, fill=mix(T["bg"], T["accent"], 0.35))
+            add_shape(s, "!!wpgray", "rect", hx, 0, W - hx, H, fill=mix(T["bg"], T["text"], 0.35))
+        ctx.furniture(s, page=False)   # ambient behind chips/handle/caption (never over glyphs)
+        add_shape(s, "!!wpbl", "round", 36, 116, 190, 56, radius=16,
+                  fill=(T["bg"], 0.72), line=(T["accent"], 1.5, 0.6))
+        label(s, "!!wpbt", d.get("before", "BEFORE"), 36, 134, T, w=190, align="center", color=T["text"])
+        add_shape(s, "!!wpal", "round", W - 226, 116, 190, 56, radius=16,
+                  fill=(T["bg"], 0.72), line=(T["accent"], 1.5, 0.6))
+        label(s, "!!wpat", d.get("after", "AFTER"), W - 226, 134, T, w=190, align="center", color=T["text"])
+        add_shape(s, "!!wph", "rect", hx - 5, 0, 10, 860, fill=T["accent"])
+        add_shape(s, "!!wpg", "circle", hx - 27, 500, 54, 54, fill=T["accent"])
+        cy = 880 if k == 2 else 880 + 260
+        add_shape(s, "!!wpcapbg", "rect", 0, cy, 1180, 200, fill=(T["bg"], 0.78))
+        headline(s, "!!wpcapt", d["title"], 112, cy + 28, 1044, 92, T, size=_ts,
+                 color=T["text"], alpha=1 if k == 2 else 0)
+        body(s, "!!wpcaps", d.get("sub", ""), 112, cy + 128, 1044, 56, T, size=19,
+             color=T["muted"], alpha=1 if k == 2 else 0)
+
+    return scene(ctx.prs, 3, draw, durations=[1.2, 1.5, 1.5], bg=T["bg"],
+                 first="fade", tag="wipe-reveal")
+
+
+@kit("thumb-zoom", "content", "2n+1",
+     data="kicker?, title, items: [{title, body?, image?}] (2-4)")
+def thumb_zoom(ctx, d, variant):
+    """Scrolling slide-zoom beat, Morph-style: a rail of thumbnails; the featured thumb zooms
+    to a full-bleed slide with its caption band, then returns to the rail and the next one
+    zooms — the menu -> zoom -> return rhythm of One Skill's scrolling zooms, without
+    depending on the Slide Zoom feature. Photo-less items zoom as big titled panels."""
+    T = ctx.T
+    items = d["items"][:4]
+    n = len(items)
+    TWd, THt, GAP = 400, 274, 24
+    x0 = (W - (n * TWd + (n - 1) * GAP)) // 2
+    ry = 560
+    try:
+        import fonts as _f
+        _ts = _f.fit_size(d["title"], T["head"], 48, 1500 * 0.75, 92, leading=0.95, min_pt=22)
+        _it = [_f.fit_size(it["title"], T["head"], 40, 1400 * 0.75, 80, leading=0.95, min_pt=20) for it in items]
+        _ib = [_f.fit_size(it.get("body", ""), T["body"], 20, 1400 * 0.75, 60, leading=0.95, min_pt=12) for it in items]
+    except Exception:
+        _ts, _it, _ib = 48, [40] * n, [20] * n
+    plan = []
+    for i in range(n):
+        plan += [("rail", i), ("zoom", i)]
+    plan.append(("rail", n - 1))
+
+    def draw(s, k):
+        mode, idx = plan[k]
+        rail = mode == "rail"
+        label(s, "!!tzk", d.get("kicker", ""), 112, 150, T, color=T["accent"],
+              alpha=1 if rail else 0)
+        headline(s, "!!tzt", d["title"], 112, 180, 1500, 96, T, size=_ts, anchor="bottom",
+                 alpha=1 if rail else 0)
+        for i, it in enumerate(items):
+            ph = ctx.img(it.get("image")) if it.get("image") else None
+            rx = x0 + i * (TWd + GAP)
+            if not rail and i == idx:
+                bx, by, bw, bh = 0, 0, W, H
+            elif not rail:
+                bx, by, bw, bh = rx, ry + 1150, TWd, THt
+            else:
+                bx, by, bw, bh = rx, ry, TWd, THt
+            if ph:
+                add_image(s, f"!!tz{i}", ph, bx, by, bw, bh)
+            else:
+                add_shape(s, f"!!tz{i}", "round", bx, by, bw, bh, radius=18,
+                          fill=mix(T["bg"], T["accent"], 0.85) if (not rail and i == idx) else T["surface"],
+                          line=(T["accent"], 2, 0.9 if i == idx else 0.25))
+                if not rail and i == idx:
+                    ix, iy, iw_, ih = 112, 104, 300, 84
+                else:
+                    ix, iy, iw_, ih = bx + 24, by + 18, 200, 64
+                headline(s, f"!!tzi{i}", f"{i + 1:02d}", ix, iy, iw_, ih, T, size=40,
+                         color=T["accent"], fit=False)
+        byy = 856 if not rail else 856 + 420
+        add_shape(s, "!!tzcap", "rect", 0, byy, W, 224, fill=(T["bg"], 0.85))
+        for i, it in enumerate(items):
+            act = not rail and i == idx
+            headline(s, f"!!tzct{i}", it["title"], 112, 884, 1400, 80, T, size=_it[i],
+                     color=T["text"], alpha=1 if act else 0)
+            body(s, f"!!tzcb{i}", it.get("body", ""), 112, 972, 1400, 56, T, size=_ib[i],
+                 color=T["muted"], alpha=1 if act else 0)
+        ctx.furniture(s)
+
+    return scene(ctx.prs, len(plan), draw, durations=[1.2] + [1.7, 1.3] * n, bg=T["bg"],
+                 first="fade", tag="thumb-zoom")
+

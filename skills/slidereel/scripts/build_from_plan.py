@@ -54,7 +54,8 @@ LIST_FIELD = {"hero-tabs": "tabs", "glass-pills": "items", "part-wheel": "parts"
               "camera-tour": "stops", "spotlight-tour": "stops", "morph-timeline": "points",
               "text-morph": "phrases", "quote-focus": "quotes", "bento-grid": "items",
               "accordion": "panels", "path-journey": "points", "filmstrip-rail": "items",
-              "chapter-menu": "tiles", "funnel-flow": "stages"}
+              "chapter-menu": "tiles", "funnel-flow": "stages",
+              "chart-grow": "bars", "thumb-zoom": "items", "quiz-round": "options"}
 
 
 def count(plan):

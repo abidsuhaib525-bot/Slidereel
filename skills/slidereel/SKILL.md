@@ -119,7 +119,8 @@ Read `references/themes.md` now.
 Websites never open alike; decks must not either. Before planning scenes:
 - **Rotate the opener**: `from plan_deck import opener_for` — picks from diagonal-welcome,
   split-welcome, curtain-ribbons, slash-reveal, knockout-pan, text-morph, hero-tabs,
-  letter-build, door-open, image-word, parallax-pan by deck identity (title + brand) — or
+  letter-build, door-open, image-word, parallax-pan, gradient-title, text-slice by deck
+  identity (title + brand) — or
   topic-matched when a topic is given (§3c). Never reuse the previous deck's opener for the
   same audience.
 - **Rotate the theme**: `theme_for(title, brand)` (offset from the opener pick, over the six

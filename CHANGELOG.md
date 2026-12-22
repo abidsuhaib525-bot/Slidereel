@@ -2,6 +2,14 @@
 
 ## Unreleased (local training pass — not yet published)
 
+- **Full One Skill channel pass (38 → 44 kits):** every video on @oneskill_ppt inventoried in
+  `references/oneskill_inventory.md` (technique → kit mapping). Missing techniques shipped:
+  `gradient-title` (gradient text + glow), `text-slice`, `chart-grow`, `quiz-round`,
+  `wipe-reveal`, `thumb-zoom` (scrolling-zoom lookalike; the real Slide Zoom schema is
+  documented in `pro_morph.md`, pending verification against a known-good file). Archetype
+  pools extended: a `play` pool for quizzes, `chart-grow` in pitch/report data,
+  `thumb-zoom`/`wipe-reveal` in proof pools.
+
 - **One Skill research round (34 → 38 kits):** techniques distilled from @oneskill_ppt —
   inverted morph text (`image-word`), interactive agenda menu (`chapter-menu`, the
   template-series Cover → Agenda beat), animated funnel infographic (`funnel-flow`) and

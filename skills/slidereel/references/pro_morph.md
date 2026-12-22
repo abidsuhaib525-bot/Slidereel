@@ -223,3 +223,21 @@ These were found by stress-testing every kit with maximum-length copy and item c
 - Nuts & Bolts Speed Training — *PowerPoint Morph: Create a Prezi-Like Effect* (single-canvas tours)
 - Power Up Training — *Easy Creation of Morphing Animated Title Slides* (offstage-object slides + auto-advance)
 - One Skill (YouTube) — interactive Morph tours and Summary Zoom patterns (simulated here, §7)
+
+## Slide Zoom (the real feature) — schema researched, lookalike shipped
+
+PowerPoint's Slide Zoom / Section Zoom (the clickable thumbnails behind One Skill's zoom
+videos) are stored as picture-like objects in a dedicated extension. Per MS-PPTX:
+
+- namespaces: `http://schemas.microsoft.com/office/powerpoint/2016/slidezoom` (prefix
+  `pslz`) for the zoom object, `http://schemas.microsoft.com/office/powerpoint/2016/6/main`
+  (`p166`) for zoom properties;
+- slide zoom: `<pslz:sldZm><pslz:sldZmObj sldId="<target slide id>"><p166:zmPr/></pslz:sldZmObj></pslz:sldZm>`
+  (`sldId` is the target slide's `id`);
+- section zoom: the same shape with a `sectionId` GUID attribute instead of `sldId`.
+
+**Deferred, deliberately:** the parent element / extLst context for `sldZm` has not yet been
+verified against a known-good PowerPoint file, and a wrong guess corrupts the deck on open.
+Until a real sample is dissected, use `thumb-zoom` (Morph rail → zoom → return, the same
+visible rhythm) and `section-zoom` for menu zooms. Revisit when a zoom-made .pptx sample is
+available to copy the exact placement from.
