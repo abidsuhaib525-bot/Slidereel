@@ -211,6 +211,14 @@ For bugs and feature ideas, please open an [issue](https://github.com/abidsuhaib
 - The fox in the gallery is from the [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets)
   (model by PixelMannen, CC0; rigging & animation by tomkranis and glTF conversion by AsoboStudio & scurest, CC BY 4.0).
 
+## Contributing
+
+Contributions are welcome — the most valuable one is a **new scene kit**. Seen a Morph
+technique in a video that SlideReel doesn't have yet? Turn it into a kit: every kit is
+about 60 lines of Python. Start with a
+[good first issue](https://github.com/abidsuhaib525-bot/Slidereel/labels/good%20first%20issue)
+or read [CONTRIBUTING.md](CONTRIBUTING.md) for how kits are built and tested.
+
 ## License
 
 [Apache License 2.0](LICENSE) © 2026 The SlideReel Authors
