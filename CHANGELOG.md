@@ -2,6 +2,16 @@
 
 ## Unreleased (local training pass — not yet published)
 
+- **Review fixes + 8 rebuilt kits (44 → 52):** `SKILL.md` frontmatter description joined to a
+  single valid YAML line (it was a broken two-line plain scalar); `chapter-menu`/`thumb-zoom`
+  title fits now use a realistic 1.18 leading (was 0.95 — the source of the ~21px overflow under
+  real display fonts), with taller title boxes and lower size floors. Eight kits rebuilt from
+  scratch under the names from a "v1.5.1" list — no such tag or release ever existed in this
+  repo (latest is v1.0.1 and the names appear nowhere in the v1.0.0/v1.0.1 trees): `panel-reveal`,
+  `bubble-cluster`, `wheel-showcase`, `chevron-zigzag`, `diagonal-slices`, `knockout-curve`,
+  `donut-menu`, `swipe-cards`. All registered in the planner (pools, slide counts, ranges), the
+  builder and the showcase; dark/light/long-copy battery at 0 errors / 0 warnings.
+
 - **Full One Skill channel pass (38 → 44 kits):** every video on @oneskill_ppt inventoried in
   `references/oneskill_inventory.md` (technique → kit mapping). Missing techniques shipped:
   `gradient-title` (gradient text + glow), `text-slice`, `chart-grow`, `quiz-round`,

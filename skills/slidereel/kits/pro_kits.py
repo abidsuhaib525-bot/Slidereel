@@ -18,7 +18,8 @@ import os
 import re
 
 from kits import kit
-from morphkit import (add_image, add_path, add_shape, add_text, body, headline, label, mix, scene)
+from morphkit import (add_image, add_image_path, add_path, add_shape, add_text, body, headline,
+                       label, mix, scene)
 
 W, H = 1920, 1080
 
@@ -862,9 +863,9 @@ def chapter_menu(ctx, d, variant):
     y0 = 540 - total_h // 2 + 70
     try:
         import fonts as _f
-        _ts = [_f.fit_size(t["title"], T["head"], 30, (TWd - 48) * 0.75, 48, leading=0.95, min_pt=15)
+        _ts = [_f.fit_size(t["title"], T["head"], 30, (TWd - 48) * 0.75, 70, leading=1.18, min_pt=12)
                for t in tiles]
-        _hs = _f.fit_size(d["title"], T["head"], 48, 1500 * 0.75, 92, leading=0.95, min_pt=22)
+        _hs = _f.fit_size(d["title"], T["head"], 48, 1500 * 0.75, 92, leading=1.18, min_pt=19)
     except Exception:
         _ts, _hs = [30] * n, 48
 
@@ -880,9 +881,9 @@ def chapter_menu(ctx, d, variant):
                       fill=T["surface"], line=(T["accent"], 1.5, 0.35))
             headline(s, f"!!cmn{i}", f"{i + 1:02d}", gx + 24, ty + 18, 220, 64, T, size=40,
                      color=T["accent"], fit=False)
-            body(s, f"!!cms{i}", t.get("sub", ""), gx + 24, ty + THt - 50, TWd - 48, 34, T,
+            body(s, f"!!cms{i}", t.get("sub", ""), gx + 24, ty + THt - 50, TWd - 48, 42, T,
                  size=16, color=T["muted"])
-            headline(s, f"!!cmtt{i}", t["title"], gx + 24, ty + THt - 112, TWd - 48, 52, T,
+            headline(s, f"!!cmtt{i}", t["title"], gx + 24, ty + THt - 132, TWd - 48, 72, T,
                      size=_ts[i], anchor="bottom")
         ctx.furniture(s)
 
@@ -1250,9 +1251,9 @@ def thumb_zoom(ctx, d, variant):
     ry = 560
     try:
         import fonts as _f
-        _ts = _f.fit_size(d["title"], T["head"], 48, 1500 * 0.75, 92, leading=0.95, min_pt=22)
-        _it = [_f.fit_size(it["title"], T["head"], 40, 1400 * 0.75, 80, leading=0.95, min_pt=20) for it in items]
-        _ib = [_f.fit_size(it.get("body", ""), T["body"], 20, 1400 * 0.75, 60, leading=0.95, min_pt=12) for it in items]
+        _ts = _f.fit_size(d["title"], T["head"], 48, 1500 * 0.75, 92, leading=1.18, min_pt=19)
+        _it = [_f.fit_size(it["title"], T["head"], 40, 1400 * 0.75, 80, leading=1.18, min_pt=16) for it in items]
+        _ib = [_f.fit_size(it.get("body", ""), T["body"], 20, 1400 * 0.75, 56, leading=1.18, min_pt=11) for it in items]
     except Exception:
         _ts, _it, _ib = 48, [40] * n, [20] * n
     plan = []
@@ -1300,4 +1301,385 @@ def thumb_zoom(ctx, d, variant):
 
     return scene(ctx.prs, len(plan), draw, durations=[1.2] + [1.7, 1.3] * n, bg=T["bg"],
                  first="fade", tag="thumb-zoom")
+
+
+@kit("panel-reveal", "content", "3",
+     data="word, title, body?, kicker?, image? (photo revealed as the panel slides away)")
+def panel_reveal(ctx, d, variant):
+    """Panel reveal: a full-screen accent panel carrying the section word slides away in two
+    beats — first to the right half, then to a thin edge strip — uncovering the photo and the
+    title/body stacked bottom-left. The cover leaving IS the motion."""
+    T = ctx.T
+    ph = ctx.img(d.get("image")) if d.get("image") else None
+    try:
+        import fonts as _f
+        _ws = _f.fit_size(d["word"], T["head"], 120, 900 * 0.75, 280, leading=1.18, min_pt=36)
+        _ts = _f.fit_size(d["title"], T["head"], 48, 1150 * 0.75, 92, leading=1.18, min_pt=20)
+        _bs = _f.fit_size(d.get("body", ""), T["body"], 19, 1000 * 0.75, 76, leading=1.18, min_pt=12)
+    except Exception:
+        _ws, _ts, _bs = 110, 48, 19
+    COVER = [(0, 1920), (980, 940), (1740, 180)]
+
+    def draw(s, k):
+        cx, cw = COVER[k]
+        if ph:
+            add_image(s, "!!prim", ph, 0, 0, W, H, fit="cover")
+        else:
+            add_shape(s, "!!prim", "rect", 0, 0, W, H, fill=mix(T["bg"], T["accent"], 0.35))
+        add_shape(s, "!!prcover", "rect", cx, 0, cw, H, fill=T["accent"])
+        wy = 430 if k == 0 else 470
+        headline(s, "!!prword", d["word"], cx + cw / 2 - 380, wy, 760, 240, T, size=_ws,
+                 align="center", anchor="middle", color=T["on_accent"],
+                 alpha=0 if k == 2 else 1)
+        by = 780 if k else 780 + 420
+        add_shape(s, "!!prband", "rect", 0, by, 1200, 300, fill=(T["bg"], 0.78))
+        label(s, "!!prk", d.get("kicker", ""), 112, 150, T, color=T["accent"],
+              alpha=1 if k else 0)
+        headline(s, "!!prt", d["title"], 112, by + 36, 1150, 100, T, size=_ts,
+                 color=T["text"], alpha=1 if k else 0)
+        body(s, "!!prb", d.get("body", ""), 112, by + 146, 1000, 80, T, size=_bs,
+             color=T["muted"], alpha=1 if k == 2 else 0)
+        ctx.furniture(s, page=False)
+
+    return scene(ctx.prs, 3, draw, durations=[1.2, 1.5, 1.5], bg=T["bg"],
+                 first="fade", tag="panel-reveal")
+
+
+@kit("bubble-cluster", "data", "items (2-5)",
+     data="kicker?, title, items: [{stat, label, value?}] (2-5)")
+def bubble_cluster(ctx, d, variant):
+    """Bubble cluster infographic: one hero bubble with satellites sized by value; each slide
+    pops one bubble forward (accent fill, grows) while its stat + label sit inside. Sizes are
+    budgeted so bubbles never touch."""
+    T = ctx.T
+    items = d["items"][:5]
+    n = len(items)
+    vals = [float(it.get("value", 0) or 0) for it in items]
+    if not any(vals):
+        vals = [float(n - i) for i in range(n)]
+    vmax = max(vals) or 1
+    radii = [85 + 70 * (v / vmax) for v in vals]
+    import math as _m
+    HC = (1010, 600)
+    centers = [HC]
+    for i in range(1, n):
+        a = _m.radians(-90 + (i - 1) * (360 / max(1, n - 1)))
+        cx = min(max(HC[0] + 340 * _m.cos(a), 200), 1760)
+        cy = min(max(HC[1] + 340 * _m.sin(a), 240), 880)
+        centers.append((cx, cy))
+    try:
+        import fonts as _f
+        _ss = [_f.fit_size(it["stat"], T["head"], 38, (2 * radii[i] - 40) * 0.75, 62, leading=1.18, min_pt=13)
+               for i, it in enumerate(items)]
+        _ls = [_f.fit_size(it["label"], T["body"], 17, (2 * radii[i] - 32) * 0.75, 52, leading=1.18, min_pt=10)
+               for i, it in enumerate(items)]
+        _hs = _f.fit_size(d["title"], T["head"], 34, 900 * 0.75, 64, leading=1.18, min_pt=16)
+    except Exception:
+        _ss, _ls, _hs = [38] * n, [17] * n, 34
+
+    def draw(s, k):
+        label(s, "!!bck", d.get("kicker", ""), 112, 138, T, color=T["accent"])
+        headline(s, "!!bct", d["title"], 112, 172, 900, 68, T, size=_hs, anchor="bottom")
+        for i, it in enumerate(items):
+            cx, cy = centers[i]
+            feat = i == k
+            sc = 1.45 if feat else 1.0
+            r = radii[i] * sc
+            yy = cy - (20 if feat else 0)
+            add_shape(s, f"!!bc{i}", "circle", cx - r, yy - r, 2 * r, 2 * r,
+                      fill=T["accent"] if feat else T["surface"],
+                      line=(T["accent"], 2, 0.95 if feat else 0.3))
+            headline(s, f"!!bcs{i}", it["stat"], cx - (2 * radii[i] - 40) / 2, yy - 56,
+                     2 * radii[i] - 40, 62, T, size=_ss[i], align="center",
+                     color=T["on_accent"] if feat else T["text"])
+            body(s, f"!!bcl{i}", it["label"], cx - (2 * radii[i] - 32) / 2, yy + 14,
+                 2 * radii[i] - 32, 52, T, size=_ls[i], align="center",
+                 color=T["on_accent"] if feat else T["muted"])
+        ctx.furniture(s)
+
+    return scene(ctx.prs, n, draw, durations=[1.2] + [1.3] * (n - 1), bg=T["bg"],
+                 first="fade", tag="bubble-cluster")
+
+
+@kit("wheel-showcase", "content", "items (3-6)",
+     data="kicker?, items: [{title, image?}] (3-6)")
+def wheel_showcase(ctx, d, variant):
+    """Rotating showcase wheel: photo tiles ride a ring around a hub; each keyframe rotates
+    the ring one step so the next tile lands on top (and grows), while the hub swaps to that
+    item's number, title and one-liner."""
+    T = ctx.T
+    items = d["items"][:6]
+    n = len(items)
+    import math as _m
+    CX, CY, R = 900, 550, 370
+    TWd, THt = 300, 210
+    try:
+        import fonts as _f
+        _ts = [_f.fit_size(it["title"], T["head"], 26, (330 - 48) * 0.75, 100, leading=1.18, min_pt=13)
+               for it in items]
+    except Exception:
+        _ts = [26] * n
+
+    def draw(s, k):
+        label(s, "!!wsk", d.get("kicker", ""), 112, 150, T, color=T["accent"])
+        for i, it in enumerate(items):
+            a = _m.radians(-90 + (i - k) * (360 / n))
+            px, py = CX + R * _m.cos(a), CY + R * _m.sin(a)
+            feat = i == k
+            w_, h_ = (TWd * 1.16, THt * 1.16) if feat else (TWd, THt)
+            bx, by = px - w_ / 2, py - h_ / 2
+            ph = ctx.img(it.get("image")) if it.get("image") else None
+            if ph:
+                add_image(s, f"!!ws{i}", ph, bx, by, w_, h_,
+                          line=(T["accent"], 2.5) if feat else None)
+            else:
+                add_shape(s, f"!!ws{i}", "round", bx, by, w_, h_, radius=18,
+                          fill=T["surface"], line=(T["accent"], 2, 0.9 if feat else 0.25))
+                headline(s, f"!!wsi{i}", f"{i + 1:02d}", bx + 20, by + 14, 180, 56, T, size=34,
+                         color=T["accent"], fit=False)
+        add_shape(s, "!!wshub", "circle", CX - 165, CY - 165, 330, 330, fill=T["surface"],
+                  line=(T["accent"], 2, 0.9))
+        for i, it in enumerate(items):
+            act = i == k
+            headline(s, f"!!wsn{i}", f"{i + 1:02d}", CX - 150, CY - 118, 300, 128, T, size=44,
+                     align="center", color=T["accent"], fit=False, alpha=1 if act else 0)
+            headline(s, f"!!wst{i}", it["title"], CX - 141, CY + 18, 282, 104, T, size=_ts[i],
+                     align="center", color=T["text"], alpha=1 if act else 0)
+        ctx.furniture(s)
+
+    return scene(ctx.prs, n, draw, durations=[1.2] + [1.4] * (n - 1), bg=T["bg"],
+                 first="fade", tag="wheel-showcase")
+
+
+@kit("chevron-zigzag", "data", "steps (2-6)",
+     data="kicker?, title, steps: [{label, body?}] (2-6)")
+def chevron_zigzag(ctx, d, variant):
+    """Zigzag journey: chevron arrows alternate high/low along the slide; each keyframe lights
+    the next chevron (accent fill) and a marker dot hops to it, with the step's label riding
+    above/below its arrow."""
+    T = ctx.T
+    steps = d["steps"][:6]
+    n = len(steps)
+    CWd, CHh = 370, 180
+    try:
+        import fonts as _f
+        _hs = _f.fit_size(d["title"], T["head"], 48, 1500 * 0.75, 92, leading=1.18, min_pt=19)
+        _ls = [_f.fit_size(st["label"], T["head"], 26, 330 * 0.75, 62, leading=1.18, min_pt=13) for st in steps]
+        _bs = [_f.fit_size(st.get("body", ""), T["body"], 16, 330 * 0.75, 44, leading=1.18, min_pt=10) for st in steps]
+    except Exception:
+        _hs, _ls, _bs = 48, [26] * n, [16] * n
+
+    def center(i):
+        x = 210 if n == 1 else 210 + i * (1500 / (n - 1))
+        return x, (500 if i % 2 == 0 else 700)
+
+    def draw(s, k):
+        label(s, "!!czk", d.get("kicker", ""), 112, 150, T, color=T["accent"])
+        headline(s, "!!czt", d["title"], 112, 180, 1500, 96, T, size=_hs, anchor="bottom")
+        for i, st in enumerate(steps):
+            cx, cy = center(i)
+            lit = i <= k
+            add_shape(s, f"!!cz{i}", "chevron", cx - CWd / 2, cy - CHh / 2, CWd, CHh,
+                      fill=T["accent"] if lit else T["surface"],
+                      line=(T["accent"], 1.5, 0.9 if lit else 0.3))
+            headline(s, f"!!czn{i}", str(i + 1), cx - 100, cy - 28, 200, 56, T, size=30,
+                     align="center", fit=False,
+                     color=T["on_accent"] if lit else T["accent"])
+            ly = cy - 196 if i % 2 == 0 else cy + 102
+            headline(s, f"!!czl{i}", st["label"], cx - 165, ly, 330, 62, T, size=_ls[i],
+                     align="center", color=T["text"] if lit else T["muted"])
+            body(s, f"!!czb{i}", st.get("body", ""), cx - 165, ly + 66, 330, 44, T, size=_bs[i],
+                 align="center", color=T["muted"], alpha=1 if lit else 0.45)
+        cx, cy = center(k)
+        add_shape(s, "!!czdot", "circle", cx + CWd / 2 - 42, cy - 15, 30, 30, fill=T["text"])
+        ctx.furniture(s)
+
+    return scene(ctx.prs, n, draw, durations=[1.2] + [1.2] * (n - 1), bg=T["bg"],
+                 first="fade", tag="chevron-zigzag")
+
+
+@kit("diagonal-slices", "opener", "3",
+     data="kicker?, lines: [str] (3-5), sub?")
+def diagonal_slices(ctx, d, variant):
+    """Diagonal slice stack: statement lines sit on slanted parallelogram bars that fly in
+    from alternating sides, lock into a diagonal stack, then settle left as the sub lands."""
+    T = ctx.T
+    lines = [str(x) for x in d.get("lines", [])][:5]
+    nb = len(lines)
+    BW_, BH_, STEP = 1420, 110, 128
+    y0 = 290
+    try:
+        import fonts as _f
+        _ss = [_f.fit_size(x, T["head"], 34, 1140 * 0.75, 60, leading=1.18, min_pt=14) for x in lines]
+    except Exception:
+        _ss = [34] * nb
+
+    def draw(s, k):
+        label(s, "!!dsk", d.get("kicker", ""), 112, 150, T, color=T["accent"],
+              alpha=1 if k == 2 else 0)
+        for i, line in enumerate(lines):
+            t = i / max(1, nb - 1)
+            off = ((-780 if i % 2 == 0 else 780), 0, -140)[k]
+            bx = W / 2 - BW_ / 2 + off
+            by = y0 + i * STEP
+            add_shape(s, f"!!ds{i}", "para", bx, by, BW_, BH_,
+                      fill=mix(T["surface"], T["accent"], 0.15 + 0.7 * t))
+            headline(s, f"!!dst{i}", line, bx + 110, by + (BH_ - 62) / 2, 1180, 62, T,
+                     size=_ss[i], color=T["on_accent"] if t > 0.55 else T["text"])
+        sy = y0 + nb * STEP + 34
+        body(s, "!!dss", d.get("sub", ""), 112, sy, 1100, 52, T, size=19,
+             alpha=1 if k == 2 else 0)
+        ctx.furniture(s, page=False)
+
+    return scene(ctx.prs, 3, draw, durations=[1.2, 1.5, 1.4], bg=T["bg"],
+                 first="fade", tag="diagonal-slices")
+
+
+@kit("knockout-curve", "opener", "2",
+     data="word, sub?, kicker?, image? (slot — photo above the wave)")
+def knockout_curve(ctx, d, variant):
+    """Knockout curve: a photo with a travelling wave bottom edge (freeform fill, same point
+    count on both keyframes so Morph interpolates the wave) while the big word rides up over
+    the curve. Without a photo the wave is a tinted band on the same geometry."""
+    import math as _m
+    T = ctx.T
+    ph = ctx.img(d.get("image")) if d.get("image") else None
+    try:
+        import fonts as _f
+        _ws = _f.fit_size(d["word"], T["head"], 140, (1640 - 60) * 0.75, 280, leading=1.18, min_pt=38)
+    except Exception:
+        _ws = 120
+
+    def wave(base, phase):
+        pts = [(-280, -60), (2200, -60)]
+        xs = [-260 + 130 * j for j in range(19)]
+        pts += [(x, base + 42 * _m.sin(j * 1.7 + phase)) for j, x in reversed(list(enumerate(xs)))]
+        return pts
+
+    def draw(s, k):
+        base, phase = ((710, 0.0), (620, 1.9))[k]
+        pts = wave(base, phase)
+        if ph:
+            add_image_path(s, "!!kcwave", ph, pts)
+        else:
+            add_path(s, "!!kcwave", pts, width=0, closed=True, fill=mix(T["bg"], T["accent"], 0.5))
+        wy = (760, 500)[k]
+        label(s, "!!kck", d.get("kicker", ""), 140, wy - 64, T, color=T["accent"],
+              alpha=1 if k else 0)
+        headline(s, "!!kcw", d["word"], 140, wy, 1640, 300, T, size=_ws, anchor="middle",
+                 color=T["text"], alpha=1 if k else 0.85)
+        body(s, "!!kcs", d.get("sub", ""), 140, 940, 1100, 56, T, size=19,
+             alpha=1 if k else 0)
+        ctx.furniture(s, page=False)
+
+    return scene(ctx.prs, 2, draw, durations=[1.2, 1.8], bg=T["bg"],
+                 first="fade", tag="knockout-curve")
+
+
+@kit("donut-menu", "navigation", "segments (3-6)",
+     data="kicker?, title, segments: [{title, stat?}] (3-6)")
+def donut_menu(ctx, d, variant):
+    """Donut menu: capsule segments ride a donut track around a hub; the featured segment
+    pushes outward and fills accent while the hub swaps to its title + stat — a ring menu
+    you read from the centre out."""
+    T = ctx.T
+    segs = d["segments"][:6]
+    n = len(segs)
+    import math as _m
+    CX, CY, R = 1180, 640, 290
+    try:
+        import fonts as _f
+        _hs = _f.fit_size(d["title"], T["head"], 44, 640 * 0.75, 88, leading=1.18, min_pt=19)
+        _ts = [_f.fit_size(sg["title"], T["head"], 28, (350 - 56) * 0.75, 112, leading=1.18, min_pt=13) for sg in segs]
+        _ss = [_f.fit_size(str(sg.get("stat", "")), T["body"], 18, (350 - 56) * 0.75, 42, leading=1.18, min_pt=10) for sg in segs]
+    except Exception:
+        _hs, _ts, _ss = 44, [28] * n, [18] * n
+
+    def draw(s, k):
+        label(s, "!!dmk", d.get("kicker", ""), 112, 150, T, color=T["accent"])
+        headline(s, "!!dmt", d["title"], 112, 172, 640, 88, T, size=_hs, anchor="bottom")
+        add_shape(s, "!!dmtrack", "donut", CX - (R + 70), CY - (R + 70), 2 * (R + 70), 2 * (R + 70),
+                  fill=(T["text"], 0.10), adj=[0.10])
+        for i, sg in enumerate(segs):
+            a = _m.radians(-90 + i * (360 / n))
+            feat = i == k
+            rr = R + (84 if feat else 0)
+            px, py = CX + rr * _m.cos(a), CY + rr * _m.sin(a)
+            w_, h_ = (340, 124) if feat else (250, 92)
+            add_shape(s, f"!!dm{i}", "round", px - w_ / 2, py - h_ / 2, w_, h_, radius=46,
+                      rot=_m.degrees(a) + 90,
+                      fill=T["accent"] if feat else T["surface"],
+                      line=(T["accent"], 2, 0.95 if feat else 0.3))
+            headline(s, f"!!dmn{i}", str(i + 1), px - 70, py - 26, 140, 52, T, size=28,
+                     align="center", fit=False,
+                     color=T["on_accent"] if feat else T["accent"])
+        add_shape(s, "!!dmhub", "circle", CX - 175, CY - 175, 350, 350, fill=T["surface"],
+                  line=(T["accent"], 2, 0.9))
+        for i, sg in enumerate(segs):
+            act = i == k
+            headline(s, f"!!dmt{i}", sg["title"], CX - 147, CY - 58, 294, 112, T, size=_ts[i],
+                     align="center", color=T["text"], alpha=1 if act else 0)
+            body(s, f"!!dms{i}", str(sg.get("stat", "")), CX - 147, CY + 62, 294, 42, T, size=_ss[i],
+                 align="center", color=T["accent"], alpha=1 if act else 0)
+        ctx.furniture(s)
+
+    return scene(ctx.prs, n, draw, durations=[1.2] + [1.3] * (n - 1), bg=T["bg"],
+                 first="fade", tag="donut-menu")
+
+
+@kit("swipe-cards", "content", "cards (2-5)",
+     data="kicker?, title, cards: [{title, body?, image?}] (2-5)")
+def swipe_cards(ctx, d, variant):
+    """Swipeable card stack: the top card flies off to the left (rotating out) while the next
+    card scales up into place — the deck-of-cards storytelling beat, pure Morph movement."""
+    T = ctx.T
+    cards = d["cards"][:5]
+    n = len(cards)
+    BX, BY, BWd, BHt = 650, 300, 620, 640
+    try:
+        import fonts as _f
+        _hs = _f.fit_size(d["title"], T["head"], 48, 1500 * 0.75, 92, leading=1.18, min_pt=19)
+        _ts = [_f.fit_size(c["title"], T["head"], 32, (BWd - 64) * 0.75, 80, leading=1.18, min_pt=15) for c in cards]
+        _bs = [_f.fit_size(c.get("body", ""), T["body"], 17, (BWd - 64) * 0.75, 36, leading=1.18, min_pt=11) for c in cards]
+    except Exception:
+        _hs, _ts, _bs = 48, [32] * n, [17] * n
+
+    def rect(i, k):
+        if i < k:
+            return -760, BY + 60, BWd, BHt, -9
+        if i == k:
+            return BX, BY, BWd, BHt, 0
+        dep = i - k
+        return BX + 24 * dep, BY + 18 * dep, BWd - 20 * dep, BHt - 16 * dep, 1.5 * dep
+
+    def draw(s, k):
+        label(s, "!!swk", d.get("kicker", ""), 112, 150, T, color=T["accent"])
+        headline(s, "!!swt", d["title"], 112, 180, 1500, 96, T, size=_hs, anchor="bottom")
+        order = [i for i in range(n) if i < k] + [i for i in range(n - 1, k, -1)] + [k]
+        for i in order:
+            c = cards[i]
+            bx, by, bw, bh, rot = rect(i, k)
+            top = i == k
+            ph = ctx.img(c.get("image")) if c.get("image") else None
+            if ph:
+                add_image(s, f"!!sw{i}", ph, bx, by, bw, bh,
+                          line=(T["accent"], 2.5) if top else None)
+                add_shape(s, f"!!swb{i}", "rect", bx, by + bh - 170, bw, 170,
+                          fill=(T["bg"], 0.72), rot=rot)
+            else:
+                add_shape(s, f"!!sw{i}", "round", bx, by, bw, bh, radius=24, rot=rot,
+                          fill=mix(T["surface"], T["accent"], 0.22) if top else T["surface"],
+                          line=(T["accent"], 2.5, 0.95) if top else (T["text"], 1.5, 0.25))
+        c = cards[k]
+        bx, by, bw, bh, rot = rect(k, k)
+        headline(s, "!!swn", f"{k + 1:02d}", bx + 28, by + 22, 200, 64, T, size=40,
+                 color=T["accent"], fit=False)
+        headline(s, "!!swti", c["title"], bx + 32, by + bh - 158, bw - 64, 84, T,
+                 size=_ts[k], color=T["text"])
+        body(s, "!!swbi", c.get("body", ""), bx + 32, by + bh - 64, bw - 64, 36, T,
+                 size=_bs[k], color=T["muted"])
+        ctx.furniture(s)
+
+    return scene(ctx.prs, n, draw, durations=[1.2] + [1.5] * (n - 1), bg=T["bg"],
+                 first="fade", tag="swipe-cards")
 

@@ -1,7 +1,6 @@
 ---
 name: slidereel
-description: Design and build cinematic, Morph-animated PowerPoint (.pptx) decks where every slide is a keyframe. Decks are assembled from a Scene Library of tested multi-layer kits (curtain reveals, knockout fly-throughs, tab navigation, part wheels, ring dials, zoom hubs, member pocket cards, Swiss block reflows, orbiting 3D models, Prezi-style camera tours over one
-canvas, colour spotlight lenses over grey photos, one-by-one timeline builds), chained in a style family over a moving ambient scene layer, with colours and fonts (any Google Font) designed from the topic. Runs a short intake (topic, theme, images, exact slide count, members), proposes topic-specific themes, writes a JSON plan with the exact slide count, builds it in one command, checks motion, overflow and contrast, and ships the deck plus its fonts. Use it whenever someone wants a presentation, slides or a PPT that should look animated, cinematic, premium or "morph style" — class and university projects, group presentations with member slides, pitch decks, product or 3D showcases — or wants a dull deck redesigned, even if they never say "morph".
+description: Design and build cinematic, Morph-animated PowerPoint (.pptx) decks where every slide is a keyframe. Decks are assembled from a Scene Library of tested multi-layer kits (curtain reveals, knockout fly-throughs, tab navigation, part wheels, ring dials, zoom hubs, member pocket cards, Swiss block reflows, orbiting 3D models, Prezi-style camera tours over one canvas, colour spotlight lenses over grey photos, one-by-one timeline builds), chained in a style family over a moving ambient scene layer, with colours and fonts (any Google Font) designed from the topic. Runs a short intake (topic, theme, images, exact slide count, members), proposes topic-specific themes, writes a JSON plan with the exact slide count, builds it in one command, checks motion, overflow and contrast, and ships the deck plus its fonts. Use it whenever someone wants a presentation, slides or a PPT that should look animated, cinematic, premium or "morph style" — class and university projects, group presentations with member slides, pitch decks, product or 3D showcases — or wants a dull deck redesigned, even if they never say "morph".
 ---
 
 # SlideReel: cinematic Morph decks for PowerPoint
@@ -119,7 +118,8 @@ Read `references/themes.md` now.
 Websites never open alike; decks must not either. Before planning scenes:
 - **Rotate the opener**: `from plan_deck import opener_for` — picks from diagonal-welcome,
   split-welcome, curtain-ribbons, slash-reveal, knockout-pan, text-morph, hero-tabs,
-  letter-build, door-open, image-word, parallax-pan, gradient-title, text-slice by deck
+  letter-build, door-open, image-word, parallax-pan, gradient-title, text-slice,
+  knockout-curve by deck
   identity (title + brand) — or
   topic-matched when a topic is given (§3c). Never reuse the previous deck's opener for the
   same audience.

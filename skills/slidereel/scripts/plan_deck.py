@@ -32,7 +32,7 @@ def kit_slides(kit, variant=None, n=None, data=None):
     data = data or {}
     if kit in ("curtain-ribbons", "diagonal-welcome", "slash-reveal", "credits-roll", "icon-circles",
                "diamond-trio", "numbered-steps", "portrait-circles", "split-welcome", "ticker-divider",
-               "door-open", "parallax-pan", "chapter-menu"):
+               "door-open", "parallax-pan", "chapter-menu", "knockout-curve"):
         return 2
     if kit == "knockout-pan":
         return 2 + (1 if data.get("photo2") else 0) + (1 if data.get("exit") == "fly" else 0)
@@ -44,12 +44,14 @@ def kit_slides(kit, variant=None, n=None, data=None):
         return 1
     if kit == "big-signoff":
         return 3
-    if kit in ("letter-build", "ring-close", "image-word", "gradient-title", "text-slice", "wipe-reveal"):
+    if kit in ("letter-build", "ring-close", "image-word", "gradient-title", "text-slice", "wipe-reveal",
+               "panel-reveal", "diagonal-slices"):
         return 3
     if kit in ("hero-tabs", "glass-pills"):
         return 1 + n
     if kit in ("part-wheel", "ring-dial", "block-reflow", "quote-focus", "bento-grid", "accordion", "path-journey",
-              "filmstrip-rail", "funnel-flow", "chart-grow"):
+              "filmstrip-rail", "funnel-flow", "chart-grow", "bubble-cluster", "wheel-showcase",
+              "chevron-zigzag", "donut-menu", "swipe-cards"):
         return n
     if kit in ("camera-tour", "spotlight-tour"):
         return (n or 2) + 2                       # overview + one stop per item + zoom back out
@@ -76,6 +78,8 @@ def kit_slides(kit, variant=None, n=None, data=None):
 RANGE = {"hero-tabs": (3, 7), "glass-pills": (1, 4), "part-wheel": (3, 6), "ring-dial": (4, 8),
          "quote-focus": (1, 3), "bento-grid": (3, 6), "accordion": (2, 5), "path-journey": (2, 6),
          "filmstrip-rail": (3, 6), "funnel-flow": (2, 5), "chart-grow": (2, 7), "thumb-zoom": (2, 4),
+         "bubble-cluster": (2, 5), "wheel-showcase": (3, 6), "chevron-zigzag": (2, 6),
+         "donut-menu": (3, 6), "swipe-cards": (2, 5),
          "block-reflow": (2, 5), "model-orbit": (2, 6),
          "camera-tour": (2, 6), "spotlight-tour": (2, 6), "morph-timeline": (3, 7), "text-morph": (2, 5),
          "custom": (1, 4)}
@@ -314,6 +318,14 @@ TEMPLATES = {
     "quiz-round": {"kicker": "", "question": "", "options": "N × {text} (2-4)", "answer": 0, "explain": ""},
     "wipe-reveal": {"image": "slot_id", "title": "", "sub": "", "before": "BEFORE", "after": "AFTER"},
     "thumb-zoom": {"kicker": "", "title": "", "items": "N × {title, body?, image?: slot_id} (2-4)"},
+    "panel-reveal": {"word": "", "title": "", "body": "", "kicker": "", "image": "slot_id?"},
+    "bubble-cluster": {"kicker": "", "title": "", "items": "N × {stat, label, value?} (2-5)"},
+    "wheel-showcase": {"kicker": "", "items": "N × {title, image?: slot_id} (3-6)"},
+    "chevron-zigzag": {"kicker": "", "title": "", "steps": "N × {label, body?} (2-6)"},
+    "diagonal-slices": {"kicker": "", "lines": "[str] (3-5)", "sub": ""},
+    "knockout-curve": {"word": "", "sub": "", "kicker": "", "image": "slot_id?"},
+    "donut-menu": {"kicker": "", "title": "", "segments": "N × {title, stat?} (3-6)"},
+    "swipe-cards": {"kicker": "", "title": "", "cards": "N × {title, body?, image?: slot_id} (2-5)"},
 }
 
 
@@ -428,7 +440,8 @@ def main():
 # always rebuilds identically but two different decks rarely open alike.
 OPENERS = ["diagonal-welcome", "split-welcome", "curtain-ribbons", "slash-reveal",
            "knockout-pan", "text-morph", "hero-tabs", "letter-build", "door-open",
-           "image-word", "parallax-pan", "gradient-title", "text-slice"]
+           "image-word", "parallax-pan", "gradient-title", "text-slice",
+           "knockout-curve"]
 
 
 def _seeded(title="", brand="", salt=""):
@@ -454,13 +467,14 @@ def theme_for(title="", brand="", topic=""):
 POOLS = {
     "open": OPENERS,
     "proof": ["camera-tour", "spotlight-tour", "bento-grid", "hex-collage", "section-zoom", "filmstrip-rail",
-              "thumb-zoom", "wipe-reveal"],
-    "data": ["ring-dial", "morph-timeline", "path-journey", "numbered-steps", "funnel-flow", "chart-grow"],
+              "thumb-zoom", "wipe-reveal", "panel-reveal", "knockout-curve", "swipe-cards",
+              "wheel-showcase"],
+    "data": ["ring-dial", "morph-timeline", "path-journey", "numbered-steps", "funnel-flow", "chart-grow", "bubble-cluster", "chevron-zigzag", "donut-menu"],
     "agenda": ["chapter-menu"],
     "play": ["quiz-round"],
     "people": ["portrait-circles", "icon-circles", "diamond-trio", "pocket-cards"],
     "services": ["part-wheel", "glass-pills", "accordion", "hero-tabs"],
-    "divider": ["quote-focus", "ticker-divider", "curtain-ribbons", "slash-reveal"],
+    "divider": ["quote-focus", "ticker-divider", "curtain-ribbons", "slash-reveal", "diagonal-slices"],
     "close": ["credits-roll", "big-signoff", "block-reflow", "text-morph", "ring-close"],
 }
 

@@ -790,6 +790,131 @@
    }
   },
   {
+   "kit": "panel-reveal",
+   "data": {
+    "word": "BEGIN",
+    "title": "Old Delhi",
+    "body": "Where the recipe was born, in lanes older than the city."
+   }
+  },
+  {
+   "kit": "bubble-cluster",
+   "data": {
+    "title": "Harvest share",
+    "items": [
+     {
+      "stat": "91t",
+      "label": "July",
+      "value": 91
+     },
+     {
+      "stat": "72t",
+      "label": "May",
+      "value": 72
+     },
+     {
+      "stat": "58t",
+      "label": "June",
+      "value": 58
+     }
+    ]
+   }
+  },
+  {
+   "kit": "wheel-showcase",
+   "data": {
+    "items": [
+     {
+      "title": "The old city"
+     },
+     {
+      "title": "The river road"
+     },
+     {
+      "title": "The high passes"
+     }
+    ]
+   }
+  },
+  {
+   "kit": "chevron-zigzag",
+   "data": {
+    "title": "From grain to bowl",
+    "steps": [
+     {
+      "label": "Soak",
+      "body": "overnight"
+     },
+     {
+      "label": "Simmer",
+      "body": "six hours"
+     },
+     {
+      "label": "Serve",
+      "body": "hot, with lemon"
+     }
+    ]
+   }
+  },
+  {
+   "kit": "diagonal-slices",
+   "data": {
+    "lines": [
+     "Slow food,",
+     "one pot,",
+     "whole family"
+    ],
+    "sub": "A diagonal welcome"
+   }
+  },
+  {
+   "kit": "knockout-curve",
+   "data": {
+    "word": "NOOR",
+    "sub": "Under the curve"
+   }
+  },
+  {
+   "kit": "donut-menu",
+   "data": {
+    "title": "Chapters",
+    "segments": [
+     {
+      "title": "Origins",
+      "stat": "01"
+     },
+     {
+      "title": "The ritual",
+      "stat": "02"
+     },
+     {
+      "title": "Serving",
+      "stat": "03"
+     }
+    ]
+   }
+  },
+  {
+   "kit": "swipe-cards",
+   "data": {
+    "title": "Three stops",
+    "cards": [
+     {
+      "title": "Departure",
+      "body": "bags packed"
+     },
+     {
+      "title": "The road",
+      "body": "north by water"
+     },
+     {
+      "title": "Arrival",
+      "body": "doors open"
+     }
+    ]
+   }
+  },
+  {
    "kit": "credits-roll",
    "data": {
     "title": "The end",

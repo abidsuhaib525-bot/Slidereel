@@ -416,6 +416,77 @@ feature (real schema documented in `pro_morph.md`). Photo-less items zoom as big
 - **variants:** none  ·  photos optional
 - **learned from:** One Skill's scrolling slide zooms (technique only)
 
+> The eight kits below were rebuilt from scratch under the names from a "v1.5.1" list that
+> never shipped in this repository (latest tag here is v1.0.1; the names appear nowhere in the
+> v1.0.0/v1.0.1 trees). Same names, same jobs, new implementations.
+
+## panel-reveal  ·  content
+An accent cover panel carrying one big word slides away in two beats — first to half, then to a
+slim edge strip — uncovering the photo and text beneath. The title locks in underneath as the
+panel clears; without a photo the reveal lands on a tinted panel.
+
+- **slides:** 3
+- **data:** word, title, body?, kicker?, image? (photo revealed as the panel slides away)
+- **variants:** none  ·  photo optional
+
+## bubble-cluster  ·  data
+Stat bubbles sized by value: a hero bubble with satellites around it. Each keyframe features the
+next bubble — it lifts, grows and fills accent while the others settle back.
+
+- **slides:** n (one per item, 2-5)
+- **data:** kicker?, title, items: [{stat, label, value?}] (2-5)
+- **variants:** none
+
+## wheel-showcase  ·  content
+Photo tiles ride a rotating ring around a hub. Each keyframe rotates the ring one step so the
+next tile lands on top and grows, while the hub swaps to that item's number and title.
+
+- **slides:** n (one per item, 3-6)
+- **data:** kicker?, items: [{title, image?}] (3-6)
+- **variants:** none  ·  photos optional (numbered tiles otherwise)
+
+## chevron-zigzag  ·  data
+Chevron arrows alternate high and low along the slide like a winding path. Each keyframe lights
+the next chevron (accent fill) and hops a marker dot to it; labels ride above/below their arrow.
+
+- **slides:** n (one per step, 2-6)
+- **data:** kicker?, title, steps: [{label, body?}] (2-6)
+- **variants:** none
+
+## diagonal-slices  ·  opener
+Statement lines sit on slanted parallelogram bars that fly in from alternating sides and lock
+into a diagonal stack; the sub-line lands as the stack settles.
+
+- **slides:** 3
+- **data:** kicker?, lines: [str] (3-5), sub?
+- **variants:** none
+
+## knockout-curve  ·  opener
+A photo whose bottom edge is a travelling wave (freeform, same point count on both keyframes so
+Morph interpolates the wave) while the big word rides up over the curve. Without a photo, a
+tinted band carries the same geometry.
+
+- **slides:** 2
+- **data:** word, sub?, kicker?, image? (slot — photo above the wave)
+- **variants:** none  ·  photo optional
+
+## donut-menu  ·  navigation
+Capsule segments ride a donut track around a hub. The featured segment pushes outward and fills
+accent while the hub swaps to its title + stat — a ring menu you read from the centre out.
+
+- **slides:** n (one per segment, 3-6)
+- **data:** kicker?, title, segments: [{title, stat?}] (3-6)
+- **variants:** none
+
+## swipe-cards  ·  content
+A swipeable card stack: the top card flies off to the left (rotating out) while the next card
+scales up into place — the deck-of-cards storytelling beat, pure Morph movement. Only the front
+card carries text, so the stack stays clean at every step.
+
+- **slides:** n (one per card, 2-5)
+- **data:** kicker?, title, cards: [{title, body?, image?}] (2-5)
+- **variants:** none  ·  photos optional
+
 ## Plan example (heritage family, excerpt)
 ```json
 {"title": "Human Rights in Islam", "brand": "Islamic Studies · Group 3", "out": "work/deck.pptx", "expect": 20,
