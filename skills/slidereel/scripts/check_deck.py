@@ -9,7 +9,7 @@ problems that silently ruin Morph:
   WARN   default names like "Rectangle 4" / "TextBox 7" (pairing becomes guesswork)
   WARN   morph slide where NOTHING matches the previous slide (just a fade)
   WARN   same name but different object kind (pic vs shape) -> crossfade, not morph
-  WARN   text that overflows its box or overlaps other text (measured with the real fonts)
+  ERROR  text that clearly overflows its box (>40px) or sits on other text (real fonts); smaller cases WARN
   WARN   a mechanic (scene tag) used > 3 times, or the same mechanic in two scenes in a row
   ERROR  slide count differs from --expect N (the user's requested count)
   WARN   a Morph longer than 2.5 s (feels like a cutscene; pro range 0.75-2 s, see references/pro_morph.md)
@@ -456,7 +456,11 @@ def main(path, verbose=False, expect=None):
         # text layout: overflow + overlaps (measured with the real fonts)
         rects = rects_all
         for nm, box, used, ov, broken in rects:
-            if ov > 12:
+            if ov > 40:
+                msgs.append(f"  ERROR text overflows its box by ~{int(ov)}px: '{nm}' — it will run into "
+                            "other text; shorten it, widen the box or fit=True")
+                errors += 1
+            elif ov > 12:
                 msgs.append(f"  WARN  text overflows its box by ~{int(ov)}px: '{nm}' (shorten, widen, or fit=True)")
                 warns += 1
             if broken:
@@ -467,7 +471,11 @@ def main(path, verbose=False, expect=None):
                 a_, b_ = rects[i_][2], rects[j_][2]
                 inter = _overlap(a_, b_)
                 small = min(a_[2] * a_[3], b_[2] * b_[3]) or 1
-                if inter > 0.04 * small and inter > 300:
+                if inter > 0.15 * small and inter > 1500:
+                    msgs.append(f"  ERROR text overlaps: '{rects[i_][0]}' x '{rects[j_][0]}' — the words sit "
+                                "on top of each other; stack them by measured height or shorten one")
+                    errors += 1
+                elif inter > 0.04 * small and inter > 300:
                     msgs.append(f"  WARN  text overlaps: '{rects[i_][0]}' x '{rects[j_][0]}'")
                     warns += 1
         # Font-substitution simulation: measure every block ~18% wider (as if the audience's

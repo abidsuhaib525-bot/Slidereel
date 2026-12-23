@@ -49,7 +49,7 @@ def load_custom(path, func):
     return getattr(mod, func)
 
 
-LIST_FIELD = {"hero-tabs": "tabs", "glass-pills": "items", "part-wheel": "parts", "ring-dial": "topics",
+LIST_FIELD = {"morph-cards": "slides", "hero-tabs": "tabs", "glass-pills": "items", "part-wheel": "parts", "ring-dial": "topics",
               "pocket-cards": "members", "model-orbit": "shots", "block-reflow": "statements",
               "camera-tour": "stops", "spotlight-tour": "stops", "morph-timeline": "points",
               "text-morph": "phrases", "quote-focus": "quotes", "bento-grid": "items",
@@ -58,10 +58,31 @@ LIST_FIELD = {"hero-tabs": "tabs", "glass-pills": "items", "part-wheel": "parts"
               "chart-grow": "bars", "thumb-zoom": "items", "quiz-round": "options"}
 
 
+def variety(plan, per):
+    """Design-variety guard: a deck that leans on one kit (or on custom code) looks like one slide."""
+    total = sum(k for _, k in per) or 1
+    by = {}
+    for kit, k in per:
+        by[kit] = by.get(kit, 0) + k
+    kits = [k for k in by if k != "custom"]
+    need = max(5, total // 5)
+    if len(kits) < need:
+        print(f"  WARN  only {len(kits)} different kits for {total} slides (aim for {need}+): map more "
+              "content to kits — see SKILL.md 'Content → kit map'")
+    for kit, n in by.items():
+        if n / total > 0.4 and total >= 10:
+            print(f"  WARN  '{kit}' carries {n}/{total} slides — break it up with other kits "
+                  "(dividers, steps, cards, quiz, stats)")
+    if plan.get("scenes") and plan["scenes"][-1]["kit"] == "credits-roll":
+        print("  note  closing on credits-roll — rotate closers across decks (plan_deck.py suggest picks one "
+              "the last two decks did not use)")
+
+
 def count(plan):
     """Slide maths without building (works on a half-filled skeleton)."""
     from plan_deck import kit_slides
     run = 0
+    per = []
     for i, sc in enumerate(plan["scenes"], 1):
         d = sc.get("data", {}) or {}
         lst = d.get(LIST_FIELD.get(sc["kit"], ""), None)
@@ -70,7 +91,9 @@ def count(plan):
             n = sc.get("slides", sc.get("items", 2))
         k = kit_slides(sc["kit"], sc.get("variant"), n, d)
         run += k
+        per.append((sc["kit"], k))
         print(f"{i:>2}  {sc['kit']:<20} {sc.get('variant') or '':<10} {run - k + 1:>2}-{run:<2} ({k})")
+    variety(plan, per)
     exp = plan.get("expect")
     print(f"TOTAL {run}" + (f"  (expected {exp}{' OK' if exp == run else ' — ADJUST THE PLAN'})" if exp else ""))
 
@@ -78,6 +101,16 @@ def count(plan):
 def build(plan, count_only=False):
     if count_only:
         return count(plan)
+    import contextlib, io
+    _buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(_buf):
+            count(plan)
+    except Exception:
+        pass
+    for _l in _buf.getvalue().splitlines():
+        if "WARN" in _l or "note" in _l:
+            print(_l)
     th = dict(plan.get("theme", {"base": "noir"}))
     T = make_theme(th.pop("base", "noir"), voice=th.pop("voice", None), pair=th.pop("pair", None), **th)
     prs = new_deck(T)

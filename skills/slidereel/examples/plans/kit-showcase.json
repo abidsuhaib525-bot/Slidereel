@@ -1002,6 +1002,128 @@
           }
         ]
       }
+    },
+    {
+      "kit": "morph-cards",
+      "data": {
+        "divider": {
+          "num": "05",
+          "by": "Presented by A. Student",
+          "title": "Dense content",
+          "sub": "Tables, columns, stats and steps that morph"
+        },
+        "slides": [
+          {
+            "kicker": "Cards",
+            "title": "Six short *points*",
+            "layout": "cards",
+            "items": [
+              {
+                "title": "Point 1",
+                "body": "One line of supporting text.",
+                "tag": "Tag"
+              },
+              {
+                "title": "Point 2",
+                "body": "One line of supporting text.",
+                "tag": "Tag"
+              },
+              {
+                "title": "Point 3",
+                "body": "One line of supporting text.",
+                "tag": "Tag"
+              },
+              {
+                "title": "Point 4",
+                "body": "One line of supporting text.",
+                "tag": "Tag"
+              },
+              {
+                "title": "Point 5",
+                "body": "One line of supporting text.",
+                "tag": "Tag"
+              },
+              {
+                "title": "Point 6",
+                "body": "One line of supporting text.",
+                "tag": "Tag"
+              }
+            ]
+          },
+          {
+            "kicker": "Table",
+            "title": "A comparison *table*",
+            "layout": "table",
+            "head": [
+              "Item",
+              "Option A",
+              "Option B"
+            ],
+            "rows": [
+              [
+                "Row 1",
+                "Value A",
+                "Value B"
+              ],
+              [
+                "Row 2",
+                "Value A",
+                "Value B"
+              ],
+              [
+                "Row 3",
+                "Value A",
+                "Value B"
+              ],
+              [
+                "Row 4",
+                "Value A",
+                "Value B"
+              ],
+              [
+                "Row 5",
+                "Value A",
+                "Value B"
+              ]
+            ]
+          },
+          {
+            "kicker": "Stat",
+            "title": "One big *number*",
+            "layout": "stat",
+            "stat": "46%",
+            "stat_text": "A single figure with one sentence of context.",
+            "source": "Source line",
+            "side": {
+              "title": "Why it matters",
+              "body": "Two short sentences that explain the figure."
+            }
+          },
+          {
+            "kicker": "Steps",
+            "title": "Four *steps*",
+            "layout": "steps",
+            "items": [
+              {
+                "title": "Step 1",
+                "body": "What happens here."
+              },
+              {
+                "title": "Step 2",
+                "body": "What happens here."
+              },
+              {
+                "title": "Step 3",
+                "body": "What happens here."
+              },
+              {
+                "title": "Step 4",
+                "body": "What happens here."
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "ambient": "orbs"

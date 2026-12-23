@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.7.0 (2026-12-23)
+
+- **New kit `morph-cards`** (53 kits): dense lecture/report content (tables, two columns, stats,
+  formulas, steps, exam answers) on seven shared cards that re-tile and Morph on every slide —
+  dense decks no longer fall back to hand-written custom code.
+- **Kit-first planning:** SKILL.md §4b maps every content shape (cover, roadmap, divider, short
+  points, steps, stat, table, quiz, team, closing) to kits; converting an existing deck maps every
+  old slide to a kit. Each part's divider uses a different kit.
+- **Variety guard:** `build_from_plan.py` warns when a plan uses too few kits or one kit (or custom
+  code) carries more than 40 % of the slides.
+- **No more overlapping text:** `morph-cards` measures the title/subtitle and every card heading with the
+  real fonts and stacks the next block under it (content moves down instead of colliding);
+  `morph-bubble-cluster` stacks title and body by measured height and trims an over-long body to a
+  phrase (…) instead of spilling out of the bubble.
+- **QA is stricter:** `check_deck.py` now reports clear text overlaps and overflows over 40 px as
+  ERRORs (build fails), so a deck with text on top of text is fixed before delivery.
+- **Closers rotate:** 9 closing kits; `suggest --history` never repeats the last two decks' closer, and
+  `record` remembers openers and closers. No more identical "Thank you" slides.
+
 ## 1.6.1 (2026-12-23)
 
 - **Fix:** decks no longer repeat one design. The planner adds new kits before stretching one kit,

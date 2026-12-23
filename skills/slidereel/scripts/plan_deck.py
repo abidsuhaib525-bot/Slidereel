@@ -30,6 +30,8 @@ sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..")))
 def kit_slides(kit, variant=None, n=None, data=None):
     """Slides a scene produces. n = number of items (tabs/parts/topics/members) where it matters."""
     data = data or {}
+    if kit == "morph-cards":
+        return (n or len(data.get("slides", [])) or 3) + (1 if data.get("divider") else 0)
     if kit in ("curtain-ribbons", "diagonal-welcome", "slash-reveal", "credits-roll", "icon-circles",
                "diamond-trio", "numbered-steps", "portrait-circles", "split-welcome", "ticker-divider",
                "morph-panel-reveal", "morph-bubble-cluster", "morph-diagonal-slices",
@@ -93,7 +95,7 @@ FAMILIES = {
         "chain": [("curtain-ribbons", ["waves", "straight"]), ("knockout-pan", ["bar"]),
                   ("glass-pills", ["right", "left"]), ("part-wheel", ["glass"]), ("hex-collage", ["spotlight"]),
                   ("TEAM", None), ("knockout-pan", ["clean"])],
-        "pool": ["ring-dial", "numbered-steps", "icon-circles", "path-journey", "quote-focus", "accordion", "morph-panel-reveal", "wipe-reveal", "filmstrip-rail"],
+        "pool": ["morph-cards", "ring-dial", "numbered-steps", "icon-circles", "path-journey", "quote-focus", "accordion", "morph-panel-reveal", "wipe-reveal", "filmstrip-rail"],
     },
     "showcase": {
         "mood": "class project / tech / energetic — poster words, hard diagonals, fast auto-advances",
@@ -111,14 +113,14 @@ FAMILIES = {
     "zoom-map": {
         "mood": "structured talk with chapters — a hub you can click, each chapter zooms open, crisp content",
         "chain": [("hex-hub", ["honeycomb", "row"]), ("SECTIONS", None), ("TEAM", None), ("credits-roll", ["up"])],
-        "pool": ["icon-circles", "diamond-trio", "numbered-steps", "ring-dial", "glass-pills", "accordion", "bento-grid", "morph-donut-menu", "funnel-flow", "chart-grow"],
+        "pool": ["morph-cards", "icon-circles", "diamond-trio", "numbered-steps", "ring-dial", "glass-pills", "accordion", "bento-grid", "morph-donut-menu", "funnel-flow", "chart-grow"],
     },
     "editorial": {
         "mood": "business / pitch / science — confident type, one dial, steps and numbers, few photos",
         "chain": [("slash-reveal", ["left", "right"]), ("ring-dial", ["right", "left"]), ("numbered-steps", ["stack", "zigzag"]),
                   ("icon-circles", ["row", "arc"]), ("diamond-trio", ["triangle", "row"]), ("TEAM", None),
                   ("knockout-pan", ["clean"])],
-        "pool": ["block-reflow", "glass-pills", "part-wheel", "hex-collage", "chart-grow", "funnel-flow", "bento-grid", "accordion", "morph-panel-reveal", "quote-focus", "ticker-divider"],
+        "pool": ["morph-cards", "block-reflow", "glass-pills", "part-wheel", "hex-collage", "chart-grow", "funnel-flow", "bento-grid", "accordion", "morph-panel-reveal", "quote-focus", "ticker-divider"],
     },
     "object": {
         "mood": "a product, device, animal, building or artefact you can turn in your hands — a real 3D model is the hero",
@@ -130,7 +132,7 @@ FAMILIES = {
         "mood": "story / history / literature — a wheel of chapters, cinematic photos, fly-through ending",
         "chain": [("knockout-pan", ["bar"]), ("part-wheel", ["glass"]), ("glass-pills", ["left", "right"]),
                   ("hex-collage", ["spotlight"]), ("TEAM", None), ("credits-roll", ["up"])],
-        "pool": ["ring-dial", "numbered-steps", "diamond-trio", "path-journey", "morph-timeline", "quote-focus", "filmstrip-rail", "morph-panel-reveal", "accordion"],
+        "pool": ["morph-cards", "ring-dial", "numbered-steps", "diamond-trio", "path-journey", "morph-timeline", "quote-focus", "filmstrip-rail", "morph-panel-reveal", "accordion"],
     },
     "tour": {
         "mood": "Prezi-style camera journey — one big canvas (map, dashboard, poster, diagram) the camera "
@@ -178,6 +180,14 @@ def suggest(slides, family=None, members=0, history=None, seed=None, sections=3,
             chain[0] = (brief["opener"], _kit_variants(brief["opener"]))
         if chain and chain[-1][0] == "credits-roll" and brief["closer"] != "credits-roll":
             chain[-1] = (brief["closer"], _kit_variants(brief["closer"]))
+    # closer rotation: never end like the last two decks did (the "Thank you" must vary)
+    recent_close = hist.get("closers", [])[-2:]
+    if chain and (chain[-1][0] in POOLS["close"] or chain[-1][0] == "knockout-pan"):
+        cur = chain[-1][0]
+        if cur in recent_close or not brief:
+            options = [c for c in POOLS["close"] if c not in recent_close and c != cur] or POOLS["close"]
+            pick = rng.choice(options)
+            chain[-1] = (pick, _kit_variants(pick))
     scenes = []
     for kit, variants in chain:
         if kit == "TEAM":
@@ -424,6 +434,9 @@ def main():
         amb = plan.get("ambient")
         h.setdefault("ambients", []).append(amb if isinstance(amb, str) else (amb or {}).get("set", "none"))
         h.setdefault("kits", []).extend(s["kit"] for s in plan["scenes"])
+        if plan["scenes"]:
+            h.setdefault("openers", []).append(plan["scenes"][0]["kit"])
+            h.setdefault("closers", []).append(plan["scenes"][-1]["kit"])
         h.setdefault("kit_variants", []).extend(f"{s['kit']}:{s.get('variant')}" for s in plan["scenes"])
         th = plan.get("theme", {})
         for role in ("head", "display", "body"):
@@ -479,7 +492,8 @@ POOLS = {
     "people": ["portrait-circles", "icon-circles", "diamond-trio", "pocket-cards"],
     "services": ["part-wheel", "glass-pills", "accordion", "hero-tabs"],
     "divider": ["quote-focus", "ticker-divider", "curtain-ribbons", "slash-reveal"],
-    "close": ["credits-roll", "big-signoff", "block-reflow", "text-morph", "ring-close"],
+    "close": ["credits-roll", "big-signoff", "ring-close", "text-morph", "letter-build", "gradient-title",
+              "text-slice", "door-open", "block-reflow"],
 }
 
 

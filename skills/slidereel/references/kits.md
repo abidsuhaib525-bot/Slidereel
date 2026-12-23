@@ -523,3 +523,18 @@ def build(ctx, d):
 4. Test with 3 and 6 items, dark and light theme, with and without images. `check_deck` must report 0
    errors, no overflow and no weak motion. Look at the render.
 
+## morph-cards  ·  content
+Dense-content system for lecture, report and exam material. Seven shared index cards re-tile on
+every slide: a stacked pile on the optional divider, then a card grid, table rows, two columns, a
+big stat block or a step row, so tables, definitions, formulas and exam answers still Morph.
+
+- **slides:** number of `slides` (+1 with `divider`)
+- **data:** slides: [{kicker?, title, sub?, layout, banner?, banner_mono?, …}], divider?: {num, by, title, sub}
+  - `cards`: items [{title, body, tag?, icon?, stat?, mono?}] (2–6)
+  - `table`: head [str] + rows [[str]] (≤ 6 rows, ≤ 4 columns), widths?, mono_cols?
+  - `cols`: cols [{title, lines: [str], icon?, size?, mono?}] × 2
+  - `stat`: stat, stat_text, source?, side {title, body, icon?}
+  - `steps`: items [{title, body, num?}] (3–6)
+- **variants:** A
+- **use:** keep a scene ≤ 6 slides; put another kit between two morph-cards scenes.
+- **learned from:** SEO course deck (Group 4)

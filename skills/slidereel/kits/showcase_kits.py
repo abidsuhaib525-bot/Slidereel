@@ -11,6 +11,32 @@ for _n in dir(_uk):
     if _n.startswith('_') and not _n.startswith('__'):
         globals().setdefault(_n, getattr(_uk, _n))
 
+
+def _clip_to_fit(text, family, min_pt, w, max_h, leading):
+    """Drop trailing words (adding …) until the text fits w × max_h even at min_pt.
+    Bubbles hold a phrase, not a paragraph: put the full sentence in the speaker notes."""
+    import fonts as _fonts
+    words = text.split()
+    try:
+        while len(words) > 2 and _fonts.text_block(" ".join(words), family, min_pt, w, leading=leading)[1] > max_h:
+            words = words[:-1]
+            if not words[-1].endswith("…"):
+                words[-1] = words[-1].rstrip(",.;:") + "…"
+    except Exception:
+        pass
+    return " ".join(words)
+
+
+def _fit_h(text, family, size, w, max_h, leading, min_pt=10):
+    """(size, height_px) of the largest size <= `size` whose wrapped text fits w × max_h."""
+    import fonts as _fonts
+    try:
+        sz = _fonts.fit_size(text, family, size, w, max_h, leading=leading, min_pt=min_pt)
+        return sz, _fonts.text_block(text, family, sz, w, leading=leading)[1]
+    except Exception:
+        return size, max_h
+
+
 # =====================================================================================
 @kit("morph-panel-reveal", "content", "2",
      data="title, kicker?, sub?, marker: 'letters'|'numbers', steps: [{title, body?, icon?, marker?}] (3-5)",
@@ -160,10 +186,20 @@ def morph_bubble_cluster(ctx, d, variant):
             isz = 52 if has_body else 72
             iy = y - dd * 0.38 if has_body else y - dd * 0.26
             _icon(s, ctx, f"!!mbi{i}", it.get("icon") or it["title"], x - isz / 2, iy, isz, fg)
-            headline(s, f"!!mbh{i}", it["title"], x - dd * 0.34, iy + isz + 10, dd * 0.68, 64, T,
-                     size=26, color=fg, align="center", alpha=a)
-            body(s, f"!!mbb{i}", it.get("body", ""), x - dd * 0.32, iy + isz + 58, dd * 0.64, 80, T,
-                 size=14, color=fg, align="center", alpha=a)
+            # stack title + body by MEASURED height so they never overlap (long text shrinks, then stops)
+            ty = iy + isz + 8
+            tw = dd * 0.68
+            tsz, th = _fit_h(it["title"], T["head"], 26, tw, 64, 0.95, min_pt=14)
+            headline(s, f"!!mbh{i}", it["title"], x - tw / 2, ty, tw, th + 6, T,
+                     size=tsz, color=fg, align="center", alpha=a, fit=False)
+            if has_body:
+                by = ty + th + 8
+                bw = dd * 0.62
+                bh = max(24, (y + dd * 0.42) - by)
+                btxt = _clip_to_fit(it["body"], T["body"], 9, bw, bh, 1.25)
+                bsz, bhh = _fit_h(btxt, T["body"], 14, bw, bh, 1.25, min_pt=9)
+                body(s, f"!!mbb{i}", btxt, x - bw / 2, by, bw, bhh + 6, T,
+                     size=bsz, color=fg, align="center", alpha=a)
         # centre title circle LAST = top of the pile, so k0 shows only the title
         circle(s, "!!mbcentre", CX, CY, CD, dark)
         label(s, "!!mbk", d.get("kicker", ""), CX - CD * 0.36, CY - 148, T, w=CD * 0.72,

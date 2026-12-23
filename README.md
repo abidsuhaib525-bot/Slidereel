@@ -79,7 +79,7 @@ Then it:
 
 | | |
 |---|---|
-| **Scene Library** | 52 tested, multi-layer scene kits: curtain reveals, knockout fly-throughs, tab navigation, part wheels, ring dials, zoom hubs, member pocket cards, Swiss block reflows, orbiting 3D models… The agent *assembles* proven choreography instead of inventing weak motion. |
+| **Scene Library** | 53 tested, multi-layer scene kits: curtain reveals, knockout fly-throughs, tab navigation, part wheels, ring dials, zoom hubs, member pocket cards, Swiss block reflows, orbiting 3D models… The agent *assembles* proven choreography instead of inventing weak motion. |
 | **Exact slide count** | The agent writes a JSON plan. `plan_deck.py` sizes it to exactly *N* slides, and `build_from_plan.py` builds it in one command. |
 | **Moving scene layer** | Abstract actors (orbs, slashes, orbit, spotlight, blocks, lines, rings) live behind every slide and recompose on each one, so even cuts between kits keep moving. |
 | **Designed typography** | Any Google Fonts family (214 curated with mood tags), chosen from the topic's world (Roman capitals for law, didones for fashion, typewriters for archives…). Fonts are fetched, instanced from variable fonts and named so PowerPoint finds them. Arabic and Urdu faces are supported. |

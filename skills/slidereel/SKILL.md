@@ -189,6 +189,35 @@ adds pool kits, and inserts a `custom` beat for any remainder. Then edit `work/d
 - **3D:** for the `object` family, or any object topic, put the hero in a `model-orbit` scene.
   Camera rules are in `references/models3d.md`.
 
+### 4b. Content → kit map (kit-first, always)
+Every slide of content goes to a **kit**. Custom code is only for the 1–2 signature moments.
+Decide per slide (or per old slide when converting a deck) by the *shape* of the content:
+
+| content shape | kits (rotate; never the same kit for two neighbours) |
+|---|---|
+| title / cover | knockout-curve-title, split-welcome, letter-build, gradient-title, text-slice, door-open, image-word, curtain-ribbons, diagonal-welcome |
+| agenda / roadmap / presenters | morph-panel-reveal, chapter-menu, hex-hub, morph-donut-menu, ring-dial |
+| section divider (one per part, **each part a different kit**) | ticker-divider, slash-reveal, morph-diagonal-slices, split-welcome, section-zoom, parallax-pan, quote-focus |
+| 3–6 short points (title + ≤ 12 words) | morph-bubble-cluster, icon-circles, diamond-trio, bento-grid, accordion, morph-swipe-cards, glass-pills |
+| process / steps / how-to | numbered-steps, morph-chevron-zigzag, path-journey, funnel-flow, morph-timeline |
+| one big number | morph-cards `stat` layout, chart-grow, big-number in block-reflow |
+| comparison / table / definition + lists / formulas / exam answers (**dense text**) | **morph-cards** (`table`, `cols`, `cards`, `steps`, `stat` layouts) |
+| question for the audience / MCQ | quiz-round |
+| team / members | pocket-cards, portrait-circles |
+| closing / thank you (**rotate**) | big-signoff, ring-close, letter-build, gradient-title, text-slice, text-morph, door-open, credits-roll, block-reflow |
+
+Rules that keep a deck from looking like one slide:
+- **Dense material is not a reason to write custom code**: put it in `morph-cards` (7 shared cards
+  re-tile between grid, table rows, columns, stat and steps on every slide). Keep each `morph-cards`
+  scene to ≤ 6 slides and put a different kit between two `morph-cards` scenes.
+- Long bodies don't fit the short-point kits: shorten to ≤ 12 words for bubble/icon/diamond/accordion
+  kits and move the detail into the speaker notes, or use `morph-cards`.
+- A 20-slide deck uses **7+ different kits**, a 40-slide deck **10+**; no kit carries more than 40 % of
+  the slides. `build_from_plan.py --count` prints a WARN when a plan breaks this — fix it before building.
+- **The closing is never the same as the user's last two decks.** `plan_deck.py suggest --history`
+  picks a closer they did not use; `record` remembers openers and closers. Without history, don't
+  default to credits-roll: pick from the closing row above to fit the mood.
+
 ### 5. Images (per the intake answer)
 Read `references/images.md`. Declare every image as a slot in the plan's `images.slots` (id,
 subject, aspect, slide, use, focus). `build_from_plan.py` writes `IMAGE_PLAN.md` and uses
@@ -349,6 +378,9 @@ Fills: `"#hex"`, `("#hex", alpha)`, `{"linear": deg, "stops": [(pos, "#hex", alp
 | `examples/plans/*.json` · `examples/python/*.py` | ready plans to build or adapt, and low-level demo scripts. **Study the mechanics; never copy their concepts or text into a user's deck** |
 
 ## Turning an existing deck into this style
-Extract the text (python-pptx or the pptx skill) and treat it as the content for the intake.
-Keep the user's facts, charts (native `add_chart`, named `!!chart`) and member list. Then run
-steps 2–8. Build fresh; don't restyle the old file in place.
+Extract the text **and tables** (python-pptx or the pptx skill) and treat it as the content for the
+intake. Keep the user's facts, charts (native `add_chart`, named `!!chart`) and member list. Then
+map **every old slide** to a kit with the table in §4b (cover → title kit, agenda → roadmap kit,
+part slides → a different divider kit each, short-point slides → point kits, tables/definitions →
+`morph-cards`, final slide → a rotated closer), write the plan, and run steps 2–8. Build fresh;
+don't restyle the old file in place. The user should never have to ask for "more designs".

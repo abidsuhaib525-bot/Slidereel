@@ -151,3 +151,4 @@ from . import user_kits  # noqa: E402,F401  (registers the kits)
 from . import library_kits  # noqa: E402,F401
 from . import pro_kits  # noqa: E402,F401  (camera-tour, spotlight-tour, morph-timeline, text-morph)
 from . import showcase_kits  # noqa: E402,F401  (v1.5 showcase kits)
+from . import content_kits  # noqa: E402,F401  (morph-cards: dense content)
