@@ -66,7 +66,8 @@ archetype (heritage, journey, pitch, report, people, showcase, process, celebrat
 archetype names its family, theme-preset family, font pairing, opener/closer pools, mechanisms,
 pace and beat structure. Families stay the skeletons; the brief is how the topic picks one —
 seeded, so two decks on the same topic still differ, but a recipe deck and a pitch deck never
-share a skin.
+share a skin. The brief's preset and fonts are a mood hint only: the actual theme is always
+designed from the topic (step 2, `theme_board.py`).
 Keep **one** navigation system per deck as the backbone: tabs, wheel, dial, or hub. A second
 system may appear once.
 

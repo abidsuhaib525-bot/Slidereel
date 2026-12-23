@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.1 (2026-12-23)
+
+- **Fix:** decks no longer repeat one design. The planner adds new kits before stretching one kit,
+  keeps each kit to about 4 slides, shuffles each family's kit pool, and every family pool now
+  includes the new kits (a 20-slide plan uses 7–9 different kits instead of 5).
+- **Fix:** themes are designed from the topic again. The design brief's preset is only a hint
+  (`theme_hint`), not written into the plan as the theme.
+
 ## 1.6.0 (2026-12-22)
 
 - **Scene Library: 52 kits** (was 19). New: camera-tour, spotlight-tour, morph-timeline, text-morph,

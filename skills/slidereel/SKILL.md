@@ -122,8 +122,13 @@ Websites never open alike; decks must not either. Before planning scenes:
   identity (title + brand) — or
   topic-matched when a topic is given (§3c). Never reuse the previous deck's opener for the
   same audience.
-- **Rotate the theme**: `theme_for(title, brand)` (offset from the opener pick, over the six
-  presets). The same dark navy on every deck is a tell.
+- **Theme is never a preset.** Always design 4 fresh topic themes in step 2 (`theme_board.py`
+  with `--history`). The six presets (`theme_for`) are an offline fallback only. The same dark
+  navy on every deck is a tell.
+- **No design on repeat**: one kit gives at most ~4 slides (members excepted); a 20-slide deck
+  uses 7+ different kits, a 30-slide deck 10+. If the plan leans on one kit, swap scenes for
+  others from `references/kits.md` (52 kits — bento-grid, accordion, funnel-flow, chart-grow,
+  morph-chevron-zigzag, morph-donut-menu, morph-panel-reveal, quote-focus …).
 - **Vary the middle**: a quiet divider (`quote-focus`) or a `ticker-divider` every ~12 slides;
   vary the ambient dressing; don't march through a family chain in the identical order twice.
 - **Rotate mechanisms, not just colours**: `from plan_deck import scene_pool_for` returns one
@@ -148,8 +153,8 @@ pools, the section mechanisms, the ambient layer, the pace (calm / steady / fast
 structure (the template-series arc: cover → agenda → proof/data → divider → closer). Inside the
 archetype the pick is still seeded by title + brand, so consecutive decks differ — but a food
 deck never opens like a pitch deck, and a report never closes like a birthday invite.
-- **Use the brief's theme + fonts** as the starting theme (override only with a reason you can
-  say out loud). Theme is derived, not drawn at random.
+- **The brief's theme + fonts are only a mood hint** (`theme_hint` in the plan). Still design the
+  4 theme options in step 2 from the topic's worlds; never ship the preset itself.
 - **Build the outline from `b["structure"]`** beats with `b["mechanisms"]` kits; the first beat
   uses `b["opener"]`, the last `b["closer"]`. `opener_for(title, brand, topic)`,
   `theme_for(…topic)`, `closer_for(…topic)` and `scene_pool_for(…topic)` all read the same brief.

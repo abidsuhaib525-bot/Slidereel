@@ -93,44 +93,44 @@ FAMILIES = {
         "chain": [("curtain-ribbons", ["waves", "straight"]), ("knockout-pan", ["bar"]),
                   ("glass-pills", ["right", "left"]), ("part-wheel", ["glass"]), ("hex-collage", ["spotlight"]),
                   ("TEAM", None), ("knockout-pan", ["clean"])],
-        "pool": ["ring-dial", "numbered-steps", "icon-circles"],
+        "pool": ["ring-dial", "numbered-steps", "icon-circles", "path-journey", "quote-focus", "accordion", "morph-panel-reveal", "wipe-reveal", "filmstrip-rail"],
     },
     "showcase": {
         "mood": "class project / tech / energetic — poster words, hard diagonals, fast auto-advances",
         "chain": [("diagonal-welcome", ["top", "bottom"]), ("knockout-pan", ["bar"]), ("slash-reveal", ["right", "left"]),
                   ("TEAM", None), ("ring-dial", ["left", "right"]), ("part-wheel", ["solid", "glass"]),
                   ("credits-roll", ["up"])],
-        "pool": ["numbered-steps", "block-reflow", "diamond-trio", "icon-circles", "hex-collage"],
+        "pool": ["numbered-steps", "block-reflow", "diamond-trio", "icon-circles", "hex-collage", "bento-grid", "morph-chevron-zigzag", "morph-swipe-cards", "quiz-round", "funnel-flow", "morph-bubble-cluster", "wipe-reveal"],
     },
     "atlas": {
         "mood": "country / place / travel / product tour — big hero photo, tab navigation, every tab a photo",
         "chain": [("hero-tabs", ["circles", "pills"]), ("hex-collage", ["spotlight"]), ("TEAM", None),
                   ("knockout-pan", ["clean"])],
-        "pool": ["part-wheel", "numbered-steps", "icon-circles", "glass-pills"],
+        "pool": ["part-wheel", "numbered-steps", "icon-circles", "glass-pills", "filmstrip-rail", "path-journey", "bento-grid", "morph-wheel-showcase", "thumb-zoom", "quote-focus"],
     },
     "zoom-map": {
         "mood": "structured talk with chapters — a hub you can click, each chapter zooms open, crisp content",
         "chain": [("hex-hub", ["honeycomb", "row"]), ("SECTIONS", None), ("TEAM", None), ("credits-roll", ["up"])],
-        "pool": ["icon-circles", "diamond-trio", "numbered-steps", "ring-dial", "glass-pills"],
+        "pool": ["icon-circles", "diamond-trio", "numbered-steps", "ring-dial", "glass-pills", "accordion", "bento-grid", "morph-donut-menu", "funnel-flow", "chart-grow"],
     },
     "editorial": {
         "mood": "business / pitch / science — confident type, one dial, steps and numbers, few photos",
         "chain": [("slash-reveal", ["left", "right"]), ("ring-dial", ["right", "left"]), ("numbered-steps", ["stack", "zigzag"]),
                   ("icon-circles", ["row", "arc"]), ("diamond-trio", ["triangle", "row"]), ("TEAM", None),
                   ("knockout-pan", ["clean"])],
-        "pool": ["block-reflow", "glass-pills", "part-wheel", "hex-collage"],
+        "pool": ["block-reflow", "glass-pills", "part-wheel", "hex-collage", "chart-grow", "funnel-flow", "bento-grid", "accordion", "morph-panel-reveal", "quote-focus", "ticker-divider"],
     },
     "object": {
         "mood": "a product, device, animal, building or artefact you can turn in your hands — a real 3D model is the hero",
         "chain": [("model-orbit", ["cinematic", "calm"]), ("block-reflow", ["swiss", "bauhaus"]),
                   ("numbered-steps", ["stack", "zigzag"]), ("TEAM", None), ("credits-roll", ["up"])],
-        "pool": ["icon-circles", "diamond-trio", "ring-dial"],
+        "pool": ["icon-circles", "diamond-trio", "ring-dial", "bento-grid", "morph-donut-menu", "accordion", "chart-grow", "morph-swipe-cards"],
     },
     "chapters": {
         "mood": "story / history / literature — a wheel of chapters, cinematic photos, fly-through ending",
         "chain": [("knockout-pan", ["bar"]), ("part-wheel", ["glass"]), ("glass-pills", ["left", "right"]),
                   ("hex-collage", ["spotlight"]), ("TEAM", None), ("credits-roll", ["up"])],
-        "pool": ["ring-dial", "numbered-steps", "diamond-trio"],
+        "pool": ["ring-dial", "numbered-steps", "diamond-trio", "path-journey", "morph-timeline", "quote-focus", "filmstrip-rail", "morph-panel-reveal", "accordion"],
     },
     "tour": {
         "mood": "Prezi-style camera journey — one big canvas (map, dashboard, poster, diagram) the camera "
@@ -139,7 +139,7 @@ FAMILIES = {
         "chain": [("camera-tour", ["centre", "left"]), ("morph-timeline", ["horizontal", "vertical"]),
                   ("spotlight-tour", ["circle", "rect"]), ("TEAM", None),
                   ("text-morph", ["byChar", "byWord"]), ("credits-roll", ["up"])],
-        "pool": ["hero-tabs", "section-zoom", "icon-circles", "numbered-steps"],
+        "pool": ["hero-tabs", "section-zoom", "icon-circles", "numbered-steps", "bento-grid", "path-journey", "filmstrip-rail", "chart-grow", "quote-focus"],
     },
 }
 
@@ -205,7 +205,11 @@ def suggest(slides, family=None, members=0, history=None, seed=None, sections=3,
                               {"exit": s.get("exit"), "photo2": s.get("photo2")}) for s in scenes)
 
     # grow: flexible items first, then extra kits from the pool (never the same kit twice in a row)
-    pool = [k for k in fam["pool"] if k not in {s["kit"] for s in scenes}] + list(fam["pool"])
+    _fp = [k for k in fam["pool"] if k not in hist.get("kits", [])[-12:]] + \
+          [k for k in fam["pool"] if k in hist.get("kits", [])[-12:]]
+    _head, _tail = _fp[:len(_fp)], []
+    rng.shuffle(_head)
+    pool = [k for k in _head if k not in {s["kit"] for s in scenes}] + list(fam["pool"])
     if brief:
         _bp = [v for v in brief["mechanisms"].values() if v not in {s["kit"] for s in scenes}]
         _seen, _pool = set(), []
@@ -218,13 +222,17 @@ def suggest(slides, family=None, members=0, history=None, seed=None, sections=3,
     while total() < slides and guard < 200:
         guard += 1
         flex = [s for s in scenes if s["kit"] in RANGE and s["n"] < RANGE[s["kit"]][1] and not s.get("fixed")]
+        # variety first: keep each kit short (<= 4 items) while new mechanisms are still available
+        soft = [s for s in flex if s["n"] < min(4, RANGE[s["kit"]][1])]
         ko = [s for s in scenes if s["kit"] == "knockout-pan" and not s.get("exit")]
-        if flex:
-            min(flex, key=lambda s: s["n"] / RANGE[s["kit"]][1])["n"] += 1
-        elif ko and slides - total() >= 1:
-            ko[0]["exit"] = "fly"
-        elif pool:
-            k = pool.pop(0)
+        fresh = [k for k in pool if k not in {s["kit"] for s in scenes}]
+        if soft and not fresh:
+            min(soft, key=lambda s: s["n"] / RANGE[s["kit"]][1])["n"] += 1
+        elif soft and rng.random() < 0.35:
+            min(soft, key=lambda s: s["n"] / RANGE[s["kit"]][1])["n"] += 1
+        elif fresh or (pool and not flex):
+            k = (fresh or pool)[0]
+            pool.remove(k)
             pos = max(1, len(scenes) - 2)
             if scenes[pos - 1]["kit"] == k:
                 pos -= 1
@@ -235,6 +243,10 @@ def suggest(slides, family=None, members=0, history=None, seed=None, sections=3,
                 if k not in RANGE:
                     continue
             scenes.insert(pos, sc)
+        elif flex:
+            min(flex, key=lambda s: s["n"] / RANGE[s["kit"]][1])["n"] += 1
+        elif ko and slides - total() >= 1:
+            ko[0]["exit"] = "fly"
         else:
             break
     # shrink: flexible items, then drop optional scenes from the middle
@@ -375,8 +387,9 @@ def main():
         if a.topic:
             _b = design_brief(a.title or "", a.brand or "", a.topic)
             plan["title"], plan["brand"] = a.title or "", a.brand or ""
-            plan["theme"] = {"base": _b["theme"], "head": _b["fonts"]["head"],
-                             "body": _b["fonts"]["body"], "mono": _b["fonts"]["mono"]}
+            # theme stays custom: it is DESIGNED from the topic in step 2 (theme_board), never a preset.
+            plan["theme_hint"] = {"fallback_preset": _b["theme"], "font_mood": _b["fonts"],
+                                  "note": "offline fallback only; design 4 fresh themes with theme_board.py"}
             if fam == _b["family"]:
                 plan["ambient"] = _b["ambient"]
             plan["brief"] = _b
