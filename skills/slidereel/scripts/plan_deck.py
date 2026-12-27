@@ -35,8 +35,20 @@ def kit_slides(kit, variant=None, n=None, data=None):
     if kit in ("curtain-ribbons", "diagonal-welcome", "slash-reveal", "credits-roll", "icon-circles",
                "diamond-trio", "numbered-steps", "portrait-circles", "split-welcome", "ticker-divider",
                "morph-panel-reveal", "morph-bubble-cluster", "morph-diagonal-slices",
-               "door-open", "parallax-pan", "chapter-menu"):
+               "door-open", "parallax-pan", "chapter-menu", "scrapbook-cover", "magazine-cover", "torn-divider",
+               "sticky-wall", "ticket-stubs", "receipt-roll", "versus-paper", "pin-board", "envelope-letter", "poster-word", "mesh-cover",
+               "poster-thanks", "crowd-cover", "tag-rows", "venn-overlap", "tree-chart", "glossary-tiles", "gauge-rings", "news-front", "geo-frame"):
         return 2
+    if kit == "highlight-table":
+        return len(data["focus"][:4]) if isinstance(data.get("focus"), list) and data["focus"] else (n or 1)
+    if kit == "crowd-close":
+        return 2 if variant == "walk" else 1
+    if kit in ("crowd-grow", "people-share", "tank-level", "city-rise"):
+        return n
+    if kit == "quad-matrix":
+        return 6 if variant == "focus" else 2
+    if kit == "line-draw":
+        return 3 if data.get("note") else 2
     if kit == "knockout-pan":
         return 2 + (1 if data.get("photo2") else 0) + (1 if data.get("exit") == "fly" else 0)
     if kit == "hex-collage":
@@ -55,7 +67,9 @@ def kit_slides(kit, variant=None, n=None, data=None):
         return 1 + n
     if kit in ("part-wheel", "ring-dial", "block-reflow", "quote-focus", "bento-grid", "accordion", "path-journey",
               "filmstrip-rail", "funnel-flow", "chart-grow", "morph-wheel-showcase", "morph-chevron-zigzag",
-              "morph-donut-menu", "morph-swipe-cards"):
+              "morph-donut-menu", "morph-swipe-cards", "polaroid-wall", "folder-tabs", "notebook-notes",
+              "editorial-spread", "arch-gallery", "retro-windows", "color-blocks", "chip-map", "pyramid-levels", "cycle-loop", "iso-steps",
+              "layer-stack", "label-diagram", "chalkboard-lesson", "code-window", "evidence-board", "phone-screens", "game-quest"):
         return n
     if kit in ("camera-tour", "spotlight-tour"):
         return (n or 2) + 2                       # overview + one stop per item + zoom back out
@@ -85,6 +99,12 @@ RANGE = {"hero-tabs": (3, 7), "glass-pills": (1, 4), "part-wheel": (3, 6), "ring
          "block-reflow": (2, 5), "model-orbit": (2, 6), "morph-wheel-showcase": (3, 6),
          "morph-chevron-zigzag": (3, 6), "morph-donut-menu": (3, 6), "morph-swipe-cards": (3, 6),
          "camera-tour": (2, 6), "spotlight-tour": (2, 6), "morph-timeline": (3, 7), "text-morph": (2, 5),
+         "polaroid-wall": (3, 5), "folder-tabs": (3, 5), "notebook-notes": (1, 4), "editorial-spread": (1, 4),
+         "arch-gallery": (3, 5), "retro-windows": (3, 5), "color-blocks": (2, 4), "highlight-table": (1, 4),
+         "chip-map": (2, 4), "pyramid-levels": (3, 5), "cycle-loop": (3, 6), "iso-steps": (3, 5), "layer-stack": (3, 7),
+         "label-diagram": (3, 6), "chalkboard-lesson": (2, 5), "code-window": (1, 5), "evidence-board": (3, 5),
+         "phone-screens": (2, 4), "game-quest": (3, 5),
+         "crowd-grow": (2, 5), "people-share": (1, 4), "tank-level": (2, 5), "city-rise": (2, 5),
          "custom": (1, 4)}
 
 # ---- style families (mirrors DESIGN.md) ----------------------------------------------------------
@@ -95,44 +115,52 @@ FAMILIES = {
         "chain": [("curtain-ribbons", ["waves", "straight"]), ("knockout-pan", ["bar"]),
                   ("glass-pills", ["right", "left"]), ("part-wheel", ["glass"]), ("hex-collage", ["spotlight"]),
                   ("TEAM", None), ("knockout-pan", ["clean"])],
-        "pool": ["morph-cards", "ring-dial", "numbered-steps", "icon-circles", "path-journey", "quote-focus", "accordion", "morph-panel-reveal", "wipe-reveal", "filmstrip-rail"],
+        "pool": ["geo-frame", "news-front", "polaroid-wall", "arch-gallery", "morph-cards", "ring-dial", "numbered-steps", "icon-circles", "path-journey", "quote-focus", "accordion", "morph-panel-reveal", "wipe-reveal", "filmstrip-rail"],
     },
     "showcase": {
         "mood": "class project / tech / energetic — poster words, hard diagonals, fast auto-advances",
         "chain": [("diagonal-welcome", ["top", "bottom"]), ("knockout-pan", ["bar"]), ("slash-reveal", ["right", "left"]),
                   ("TEAM", None), ("ring-dial", ["left", "right"]), ("part-wheel", ["solid", "glass"]),
                   ("credits-roll", ["up"])],
-        "pool": ["numbered-steps", "block-reflow", "diamond-trio", "icon-circles", "hex-collage", "bento-grid", "morph-chevron-zigzag", "morph-swipe-cards", "quiz-round", "funnel-flow", "morph-bubble-cluster", "wipe-reveal"],
+        "pool": ["phone-screens", "game-quest", "chip-map", "retro-windows", "color-blocks", "versus-paper", "numbered-steps", "block-reflow", "diamond-trio", "icon-circles", "hex-collage", "bento-grid", "morph-chevron-zigzag", "morph-swipe-cards", "quiz-round", "funnel-flow", "morph-bubble-cluster", "wipe-reveal"],
     },
     "atlas": {
         "mood": "country / place / travel / product tour — big hero photo, tab navigation, every tab a photo",
         "chain": [("hero-tabs", ["circles", "pills"]), ("hex-collage", ["spotlight"]), ("TEAM", None),
                   ("knockout-pan", ["clean"])],
-        "pool": ["part-wheel", "numbered-steps", "icon-circles", "glass-pills", "filmstrip-rail", "path-journey", "bento-grid", "morph-wheel-showcase", "thumb-zoom", "quote-focus"],
+        "pool": ["glossary-tiles", "polaroid-wall", "pin-board", "editorial-spread", "part-wheel", "numbered-steps", "icon-circles", "glass-pills", "filmstrip-rail", "path-journey", "bento-grid", "morph-wheel-showcase", "thumb-zoom", "quote-focus"],
     },
     "zoom-map": {
         "mood": "structured talk with chapters — a hub you can click, each chapter zooms open, crisp content",
         "chain": [("hex-hub", ["honeycomb", "row"]), ("SECTIONS", None), ("TEAM", None), ("credits-roll", ["up"])],
-        "pool": ["morph-cards", "icon-circles", "diamond-trio", "numbered-steps", "ring-dial", "glass-pills", "accordion", "bento-grid", "morph-donut-menu", "funnel-flow", "chart-grow"],
+        "pool": ["layer-stack", "tree-chart", "label-diagram", "folder-tabs", "notebook-notes", "highlight-table", "morph-cards", "icon-circles", "diamond-trio", "numbered-steps", "ring-dial", "glass-pills", "accordion", "bento-grid", "morph-donut-menu", "funnel-flow", "chart-grow"],
     },
     "editorial": {
         "mood": "business / pitch / science — confident type, one dial, steps and numbers, few photos",
         "chain": [("slash-reveal", ["left", "right"]), ("ring-dial", ["right", "left"]), ("numbered-steps", ["stack", "zigzag"]),
                   ("icon-circles", ["row", "arc"]), ("diamond-trio", ["triangle", "row"]), ("TEAM", None),
                   ("knockout-pan", ["clean"])],
-        "pool": ["morph-cards", "block-reflow", "glass-pills", "part-wheel", "hex-collage", "chart-grow", "funnel-flow", "bento-grid", "accordion", "morph-panel-reveal", "quote-focus", "ticker-divider"],
+        "pool": ["quad-matrix", "line-draw", "tag-rows", "editorial-spread", "color-blocks", "highlight-table", "versus-paper", "morph-cards", "block-reflow", "glass-pills", "part-wheel", "hex-collage", "chart-grow", "funnel-flow", "bento-grid", "accordion", "morph-panel-reveal", "quote-focus", "ticker-divider"],
     },
     "object": {
         "mood": "a product, device, animal, building or artefact you can turn in your hands — a real 3D model is the hero",
         "chain": [("model-orbit", ["cinematic", "calm"]), ("block-reflow", ["swiss", "bauhaus"]),
                   ("numbered-steps", ["stack", "zigzag"]), ("TEAM", None), ("credits-roll", ["up"])],
-        "pool": ["icon-circles", "diamond-trio", "ring-dial", "bento-grid", "morph-donut-menu", "accordion", "chart-grow", "morph-swipe-cards"],
+        "pool": ["label-diagram", "iso-steps", "color-blocks", "editorial-spread", "icon-circles", "diamond-trio", "ring-dial", "bento-grid", "morph-donut-menu", "accordion", "chart-grow", "morph-swipe-cards"],
     },
     "chapters": {
         "mood": "story / history / literature — a wheel of chapters, cinematic photos, fly-through ending",
         "chain": [("knockout-pan", ["bar"]), ("part-wheel", ["glass"]), ("glass-pills", ["left", "right"]),
                   ("hex-collage", ["spotlight"]), ("TEAM", None), ("credits-roll", ["up"])],
-        "pool": ["morph-cards", "ring-dial", "numbered-steps", "diamond-trio", "path-journey", "morph-timeline", "quote-focus", "filmstrip-rail", "morph-panel-reveal", "accordion"],
+        "pool": ["evidence-board", "cycle-loop", "pyramid-levels", "notebook-notes", "folder-tabs", "arch-gallery", "morph-cards", "ring-dial", "numbered-steps", "diamond-trio", "path-journey", "morph-timeline", "quote-focus", "filmstrip-rail", "morph-panel-reveal", "accordion"],
+    },
+    "paper": {
+        "mood": "Pinterest look — scrapbook, study notes, magazine: cream paper, tape, polaroids, folders, soft "
+                "multi-colour tints, handwriting accents; warm, friendly, very visual even without photos",
+        "chain": [("scrapbook-cover", ["A"]), ("sticky-wall", ["A"]), ("torn-divider", ["A"]), ("folder-tabs", ["A"]),
+                  ("TEAM", None), ("polaroid-wall", ["A"]), ("envelope-letter", ["A"])],
+        "pool": ["venn-overlap", "glossary-tiles", "notebook-notes", "pin-board", "versus-paper", "arch-gallery", "highlight-table", "ticket-stubs",
+                 "editorial-spread", "color-blocks", "receipt-roll", "retro-windows", "quiz-round"],
     },
     "tour": {
         "mood": "Prezi-style camera journey — one big canvas (map, dashboard, poster, diagram) the camera "
@@ -141,12 +169,12 @@ FAMILIES = {
         "chain": [("camera-tour", ["centre", "left"]), ("morph-timeline", ["horizontal", "vertical"]),
                   ("spotlight-tour", ["circle", "rect"]), ("TEAM", None),
                   ("text-morph", ["byChar", "byWord"]), ("credits-roll", ["up"])],
-        "pool": ["hero-tabs", "section-zoom", "icon-circles", "numbered-steps", "bento-grid", "path-journey", "filmstrip-rail", "chart-grow", "quote-focus"],
+        "pool": ["polaroid-wall", "ticket-stubs", "hero-tabs", "section-zoom", "icon-circles", "numbered-steps", "bento-grid", "path-journey", "filmstrip-rail", "chart-grow", "quote-focus"],
     },
 }
 
 
-AMBIENT = {"heritage": ["spotlight", "orbs"], "showcase": ["slashes", "blocks"], "atlas": ["lines", "rings"],
+AMBIENT = {"paper": ["none"], "heritage": ["spotlight", "orbs"], "showcase": ["slashes", "blocks"], "atlas": ["lines", "rings"],
            "zoom-map": ["rings", "lines"], "editorial": ["lines", "blocks"], "chapters": ["orbs", "spotlight"],
            "object": ["orbit", "rings"], "tour": ["lines", "rings"]}
 
@@ -171,6 +199,10 @@ def suggest(slides, family=None, members=0, history=None, seed=None, sections=3,
         family = brief["family"]
     if not family:
         fams = [f for f in FAMILIES if f not in used_fam[-3:]] or list(FAMILIES)
+        if topic:                                # "object" needs a 3D model: only when asked for by name
+            from topic_themes import families_for
+            fit = families_for(f"{topic} {title}")
+            fams = [f for f in fit if f not in used_fam[-1:]] or fit or [f for f in fams if f != "object"] or fams
         family = rng.choice(fams)
     fam = FAMILIES[family]
     chain = list(fam["chain"])
@@ -200,6 +232,10 @@ def suggest(slides, family=None, members=0, history=None, seed=None, sections=3,
         if kit == "SECTIONS":
             content = [k for k in fam["pool"]]
             rng.shuffle(content)
+            if topic:
+                from topic_themes import kits_for
+                mine = [k for k in kits_for(f"{topic} {title}") if k not in OPENERS and k not in CLOSERS]
+                content = mine + [k for k in content if k not in mine]
             for i in range(sections):
                 scenes.append({"kit": "section-zoom", "variant": "hex" if i % 2 == 0 else "circle", "anchor": f"s{i + 1}"})
                 scenes.append({"kit": content[i % len(content)], "variant": None})
@@ -228,6 +264,10 @@ def suggest(slides, family=None, members=0, history=None, seed=None, sections=3,
                 _seen.add(_k)
                 _pool.append(_k)
         pool = _pool
+    if topic:                                    # props that belong to the subject come first (chalkboard for maths...)
+        from topic_themes import kits_for
+        mine = [k for k in kits_for(f"{topic} {title}") if k not in {s["kit"] for s in scenes} and k not in OPENERS and k not in CLOSERS]
+        pool = mine + [k for k in pool if k not in mine]
     guard = 0
     while total() < slides and guard < 200:
         guard += 1
@@ -339,6 +379,55 @@ TEMPLATES = {
     "text-slice": {"word": "", "sub": "", "kicker": ""},
     "chart-grow": {"kicker": "", "title": "", "bars": "N × {label, value, display?} (2-7)"},
     "quiz-round": {"kicker": "", "question": "", "options": "N × {text} (2-4)", "answer": 0, "explain": ""},
+    "scrapbook-cover": {"title": "", "kicker": "", "sub": "", "by": "", "images": "0-2 slot ids", "icons": "2 icon names"},
+    "magazine-cover": {"masthead": "<=10 letters", "title": "", "sub": "", "issue": "", "lines": "[str] (2-3)", "icon": ""},
+    "torn-divider": {"num": "01", "title": "", "by": "", "sub": ""},
+    "polaroid-wall": {"kicker": "", "title": "", "items": "N × {title, body, icon, image?: slot_id} (3-5)"},
+    "folder-tabs": {"kicker": "", "title": "", "items": "N × {title, tab (short), body, points: [str], icon} (3-5)"},
+    "sticky-wall": {"kicker": "", "title": "", "items": "3-6 × {title, body}"},
+    "notebook-notes": {"pages": "N × {kicker, title, body, lines: [str] (2-6), icon} (1-4)"},
+    "editorial-spread": {"items": "N × {kicker, title, body, image?: slot_id, stat?, icon} (1-4)"},
+    "arch-gallery": {"kicker": "", "title": "", "items": "N × {title, body, icon} (3-5)"},
+    "retro-windows": {"kicker": "", "title": "", "items": "N × {title, body, icon, url?, image?: slot_id} (3-5)"},
+    "ticket-stubs": {"kicker": "", "title": "", "items": "3-5 × {label, title, body}"},
+    "receipt-roll": {"kicker": "", "title": "", "body": "", "shop": "", "rows": "3-7 × {label, value}",
+                     "total": {"label": "Total", "value": ""}},
+    "color-blocks": {"kicker": "", "items": "N × {stat, title, body} (2-4) — real figures from the source only"},
+    "versus-paper": {"kicker": "", "title": "", "left": {"title": "", "points": []}, "right": {"title": "", "points": []},
+                     "verdict": ""},
+    "pin-board": {"kicker": "", "title": "", "items": "4-6 × {title, body, icon, image?: slot_id, stat?}"},
+    "highlight-table": {"kicker": "", "title": "", "head": [], "rows": [], "focus": "[row index] (1-4)", "notes_line": []},
+    "envelope-letter": {"word": "Thank you", "sub": "", "to": "", "contacts": "[str] (0-3)"},
+    "crowd-cover": {"title": "", "kicker": "", "sub": "", "lead": "one sentence about ONE person", "figure": "person"},
+    "crowd-grow": {"unit": "1 figure = ...", "steps": "N × {label, count (1-30), value, title, body} (2-5)"},
+    "people-share": {"kicker": "", "base": "", "steps": "N × {percent, group, title, body} (1-4)"},
+    "tank-level": {"kicker": "", "unit": "", "line": {"value": 0, "label": ""}, "steps": "N × {label, value, title, body} (2-5)"},
+    "city-rise": {"kicker": "", "steps": "N × {stat?, stat_label?, title, body} (2-5)"},
+    "crowd-close": {"word": "Thank you", "sub": "", "contacts": "[str] (0-3)"},
+    "poster-word": {"word": "1 short word", "title": "", "kicker": "", "sub": ""},
+    "mesh-cover": {"title": "", "kicker": "", "sub": "", "chips": "[str] (0-4)"},
+    "poster-thanks": {"word": "Thank you.", "sub": "", "contacts": "[str] (0-4)"},
+    "chip-map": {"kicker": "", "title": "", "center": "", "branches": "N × {title, chips: [str] (2-5)} (2-4)"},
+    "tag-rows": {"kicker": "", "title": "", "rows": "2-4 × {title, tags: [str] (2-6)}"},
+    "quad-matrix": {"kicker": "", "title": "", "quads": "4 × {title, points: [str] (1-4)}"},
+    "pyramid-levels": {"kicker": "", "title": "", "levels": "N × {title, body} top to bottom (3-5)"},
+    "venn-overlap": {"kicker": "", "title": "", "left": {"title": "", "points": []}, "right": {"title": "", "points": []},
+                     "both": {"title": "", "points": []}},
+    "cycle-loop": {"kicker": "", "title": "", "stages": "N × {title, body, icon} (3-6)"},
+    "iso-steps": {"kicker": "", "title": "", "steps": "N × {title, body} (3-5)"},
+    "layer-stack": {"kicker": "", "title": "", "layers": "N × {title, body} top to bottom (3-7)"},
+    "tree-chart": {"kicker": "", "title": "", "root": {"title": ""}, "children": "2-4 × {title, items: [str] (0-4)}"},
+    "glossary-tiles": {"kicker": "", "title": "", "terms": "4-8 × {term, meaning, symbol?}"},
+    "gauge-rings": {"kicker": "", "title": "", "items": "2-4 × {percent, title, body} — percentages from the source only"},
+    "line-draw": {"kicker": "", "title": "", "points": "3-8 × {label, value} from the source only", "unit": "", "note": ""},
+    "label-diagram": {"kicker": "", "title": "", "subject": {"icon": "", "image": "slot_id?"}, "parts": "N × {title, body, at: [fx, fy]} (3-6)"},
+    "chalkboard-lesson": {"title": "", "steps": "N × {math, note} (2-5)", "result": ""},
+    "code-window": {"kicker": "", "title": "", "file": "", "code": "[str] (<=12 lines)", "steps": "N × {lines: [a, b], title, body} (1-5)", "output": "[str]"},
+    "news-front": {"paper": "", "headline": "", "date": "", "lead": "", "columns": "2-3 × {title, body}", "icon": ""},
+    "evidence-board": {"title": "", "clues": "N × {title, body, icon} (3-5)"},
+    "phone-screens": {"kicker": "", "title": "", "screens": "N × {title, body, bars: [str], icon} (2-4)"},
+    "game-quest": {"kicker": "", "title": "", "levels": "N × {title, body, icon} (3-5)", "reward": ""},
+    "geo-frame": {"title": "", "kicker": "", "arabic": "", "body": "", "source": ""},
     "wipe-reveal": {"image": "slot_id", "title": "", "sub": "", "before": "BEFORE", "after": "AFTER"},
     "thumb-zoom": {"kicker": "", "title": "", "items": "N × {title, body?, image?: slot_id} (2-4)"},
 }
@@ -389,6 +478,8 @@ def main():
         amb = next((x for x in AMBIENT.get(fam, ["lines"]) if x not in amb_used), AMBIENT.get(fam, ["lines"])[0])
         plan = {"title": "", "brand": "", "out": "work/deck.pptx", "expect": a.slides, "family": fam,
                 "ambient": amb,
+                "motif": "none",
+                "motion": "calm",
                 "theme": {"base": "custom", "bg": "#", "accent": "#", "head": "<Family@weight>",
                           "body": "<Family>", "mono": "<Family>"},
                 "images": {"folder": "work/images", "style": "photo", "topic": "", "slots": []},
@@ -459,7 +550,7 @@ def main():
 # always rebuilds identically but two different decks rarely open alike.
 OPENERS = ["diagonal-welcome", "split-welcome", "curtain-ribbons", "slash-reveal",
            "knockout-pan", "text-morph", "hero-tabs", "letter-build", "door-open",
-           "image-word", "parallax-pan", "gradient-title", "text-slice"]
+           "image-word", "parallax-pan", "gradient-title", "text-slice", "scrapbook-cover", "magazine-cover", "poster-word", "mesh-cover"]
 
 
 def _seeded(title="", brand="", salt=""):
@@ -485,14 +576,17 @@ def theme_for(title="", brand="", topic=""):
 POOLS = {
     "open": OPENERS,
     "proof": ["camera-tour", "spotlight-tour", "bento-grid", "hex-collage", "section-zoom", "filmstrip-rail",
-              "thumb-zoom", "wipe-reveal"],
-    "data": ["ring-dial", "morph-timeline", "path-journey", "numbered-steps", "funnel-flow", "chart-grow"],
+              "thumb-zoom", "wipe-reveal", "polaroid-wall", "folder-tabs", "pin-board", "arch-gallery",
+              "retro-windows", "editorial-spread"],
+    "compare": ["versus-paper", "highlight-table", "venn-overlap", "quad-matrix"],
+    "concept": ["chip-map", "tag-rows", "pyramid-levels", "cycle-loop", "layer-stack", "tree-chart", "glossary-tiles", "iso-steps"],
+    "data": ["color-blocks", "ticket-stubs", "receipt-roll", "ring-dial", "morph-timeline", "path-journey", "numbered-steps", "funnel-flow", "chart-grow"],
     "agenda": ["chapter-menu"],
     "play": ["quiz-round"],
     "people": ["portrait-circles", "icon-circles", "diamond-trio", "pocket-cards"],
     "services": ["part-wheel", "glass-pills", "accordion", "hero-tabs"],
-    "divider": ["quote-focus", "ticker-divider", "curtain-ribbons", "slash-reveal"],
-    "close": ["credits-roll", "big-signoff", "ring-close", "text-morph", "letter-build", "gradient-title",
+    "divider": ["quote-focus", "ticker-divider", "curtain-ribbons", "slash-reveal", "torn-divider", "geo-frame"],
+    "close": ["poster-thanks", "envelope-letter", "credits-roll", "big-signoff", "ring-close", "text-morph", "letter-build", "gradient-title",
               "text-slice", "door-open", "block-reflow"],
 }
 
@@ -534,6 +628,22 @@ def _kit_variants(kit):
 
 
 ARCHETYPES = {
+    "scrapbook": {
+        "family": "paper",
+        "keywords": ["pinterest", "scrapbook", "aesthetic", "moodboard", "mood board", "study notes", "journal",
+                     "lifestyle", "fashion", "food", "coffee", "home decor", "interior design", "diary", "kids",
+                     "children", "psychology", "wellness", "self care", "memories"],
+        "themes": ["ivory"],
+        "openers": ["scrapbook-cover", "magazine-cover"],
+        "closers": ["envelope-letter", "big-signoff"],
+        "pools": {"proof": ["polaroid-wall", "folder-tabs", "pin-board", "arch-gallery"],
+                  "data": ["color-blocks", "ticket-stubs", "receipt-roll"], "divider": ["torn-divider"],
+                  "agenda": ["sticky-wall"], "compare": ["versus-paper", "highlight-table"]},
+        "fonts": {"head": "Playfair Display SemiBold", "body": "Geist", "mono": "Geist Mono"},
+        "pace": "steady",
+        "structure": ["opener", "agenda", "proof", "data", "compare", "closer"],
+        "mood": "a Pinterest board you can present — paper, tape, tints and handwriting accents",
+    },
     "report": {
         "family": "editorial",
         "keywords": ["annual report", "financial report", "quarterly", "results", "annual",

@@ -32,22 +32,37 @@ def _tags():
         return json.load(f)
 
 
+_STOP = set("a an and are as at by do for from how in into is it its of on or our the their they this to vs what when "
+            "which who why with your you we".split())
+
+
+def _stem(w):
+    for suf in ("ies", "ing", "es", "s"):
+        if w.endswith(suf) and len(w) - len(suf) >= 3 and not w.endswith("ss"):
+            return w[:-len(suf)] + ("y" if suf == "ies" else "")
+    return w
+
+
 def find_icons(query: str, limit=12):
-    """Rank icons by name/tag match. Try 2–3 synonyms (e.g. 'wifi', 'signal', 'antenna')."""
-    q = [w for w in query.lower().replace("-", " ").split() if w]
+    """Rank icons by whole-word name/tag match (whole titles work: small words are ignored, plurals are
+    stemmed). Fragments never match: 'and' used to hit 'transgender'. Try 2-3 synonyms if nothing fits."""
+    import re
+    q = [w for w in re.findall(r"[a-z0-9]+", query.lower()) if w not in _STOP and (len(w) > 1 or len(query) < 3)]
+    qs = {_stem(w) for w in q}
+    whole = "-".join(q)
     scores = []
     for name, tags in _tags().items():
-        nm = name.replace("-", " ")
-        sc = 0
-        for w in q:
-            if w == name or w in nm.split():
+        words = name.split("-")
+        stems = {_stem(w) for w in words}
+        tagw = {_stem(t) for t in tags if " " not in t}
+        sc = 12 if name == whole else 0
+        for i, w in enumerate(sorted(qs)):
+            if w in stems:
                 sc += 5
-            elif w in nm:
+            elif len(w) >= 5 and any(x.startswith(w) or (len(x) >= 5 and w.startswith(x)) for x in stems):
                 sc += 3
-            if w in tags:
-                sc += 2
-            elif any(w in t for t in tags):
-                sc += 1
+            if w in tagw:
+                sc += 3
         if sc:
             scores.append((sc, -len(name), name))
     return [n for _, _, n in sorted(scores, reverse=True)[:limit]]

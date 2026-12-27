@@ -75,6 +75,7 @@ SHAPES = {
     "para": MSO_SHAPE.PARALLELOGRAM,
     "tri": MSO_SHAPE.ISOSCELES_TRIANGLE,
     "arc": MSO_SHAPE.BLOCK_ARC,
+    "arch": MSO_SHAPE.ROUND_2_SAME_RECTANGLE,
     "pie": MSO_SHAPE.PIE,
     "chord": MSO_SHAPE.CHORD,
     "donut": MSO_SHAPE.DONUT,
@@ -486,6 +487,9 @@ def add_text(slide, name, text, x, y, w, h, size=24, font=None, color="#FFFFFF",
                 INTRODUCTION, THANK YOU…). Use a heavy weight and a large size.
     fit: shrink the size (never grow) until the text, measured with the real font, fits the
          box — prevents overflow/overlap. The design primitives switch this on."""
+    if font and not italic:
+        import fonts as _fnt
+        bold = bold or font in _fnt.BOLD_HEADS
     if fit and font:
         try:
             import fonts as _fonts
@@ -698,7 +702,15 @@ def add_path(slide, name, points: Sequence[tuple[float, float]], width=6, color=
 
 
 def add_line(slide, name, x1, y1, x2, y2, width=2, color="#FFFFFF", alpha=None):
-    return add_path(slide, name, [(x1, y1), (x2, y2)], width=width, color=color, alpha=alpha)
+    """Straight stroke as a thin rotated bar. A bar morphs by position, length and angle; a freeform line does not
+    (PowerPoint stretches its picture, so it swells before it settles)."""
+    import math
+    L, th = max(1.0, math.hypot(x2 - x1, y2 - y1)), max(1.0, width)
+    ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
+    if ang > 90 or ang <= -90:                     # same bar, but keep the angle small so it never spins
+        ang += 180 if ang <= -90 else -180
+    return add_shape(slide, name, "rect", (x1 + x2) / 2 - L / 2, (y1 + y2) / 2 - th / 2, L, th,
+                     fill=(color, alpha) if alpha is not None else color, rot=ang)
 
 
 def add_button(slide, name, text, x, y, w, h, fill=("#FFFFFF", 0.08), color="#FFFFFF",
@@ -1118,7 +1130,8 @@ def derive_colors(bg, accent, text=None, accent2=None):
     # binds on pathological mid-tone canvases, where muted≈text is the right trade.
     _mk = 0.5
     muted = mix(bg, text, _mk)
-    while _contrast(muted, bg) < 4.5 and _mk < 0.9:
+    # 6.5:1 on canvas AND card: projectors wash greys out, 4.5 looked faded on a wall
+    while min(_contrast(muted, bg), _contrast(muted, surface)) < 6.5 and _mk < 0.9:
         _mk += 0.05
         muted = mix(bg, text, _mk)
     return dict(bg=bg, surface=surface, line=text if not dark else "#FFFFFF", text=text,
@@ -1157,6 +1170,10 @@ def make_theme(base="noir", voice: str | None = None, pair: str | None = None, *
             t["display"] = t["head"]
     t.update(overrides)
     t.setdefault("bg2", t["surface"]); t.setdefault("panel", t["surface"])
+    import fonts as _fnt
+    _fnt.BOLD_HEADS.clear()
+    if t.get("head_bold") and t["head"] not in (t.get("body"), t.get("mono")):
+        _fnt.BOLD_HEADS.add(t["head"])
     if "on_accent" not in overrides and "accent" in overrides and "bg" not in overrides and base != "custom":
         t["on_accent"] = "#FFFFFF" if _contrast(t["accent"], "#FFFFFF") >= _contrast(t["accent"], "#0B0B0C") else "#0B0B0C"
     return t

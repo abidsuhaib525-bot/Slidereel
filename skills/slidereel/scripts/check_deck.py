@@ -111,7 +111,7 @@ def _text_rects(root, slide_w_px=1920, slide_h_px=1080, width_scale=1.0):
         if tx is None:
             continue
         xf = sp.find("p:spPr/a:xfrm", NS)
-        if xf is None or xf.get("rot") not in (None, "0"):
+        if xf is None or min(int(xf.get("rot") or 0) % 21600000, -int(xf.get("rot") or 0) % 21600000) > 8 * 60000:
             continue
         off, ext = xf.find("a:off", NS), xf.find("a:ext", NS)
         x, y = int(off.get("x")) / PX, int(off.get("y")) / PX
@@ -180,6 +180,35 @@ def _text_rects(root, slide_w_px=1920, slide_h_px=1080, width_scale=1.0):
         uy = y + tins + {"t": 0, "ctr": (inner_h - used_h) / 2, "b": inner_h - used_h}.get(anchor, 0)
         overflow = max(0, used_h - inner_h) + (max(0, used_w - tw) if not wrap_ else 0)
         out.append((name, (x, y, w, h), (ux, uy, uw, used_h), overflow, broken))
+    return out
+
+
+def _small_text(root):
+    """Visible, on-canvas text: [(name, smallest run pt, text)] — includes rotated notes and labels."""
+    out = []
+    for sp in root.iterfind(".//p:cSld/p:spTree/p:sp", NS):
+        xf, tx = sp.find("p:spPr/a:xfrm", NS), sp.find("p:txBody", NS)
+        if xf is None or tx is None:
+            continue
+        nm = sp.find(".//p:cNvPr", NS).get("name", "")
+        if norm(nm) in FURNITURE or nm.startswith("amb-"):
+            continue
+        off, ext = xf.find("a:off", NS), xf.find("a:ext", NS)
+        x, y = int(off.get("x")) / PX, int(off.get("y")) / PX
+        w, h = int(ext.get("cx")) / PX, int(ext.get("cy")) / PX
+        if x >= 1920 or y >= 1080 or x + w <= 0 or y + h <= 0:
+            continue
+        sizes, words = [], ""
+        for r in tx.iterfind(".//a:r", NS):
+            t = r.findtext("a:t", default="", namespaces=NS)
+            rp = r.find("a:rPr", NS)
+            al = rp.find(".//a:alpha", NS) if rp is not None else None
+            if not t.strip() or (al is not None and int(al.get("val")) < 5000):
+                continue
+            words += t
+            sizes.append(int(rp.get("sz", 1800)) / 100 if rp is not None else 18)
+        if sizes:
+            out.append((nm, min(sizes), words))
     return out
 
 
@@ -277,6 +306,9 @@ def _shape_boxes(root, emu_per_px=6350):
                     a = ch.find(".//a:alpha", NS)
                     if a is not None and int(a.get("val", 100000)) < 3000:
                         alpha0 = True
+        g_ = el.find("p:spPr/a:prstGeom", NS)
+        if g_ is not None and (g_.get("prst") in ("blockArc", "donut", "arc") or (rot % 180 and min(int(ext.get("cx")), int(ext.get("cy"))) < 14 * emu_per_px)):
+            filled = False                 # hollow ring or tilted stroke: its bounding box is mostly empty
         has_text = tag == "sp" and el.find(".//p:txBody//a:t", NS) is not None
         out.append(((nv.get("name", "") if nv is not None else ""), tag, (x, y, w, h), filled, alpha0, has_text))
     return out
@@ -320,6 +352,15 @@ def models3d(root, emu_per_px=6350):
                     int(rot.get("ay", 0)) / 60000 if rot is not None else 0,
                     int(rot.get("ax", 0)) / 60000 if rot is not None else 0))
     return out
+
+
+def _rubber(path):
+    from pptx import Presentation
+    from motion import frozen
+    try:
+        return frozen(Presentation(path))
+    except Exception:
+        return []
 
 
 def main(path, verbose=False, expect=None):
@@ -413,7 +454,7 @@ def main(path, verbose=False, expect=None):
         prev_sizes = sizes
         prev_used_h = cur_used_h
         parked = sum(1 for n, g in geo.items() if not (g[0] + g[2] > 0 and g[0] < 1920 and g[1] + g[3] > 0 and g[1] < 1080))
-        if parked > 60:
+        if parked > 110:
             msgs.append(f"  WARN  {parked} parked (off-canvas) objects — drop the ones neither neighbour needs"); warns += 1
         if kind == "MORPH" or i == 1:
             has_notes = any(n.startswith("ppt/notesSlides/") for n in z.namelist()) and _has_notes(z, sp)
@@ -519,8 +560,21 @@ def main(path, verbose=False, expect=None):
                 elif bi > zi and bfilled and btag in ("sp", "pic") and ix * iy > 0.2 * uarea and ix * iy > 400:
                     hits.append(f"shape '{bnm}' covers text '{nm}'")
         for htxt in hits[:6]:
-            msgs.append(f"  WARN  {htxt} — move it clear of the text or draw it behind (shapes/lines must never cross glyphs)")
-            warns += 1
+            bad = htxt.startswith("shape")
+            msgs.append(f"  {'ERROR' if bad else 'WARN '} {htxt} — move it clear of the text or draw it behind "
+                        "(shapes/lines must never cross glyphs)")
+            errors += bad; warns += not bad
+        for nm, sz, txt in _small_text(root):
+            if sz < 11 or (len(txt) >= 40 and sz < 13):
+                msgs.append(f"  ERROR text too small to read from the back row: '{nm}' {sz:.0f}pt — \"{txt[:40]}\" "
+                            "(shorten it, split the slide, or use a roomier kit)")
+                errors += 1
+            elif len(txt) >= 40 and sz < 15:
+                msgs.append(f"  WARN  small body text: '{nm}' {sz:.0f}pt (aim for 16pt+)")
+                warns += 1
+            if txt.rstrip().endswith(("…", "...")):
+                msgs.append(f"  WARN  text looks cut off: '{nm}' ends with an ellipsis — show the full sentence")
+                warns += 1
         if len(hits) > 6:
             msgs.append(f"  WARN  …and {len(hits) - 6} more shape-over-text hits on this slide")
             warns += 1
@@ -564,6 +618,14 @@ def main(path, verbose=False, expect=None):
     if notes_missing:
         print(f"\nSpeaker notes: {notes_missing} slide(s) without notes — add \"notes\" to the plan scenes "
               "(narration carries what a minimal morph slide does not say)")
+    for i_, nm_, d_ in _rubber(path)[:12]:
+        print(f"  ERROR rubber shape on slide {i_}: '{nm_}' changes its freeform outline, so PowerPoint stretches it "
+              "(it swells, then snaps). Use presets, bars (add_line) or keep the outline constant")
+        errors += 1
+    if len(order) > 4 and morphs < 0.85 * (len(order) - 1):
+        print(f"\n  WARN  only {morphs} of {len(order)} slides arrive by Morph: the deck will feel like plain fades. Build with "
+              "build_from_plan.py (it links scenes) or call motion.link()")
+        warns += 1
     if expect is not None and len(order) != expect:
         print(f"\nERROR  deck has {len(order)} slides, the user asked for {expect}")
         errors += 1

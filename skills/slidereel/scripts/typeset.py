@@ -353,6 +353,8 @@ def type_system(head=None, body=None, display=None, mono=None, serif=None, light
             out["head_bold"] = True
         hb = f"{fam}@700" if entry(fam) and not _bundled(head) else None
         out["head_b"] = go("head_b", hb) if hb else out["head"]
+        if not display and _bundled(head) and not entry(fam):
+            display = head            # "Bricolage Grotesque SemiBold": a bundled cut is its own poster face
         if not display:
             e = entry(fam)
             top = 900 if e and e["weights"] and e["weights"][-1] >= 900 else (e["weights"][-1] if e and e["weights"] else 700)

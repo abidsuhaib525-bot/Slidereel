@@ -538,3 +538,298 @@ big stat block or a step row, so tables, definitions, formulas and exam answers 
 - **variants:** A
 - **use:** keep a scene ≤ 6 slides; put another kit between two morph-cards scenes.
 - **learned from:** SEO course deck (Group 4)
+
+# Pinterest-style kits (v1.8, `kits/pinterest_kits.py`)
+
+Paper, tape, tints and handwriting instead of dark cards. They work **without photos** (a missing photo becomes a
+tinted tile with a line icon; give `icon` names) and on dark or light canvases. Colours: the theme accent stays the
+strong colour, four paper tints come from the palette nearest to it, or set `"palette"` in the data: `cherry`, `terracotta`, `retro`, `matcha`, `mint`, `blueberry`, `lilac`, `bubblegum`.
+Handwriting (Caveat, bundled) is only for short headings and remarks, never for body text.
+
+## scrapbook-cover  ·  opener
+Scrapbook cover: a ripped paper sheet with the title lands alone, then slides right while two taped polaroids, a colour swatch and hand-drawn sparkles drop in around it.
+
+- **slides:** 2
+- **data:** title, kicker?, sub?, by?, images? [slot] (0-2), icons? [name] (2), palette?
+
+## magazine-cover  ·  opener
+Your topic as a magazine: first the masthead fills the whole slide, then the camera pulls back to the printed cover on a desk with the title and cover lines set beside it.
+
+- **slides:** 2
+- **data:** masthead (<= 10 letters), title, sub?, issue?, lines? [str] (2-3), image?, icon?, palette?
+
+## torn-divider  ·  section
+Section divider: two ripped sheets cover the slide with the part number, then tear apart to the top and bottom edges and the part title is standing in the gap.
+
+- **slides:** 2
+- **data:** num, title, by?, sub?, palette?
+
+## polaroid-wall  ·  content
+A row of taped polaroids; each slide one is picked up, straightens and grows on the left while its story is written beside it. Icons on tinted tiles replace missing photos.
+
+- **slides:** items (3-5)
+- **data:** kicker?, title, items: [{title, body, image?, icon?}] (3-5), palette?
+
+## folder-tabs  ·  content
+Coloured file folders: the next folder slides up over the last one and its page is read full width, while every tab stays visible as the navigation.
+
+- **slides:** items (3-5)
+- **data:** kicker?, title, items: [{title, body, tab? (short), points? [str] (<=4), icon?}] (3-5), palette?
+
+## sticky-wall  ·  content
+A pad of sticky notes beside the title peels off and lands as a full wall of notes, handwritten headings on top and readable body text below.
+
+- **slides:** 2
+- **data:** kicker?, title, items: [{title, body?}] (3-6), palette?
+
+## notebook-notes  ·  content
+An open ring-bound notebook: the topic and its definition on the left page, a ticked list on the ruled right page; each slide turns the page. Best for definitions + key points.
+
+- **slides:** pages (1-4)
+- **data:** pages: [{title, body?, lines: [str] (2-6), kicker?, icon?}] (1-4), palette?
+
+## editorial-spread  ·  content
+Magazine spread: one tall rounded photo (or colour panel with a big figure) fills a third of the slide and swaps sides on every slide while a large headline and one calm paragraph fill the rest.
+
+- **slides:** items (1-4)
+- **data:** items: [{title, body, kicker?, image?, stat?, icon?}] (1-4), palette?
+
+## arch-gallery  ·  content
+A colonnade of coloured arches: the current doorway opens wide with its text inside while the others stay narrow with an icon and their name underneath.
+
+- **slides:** items (3-5)
+- **data:** kicker?, title, items: [{title, body, icon?}] (3-5), palette?
+
+## retro-windows  ·  content
+Old-school desktop windows with title bars: the active window opens large on the left and trades places with the small ones stacked on the right. Suits tech, web, media topics.
+
+- **slides:** items (3-5)
+- **data:** kicker?, title, items: [{title, body, url?, image?, icon?}] (3-5), palette?
+
+## ticket-stubs  ·  data
+Steps or a schedule as perforated tickets that slide in from alternating sides and lock into a column: big stub label on the left, title and detail on the right.
+
+- **slides:** 2
+- **data:** kicker?, title, items: [{label (step/date/time), title, body?}] (3-5), palette?
+
+## receipt-roll  ·  data
+Numbers, costs or a recap printed as a long shop receipt: it feeds out of the slot, line by line, down to a bold total, with the takeaway headline beside it.
+
+- **slides:** 2
+- **data:** title, kicker?, body?, shop? (heading on the receipt), rows: [{label, value}] (3-7), total: {label, value}, palette?
+
+## color-blocks  ·  data
+Full-bleed colour blocks, one per number: the current block swells to most of the slide with a giant figure and its meaning, the others wait as slim columns.
+
+- **slides:** items (2-4)
+- **data:** items: [{stat, title, body?}] (2-4), kicker?, palette?
+
+## versus-paper  ·  content
+Comparison: two ripped sheets meet behind a round VS sticker, then pull apart into two readable columns with a verdict strip taped across the bottom.
+
+- **slides:** 2
+- **data:** title, kicker?, left: {title, points [str] (2-5)}, right: {title, points [str] (2-5)}, verdict?, palette?
+
+## pin-board  ·  content
+A masonry board of rounded pins in different heights: the feed scrolls up and settles, the title card being the first pin. Good for examples, tools, features, a moodboard.
+
+- **slides:** 2
+- **data:** title, kicker?, items: [{title, body?, image?, icon?, stat?}] (4-6), palette?
+
+## highlight-table  ·  data
+A clean table on ruled paper: a marker-pen stripe sweeps from row to row, so the audience knows which line is being explained; an optional handwritten remark changes with it.
+
+- **slides:** focus rows (1-4)
+- **data:** title, kicker?, head: [str] (2-4), rows: [[str]] (2-6), widths? [n], focus: [row index] (1-4), notes_line? [str] per focus, palette?
+
+## envelope-letter  ·  closing
+Closing: a sealed envelope addressed to the audience opens and the letter rises out of it with the sign-off, so the last slide is an object, not a credits list.
+
+- **slides:** 2
+- **data:** word (e.g. Thank you), sub?, to? (line on the closed envelope), contacts? [str] (0-3), palette?
+
+# Studio and subject kits (v1.9, `kits/studio_kits.py`)
+
+Diagrams, posters, mockups and props that belong to a subject. No photo needed. Percentages, chart values, code output, quotes and references come from the source only.
+`python3 scripts/topic_themes.py suggest --topic "..."` names the ones that suit a subject.
+
+## poster-word  ·  opener
+Swiss poster: one giant word is cropped by the slide edge, then pulls back beside a travelling disc while the real title lands on a strict grid.
+
+- **slides:** 2
+- **data:** word (1 short word), title, kicker?, sub?
+
+## mesh-cover  ·  opener
+Modern gradient cover: big soft colour clouds drift behind a framed panel; the title sits large and calm with small pills naming what is inside.
+
+- **slides:** 2
+- **data:** title, kicker?, sub?, chips? [str] (0-4)
+
+## poster-thanks  ·  closing
+Closing poster: the sign-off is set so large that it fills the slide on two lines, then drops to the bottom edge and leaves a quiet corner for the last sentence and contacts.
+
+- **slides:** 2
+- **data:** word (e.g. Thank you), sub?, contacts? [str] (0-4)
+
+## chip-map  ·  content
+Mind map: a centre idea grows curved lines to its branches, and the current branch opens its pills. One slide per branch, the finished map stays visible.
+
+- **slides:** branches (2-4)
+- **data:** title, kicker?, center, branches: [{title, chips: [str] (2-5), body?}] (2-4)
+
+## tag-rows  ·  content
+Reference sheet between dashed studio guides: each row has a dot, a name and its keywords as pills. For types, meanings, features, tools per category.
+
+- **slides:** 2
+- **data:** title, kicker?, rows: [{title, tags: [str] (2-6), icon?}] (2-4)
+
+## quad-matrix  ·  content
+SWOT / 2x2 matrix: four tiles burst from the centre with a round hub; 'focus' then walks through them one by one, the active one enlarged.
+
+- **slides:** 2 (5 with variant focus)
+- **data:** title, kicker?, quads: [{title, points: [str] (1-4)}] x4 (SWOT, Eisenhower, 2x2), axis_x?, axis_y?
+- **variants:** all, focus
+
+## pyramid-levels  ·  content
+A pyramid is laid level by level from the base up; the current level slides out in the accent and its explanation is read beside it. Hierarchies, needs, priorities.
+
+- **slides:** levels (3-5)
+- **data:** title, kicker?, levels: [{title, body}] top to bottom (3-5)
+
+## venn-overlap  ·  content
+Two circles start apart, then slide together: what is only left, only right and shared is written in the right place. Similarities and differences.
+
+- **slides:** 2
+- **data:** title, kicker?, left {title, points [str] (1-4)}, right {title, points [str] (1-4)}, both {title, points [str] (1-3)}
+
+## cycle-loop  ·  content
+A thick ring split into stages: the current segment swells in the accent, the ring turns one step per slide and the stage is explained beside it. Life cycles, loops, processes that repeat.
+
+- **slides:** stages (3-6)
+- **data:** title, kicker?, stages: [{title, body, icon?}] (3-6)
+
+## iso-steps  ·  content
+Isometric blocks rise into a staircase: each slide lifts the next block in the accent and tells that step. Growth, stages, construction.
+
+- **slides:** steps (3-5)
+- **data:** title, kicker?, steps: [{title, body}] (3-5)
+
+## layer-stack  ·  content
+An exploded stack of isometric sheets: the current layer slides out of the pile and is explained. OSI model, soil, skin, atmosphere, software architecture.
+
+- **slides:** layers (3-7)
+- **data:** title, kicker?, layers: [{title, body}] top to bottom (3-7)
+
+## tree-chart  ·  content
+Hierarchy: the root drops its branches, each child card carries its own short list. Types and subtypes, organisations, classifications.
+
+- **slides:** 2
+- **data:** title, kicker?, root {title}, children: [{title, items?: [str] (0-4)}] (2-4)
+
+## glossary-tiles  ·  content
+Key terms as element tiles, like a periodic table: a tight block of symbols opens into a grid where every tile shows its term and meaning.
+
+- **slides:** 2
+- **data:** title, kicker?, terms: [{term, meaning, symbol? (1-3 letters)}] (4-8)
+
+## gauge-rings  ·  data
+Percentages as thick rings that sweep from zero to their true value, with the meaning written under each.
+
+- **slides:** 2
+- **data:** title, kicker?, items: [{percent (0-100), title, body?}] (2-4): real percentages only
+
+## line-draw  ·  data
+A line chart draws itself: the flat baseline lifts into the real curve with a soft fill, then the one point that matters is marked and explained.
+
+- **slides:** 2 (3 with note)
+- **data:** title, kicker?, points: [{label, value}] (3-8) real data, unit?, note? (what the line shows), peak? (index to mark)
+
+## label-diagram  ·  content
+Labelled drawing: the subject stands in a drafting frame, leader lines run to its parts and the current part is read in full. Anatomy, machines, buildings, devices.
+
+- **slides:** parts (3-6)
+- **data:** title, kicker?, subject {icon | image}, parts: [{title, body, at? [fx, fy] 0-1 point on the picture}] (3-6)
+
+## chalkboard-lesson  ·  content
+A framed blackboard: the working appears line by line in chalk, the current line underlined, and the answer gets a hand-drawn box. Numericals, derivations, grammar rules.
+
+- **slides:** steps (2-5)
+- **data:** title, steps: [{math (formula or key line), note?}] (2-5), kicker?, result? (boxed at the end)
+
+## code-window  ·  content
+An editor window with real, coloured code: a highlight bar moves to the lines being explained while the explanation changes beside it; the output appears with the last step.
+
+- **slides:** steps (1-5)
+- **data:** title, kicker?, file?, code: [str] (<=12 lines, <=52 chars), steps: [{lines [first, last] (1-based), title, body}] (1-5), output? [str]
+
+## news-front  ·  content
+Front page: a folded newspaper spins open to a full page with masthead, big headline, lead and two or three columns. History events, current affairs, case studies.
+
+- **slides:** 2
+- **data:** paper (newspaper name), headline, date?, lead, columns: [{title, body}] (2-3), image?, icon?
+
+## evidence-board  ·  content
+Detective board: photos and notes are pinned on cork and a red thread runs from clue to clue; the current one comes forward with its full text. Causes, crimes, historical puzzles, case studies.
+
+- **slides:** clues (3-5)
+- **data:** title, kicker?, clues: [{title, body, image?, icon?}] (3-5)
+
+## phone-screens  ·  content
+App mockup: a phone in the middle swipes to the next screen on each slide with its explanation beside it. Apps, campaigns, user journeys, services.
+
+- **slides:** screens (2-4)
+- **data:** title, kicker?, screens: [{title, body, bars? [str] (0-4 short UI lines), icon?, image?}] (2-4)
+
+## game-quest  ·  content
+Level map: a dotted path of stages, the player marker jumps to the next level and an XP bar fills up while the quest card explains it. Steps, skills, goals, for young or playful audiences.
+
+- **slides:** levels (3-5)
+- **data:** title, kicker?, levels: [{title, body, icon?}] (3-5), reward? (last line)
+
+## geo-frame  ·  section
+An eight-point star pattern turns and opens into a framed arch holding a verse, quotation or part title with its translation and reference. Islamic studies, heritage, Urdu poetry.
+
+- **slides:** 2
+- **data:** title, kicker?, arabic? (original text), body? (translation or line), source? (reference as given)
+
+# Topic actors (v2.0, `kits/scene_kits.py`)
+
+The subject itself moves: people multiply, a share of them walks out, a tank drains, a city rises. All scenes use one cast with
+deck-wide names, and `"motif"` in the plan keeps that cast at the foot of the other slides, so it walks through the whole deck.
+`figure` is `person` or any icon name (`trees`, `car`, `book-open`, `droplet`).
+
+## crowd-cover  ·  opener
+One large figure stands alone with a sentence about one person; then a whole crowd steps out from behind it, fills the foot of the slide and the title appears above. Population, society, customers, patients, students.
+
+- **slides:** 2
+- **data:** title, kicker?, sub?, lead (one sentence about ONE person / thing), figure? (person | icon name)
+
+## crowd-grow  ·  data
+A picture chart: every figure stands for the same number. On each slide new figures split off from the ones already there until the same plot of ground is packed. Growth of people, cars, cases, trees.
+
+- **slides:** steps (2-5)
+- **data:** steps: [{label (year), count (figures, 1-30), value (text as in the source), title, body?}] (2-5), unit (what one figure stands for), figure?, plot? (caption of the area)
+
+## people-share  ·  data
+A percentage told with people: out of 25 figures the exact share walks out of the group in the signal colour. Next slide, another share leaves. Out-of-school children, voters, patients, survey answers.
+
+- **slides:** steps (1-4)
+- **data:** kicker?, steps: [{percent (real), title, body?, group (name of the people who step out)}] (1-4), total? (10|20|25, default 25), base? (name of all)
+
+## tank-level  ·  data
+A glass tank filled to the true level of each value: the surface sinks (or rises) from slide to slide past a marked limit line. Water, energy, savings, forest cover, blood sugar, battery.
+
+- **slides:** steps (2-5)
+- **data:** kicker?, steps: [{label, value (number), title, body?}] (2-5), unit, line? {value, label}, color? (#hex of the content, default water blue)
+
+## city-rise  ·  content
+A skyline grows out of the ground on every slide while the space between the houses disappears: small homes first, towers at the end, one lit in the signal colour. Cities, housing, infrastructure, construction, companies.
+
+- **slides:** steps (2-5)
+- **data:** kicker?, steps: [{title, body?, stat?, stat_label?}] (2-5)
+
+## crowd-close  ·  closing
+Closing: the whole cast gathers in a ring around the sign-off, the first figure still in the signal colour. With 'walk' they first cross the slide in a line.
+
+- **slides:** 1 (2 with variant walk)
+- **data:** word, sub?, contacts? [str] (0-3), figure?

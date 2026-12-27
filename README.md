@@ -79,7 +79,7 @@ Then it:
 
 | | |
 |---|---|
-| **Scene Library** | 53 tested, multi-layer scene kits: curtain reveals, knockout fly-throughs, tab navigation, part wheels, ring dials, zoom hubs, member pocket cards, Swiss block reflows, orbiting 3D models… The agent *assembles* proven choreography instead of inventing weak motion. |
+| **Scene Library** | 99 tested, multi-layer scene kits: crowds that multiply, tanks that drain, labelled diagrams, code windows, SWOT, cycles, layer stacks, chalkboards, newspapers, Pinterest-style scrapbooks, polaroids, folders, magazine covers and sticky notes, curtain reveals, knockout fly-throughs, tab navigation, part wheels, ring dials, zoom hubs, member pocket cards, Swiss block reflows, orbiting 3D models… The agent *assembles* proven choreography instead of inventing weak motion. |
 | **Exact slide count** | The agent writes a JSON plan. `plan_deck.py` sizes it to exactly *N* slides, and `build_from_plan.py` builds it in one command. |
 | **Moving scene layer** | Abstract actors (orbs, slashes, orbit, spotlight, blocks, lines, rings) live behind every slide and recompose on each one, so even cuts between kits keep moving. |
 | **Designed typography** | Any Google Fonts family (214 curated with mood tags), chosen from the topic's world (Roman capitals for law, didones for fashion, typewriters for archives…). Fonts are fetched, instanced from variable fonts and named so PowerPoint finds them. Arabic and Urdu faces are supported. |
@@ -144,9 +144,15 @@ python3 scripts/render.py work/Coffee.pptx work/preview             # optional s
 
 Each kit's data fields, variants and slide maths are in [`references/kits.md`](skills/slidereel/references/kits.md).
 
+### Themes by topic
+
+`scripts/topic_themes.py suggest --topic "..."` drafts four themes for 37 subject fields (148 worlds) with colours, fonts and
+matching kits. The colour rules are in [`references/color.md`](skills/slidereel/references/color.md).
+
 ### Style families
 
-`heritage` · `showcase` · `atlas` · `zoom-map` · `editorial` · `chapters` · `object`: tested chains of
+`heritage` · `showcase` · `atlas` · `zoom-map` · `editorial` · `chapters` · `object` · `tour` · `paper`
+(Pinterest look): tested chains of
 kits for different moods. See [`DESIGN.md`](skills/slidereel/DESIGN.md).
 
 ## Requirements

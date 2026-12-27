@@ -92,8 +92,14 @@ def _pil(path, px):
     return ImageFont.truetype(path, max(1, int(round(px))))
 
 
+# headline families whose chosen cut lives in the BOLD slot ("Newsreader" + b=1). Plain runs in them would fall back to
+# another face of the family, often the italic, so every run in these families is measured and written bold.
+BOLD_HEADS = set()
+
+
 def measure(text, family, size_pt, bold=False, italic=False, spacing_pt=0.0):
     """Width in px (1920-canvas px; 1 pt = 2 px) of a single line."""
+    bold = bold or (family in BOLD_HEADS and not italic)
     path = font_file(family, bold, italic)
     px = size_pt * 2
     if not path:

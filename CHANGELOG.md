@@ -1,5 +1,68 @@
 # Changelog
 
+## 2.0.1 (2026-12-27)
+
+- **Calm motion is the default.** Kits keep their own choreography, words change in place, and only new cards and objects travel in at
+  a scene change. `"motion": "full"` brings back the loud version, where every word travels.
+- **Scene changes no longer tilt or squash shapes:** only shapes of similar size, proportion and angle turn into each other.
+- **A liked theme is locked:** "match the topic" now means topic objects inside the same colours, not a new palette. The topic's colour
+  is an accent on a calm canvas, never a flood over every slide. The plan skeleton no longer adds a motif row by default.
+
+## 2.0.0 (2026-12-27)
+
+- **The whole deck moves.** Every scene change is now a Morph (it used to be a plain fade): shapes of one scene turn into shapes of
+  the next, new cards fly in together with their words, old text leaves while the new text arrives. Works for all kits (`scripts/motion.py`).
+- **Topic actors:** `crowd-cover`, `crowd-grow`, `people-share`, `tank-level`, `city-rise`, `crowd-close` (99 kits): people multiply,
+  a true share of them walks out, a tank drains, a city rises. `"motif"` in the plan walks the same cast through every other slide.
+- **Fixed charts that swelled before they settled:** lines, rings, arches, trees and blocks are built from shapes whose outline never
+  changes. `check_deck.py` fails on freeforms that PowerPoint would stretch.
+- **See the motion without PowerPoint:** `motion.py deck.pptx out.png --sheet` (or `.gif`) draws the in-between frames.
+- **SKILL.md:** choose a drawable motif first, palette from the same world, at most two one-slide scenes, review the motion sheet.
+
+## 1.9.0 (2026-12-27)
+
+- **Themes for almost any topic:** `scripts/topic_themes.py` holds 37 subject fields and 148 worlds (computing, marketing, law,
+  medicine, Islamic studies, Pakistan studies, literature, sport, food...). `suggest --topic` prints four theme drafts with a
+  signal and a support colour, fonts and the kits that suit the subject. Titles nudge the hues and `--history` avoids repeats.
+- **Colour system** (`references/color.md`): which colour carries which feeling, the 60 / 30 / 10 split mapped to theme keys, checks.
+- **23 studio and subject kits (93 in total):** `poster-word`, `mesh-cover`, `poster-thanks`, `chip-map`, `tag-rows`, `quad-matrix`,
+  `pyramid-levels`, `venn-overlap`, `cycle-loop`, `iso-steps`, `layer-stack`, `tree-chart`, `glossary-tiles`, `gauge-rings`,
+  `line-draw`, `label-diagram`, `chalkboard-lesson`, `code-window`, `news-front`, `evidence-board`, `phone-screens`, `game-quest`,
+  `geo-frame`.
+- **The planner puts subject props first:** a biology deck gets a labelled diagram and a cycle, a coding deck gets a code window.
+- **Fixed:** headline fonts set in bold (`@700`) fell back to an italic face in card titles and numbers.
+- Hairline fonts are no longer used for whole decks, because a 4 read as a 1 on screen.
+
+## 1.8.0 (2026-12-27)
+
+- **17 Pinterest-style kits (70 in total):** `scrapbook-cover`, `magazine-cover`, `torn-divider`, `polaroid-wall`,
+  `folder-tabs`, `sticky-wall`, `notebook-notes`, `editorial-spread`, `arch-gallery`, `retro-windows`, `ticket-stubs`,
+  `receipt-roll`, `color-blocks`, `versus-paper`, `pin-board`, `highlight-table`, `envelope-letter`. They work without
+  photos, on dark and light canvases, with eight matching paper palettes and a bundled handwriting face (Caveat).
+- **New style family `paper`**, and every other family can now borrow paper kits.
+- **Rebuilt for readable text:** `bento-grid`, `path-journey`, `filmstrip-rail`, `chapter-menu` and `accordion` use larger
+  type, no empty boxes and no orphan tile; `path-journey` shows the full sentence instead of cutting it with "…".
+- **`numbered-steps`, `morph-timeline`, `icon-circles`, `diamond-trio` re-laid:** full-width rows and columns, larger body
+  text, and no more words running over the edge of a diamond.
+- **Fixed `quiz-round`:** a wrong answer no longer slides underneath the highlighted right answer.
+- **Fixed `morph-cards`:** the kicker no longer touches the title, sibling cards share one title and body size, tables are
+  larger. `morph-chevron-zigzag` headings stay in their own column.
+- **Icons match whole words:** a title such as "Content and links" no longer picks an unrelated icon.
+- **QA is stricter:** `check_deck.py` fails on text under 11 pt, sentences under 13 pt and shapes lying over text; it warns
+  about text cut off with an ellipsis and also measures slightly tilted text.
+- **Speaker notes carry the full content** of each beat automatically; muted text has more contrast.
+- **SKILL.md:** text-length rules, "never invent figures", and a content map that includes the paper kits.
+
+## 1.7.1 (2026-12-23)
+
+- **Calmer `morph-cards`:** 3–4 card slides get more padding, wider gaps and larger type; morphs run
+  1.4 s by default (`dur` in the data).
+- **Overlap fixes found by the stricter QA:** `morph-chevron-zigzag` kicker no longer wraps into the
+  title, `filmstrip-rail` kicker sits clear of the title, `path-journey` trims long card text to a
+  phrase, and `morph-cards` hides the section pill that collided with its header.
+- **Fix:** `--count` works for `morph-chevron-zigzag`, `morph-donut-menu`, `morph-wheel-showcase` and
+  `morph-swipe-cards`.
+
 ## 1.7.0 (2026-12-23)
 
 - **New kit `morph-cards`** (53 kits): dense lecture/report content (tables, two columns, stats,

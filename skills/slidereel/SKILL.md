@@ -1,6 +1,6 @@
 ---
 name: slidereel
-description: Design and build cinematic, Morph-animated PowerPoint (.pptx) decks where every slide is a keyframe. Decks are assembled from a Scene Library of tested multi-layer kits (curtain reveals, knockout fly-throughs, tabs, part wheels, ring dials, zoom hubs, member cards, bento grids, timelines, camera tours, spotlights, 3D models), chained in a style family over a moving ambient scene layer, with colours and fonts designed from the topic. Runs a short intake (topic, theme, images, exact slide count, members), proposes topic-specific themes, writes a JSON plan with the exact slide count, builds it in one command, checks motion, overflow and contrast, and ships the deck plus its fonts. Use it whenever someone wants a presentation, slides or a PPT that should look animated, cinematic, premium or "morph style" — class and university projects, group presentations with member slides, pitch decks, product or 3D showcases — or wants a dull deck redesigned, even if they never say "morph".
+description: Design and build cinematic, Morph-animated PowerPoint (.pptx) decks where every slide is a keyframe. Decks are assembled from a Scene Library of tested multi-layer kits (curtain reveals, knockout fly-throughs, tabs, part wheels, ring dials, zoom hubs, member cards, bento grids, timelines, 3D models, Pinterest-style paper scenes, diagrams, code and chalkboard scenes), chained in a style family, with colours and fonts designed from the topic. Runs a short intake (topic, theme, images, exact slide count, members), proposes themes for almost any topic, builds from a JSON plan with the exact slide count, checks motion, overflow and contrast, and ships the deck plus its fonts. Use it whenever someone wants a presentation, slides or a PPT that should look animated, cinematic, aesthetic, "Pinterest" or "morph style" — class and university projects, group presentations with member slides, pitch decks, product or 3D showcases — or wants a dull deck redesigned, even if they never say "morph".
 ---
 
 # SlideReel: cinematic Morph decks for PowerPoint
@@ -20,7 +20,7 @@ layers, real travel, visible navigation. So:
 - **Variety comes from** family × kit variants × theme × images × signature, plus rotation
   across decks (`ideas_used.json`). It does not come from reinventing motion.
 
-Read `DESIGN.md` once per deck: the design language, the six families, and what looks cheap.
+Read `DESIGN.md` once per deck: the design language, the style families, and what looks cheap.
 
 Morph plays in PowerPoint 365 / 2019+ / web / Mac 16.x. Google Slides and LibreOffice show
 fades. Tell the user this once.
@@ -75,7 +75,9 @@ Read `references/themes.md` now.
 - **User has a theme:** map it with `make_theme("custom", bg=…, accent=<brand>, head=…, body=…)`.
   If they have brand fonts that are Google Fonts, use them. Keep the canvas/type rules from
   `references/style_guide.md`.
-- **User wants suggestions (default):** *design* 4 themes for this topic:
+- **User wants suggestions (default):** *design* 4 themes for this topic. `python3 $SK/scripts/topic_themes.py suggest --topic "…" --title "…"
+  --history work/ideas_used.json` gives four subject-specific drafts with ready `--theme` lines and matching kits; sharpen them for
+  this exact topic with these steps:
   1. list 6–8 **worlds** of the topic (place · light · material);
   2. choose 4 far-apart worlds. Each gives a canvas (`bg`), an accent taken from one **object** in
      that world, a **designed type system** (how that world *writes*: head, body, mono, plus an
@@ -189,22 +191,71 @@ adds pool kits, and inserts a `custom` beat for any remainder. Then edit `work/d
 - **3D:** for the `object` family, or any object topic, put the hero in a `model-orbit` scene.
   Camera rules are in `references/models3d.md`.
 
+### 4a. Make the topic visible and keep it moving (users judge the deck on these two things)
+**Motif: one object of the topic on every slide.** Before choosing kits, name the thing the talk is about in one noun you can draw:
+people, water drops, trees, coins, cars, books. Use one or two scenes where the object *does* what the text says: `crowd-cover`, `crowd-grow`,
+`people-share`, `tank-level`, `city-rise`, `crowd-close`, or a subject prop from the map below. Test: hide all words. If nobody can
+guess the topic from the pictures, the deck is not ready. The palette comes from the same world (a country's flag or landscape,
+the lab, the pitch), but as an accent on a calm canvas: **the topic is shown by objects, not by flooding the slide with
+its colour** (a deck about Pakistan is not a green deck). Default to a light, warm or neutral canvas for class talks.
+**When the user says the theme is good, that theme is locked.** "It should match the topic" then means: add objects, icons and scenes of
+the topic inside the same colours and fonts. Change a palette they liked only if they ask for a new one.
+
+**Every slide arrives by Morph.** `build_from_plan.py` links the scenes: shapes of one scene turn into shapes of the next, new cards
+fly in with their words, everything else changes calmly in place (`"motion": "calm"`, the default). `"motion": "full"` makes every
+word travel and `"motif": "person"` walks small figures along the foot: both are loud, so only for short playful decks. Choose kits with several keyframes; use one-slide scenes
+(`notebook-notes` with 1 page, `editorial-spread` with 1 item) at most twice per deck, because they have nothing of their own to move.
+`check_deck` warns when under 85 % of the slides use Morph.
+
+**Look at the motion, not only at the slides:** `python3 $SK/scripts/motion.py work/deck.pptx work/motion.png --sheet` draws the
+in-between frames of every transition. Words on top of words, empty middles and shapes that swell are defects.
+
+**No rubber shapes.** PowerPoint stretches a freeform whose outline changes (a flat line swells before it becomes the curve). Charts,
+rings and lines are built from bars, arcs and arches that keep their outline; `check_deck` fails on the rest.
+
 ### 4b. Content → kit map (kit-first, always)
+**Two looks, one library.** Dark cinematic kits and the **Pinterest-style paper kits** (bold below: scrapbook, folders,
+polaroids, magazine, tickets…). Many people mean the second when they ask for "aesthetic", "Pinterest", "unique" or
+"special" slides: use family `paper` for those, with a light warm canvas by default. In any other deck of 12+ slides,
+include at least 3 paper kits that fit the content, so the deck has real objects and more than one colour in it.
+
 Every slide of content goes to a **kit**. Custom code is only for the 1–2 signature moments.
 Decide per slide (or per old slide when converting a deck) by the *shape* of the content:
 
 | content shape | kits (rotate; never the same kit for two neighbours) |
 |---|---|
-| title / cover | knockout-curve-title, split-welcome, letter-build, gradient-title, text-slice, door-open, image-word, curtain-ribbons, diagonal-welcome |
+| title / cover | knockout-curve-title, split-welcome, letter-build, gradient-title, text-slice, door-open, image-word, curtain-ribbons, diagonal-welcome, **scrapbook-cover**, **magazine-cover**, **poster-word**, **mesh-cover**, **crowd-cover** |
 | agenda / roadmap / presenters | morph-panel-reveal, chapter-menu, hex-hub, morph-donut-menu, ring-dial |
-| section divider (one per part, **each part a different kit**) | ticker-divider, slash-reveal, morph-diagonal-slices, split-welcome, section-zoom, parallax-pan, quote-focus |
-| 3–6 short points (title + ≤ 12 words) | morph-bubble-cluster, icon-circles, diamond-trio, bento-grid, accordion, morph-swipe-cards, glass-pills |
-| process / steps / how-to | numbered-steps, morph-chevron-zigzag, path-journey, funnel-flow, morph-timeline |
+| section divider (one per part, **each part a different kit**) | ticker-divider, slash-reveal, morph-diagonal-slices, split-welcome, section-zoom, parallax-pan, quote-focus, **torn-divider** |
+| 3–6 short points (title + ≤ 12 words) | morph-bubble-cluster, icon-circles, diamond-trio, bento-grid, accordion, morph-swipe-cards, glass-pills, **sticky-wall**, **pin-board** |
+| **subject props**: maths/physics working · program code · labelled object or anatomy · event or case · app or campaign · Islamic studies, poetry · playful skills | **chalkboard-lesson** · **code-window** · **label-diagram** · **news-front**, **evidence-board** · **phone-screens** · **geo-frame** · **game-quest** |
+| concept shape: hierarchy · types · layers · loop · growth · overlap · 2x2/SWOT · mind map · keywords per row · terms | **pyramid-levels** · **tree-chart** · **layer-stack** · **cycle-loop** · **iso-steps** · **venn-overlap** · **quad-matrix** · **chip-map** · **tag-rows** · **glossary-tiles** |
+| a number of people or things that grows · a percentage of people · a level that sinks or rises · city, housing, infrastructure | **crowd-grow** · **people-share** · **tank-level** · **city-rise** |
+| 3–5 points with a paragraph each | **folder-tabs** (+ bullet points), **polaroid-wall**, **arch-gallery**, **retro-windows** (tech/web), **editorial-spread** (1–4, calm), filmstrip-rail, accordion |
+| definition + key points | **notebook-notes**, morph-cards `cols` |
+| A versus B | **versus-paper**, morph-cards `cols` |
+| process / steps / how-to | numbered-steps, morph-chevron-zigzag, path-journey, funnel-flow, morph-timeline, **ticket-stubs** (dates, schedule) |
+| 2–4 numbers | **color-blocks**, bento-grid |
+| real percentages · a trend over time | **gauge-rings** · **line-draw** |
+| costs, totals, recap of figures | **receipt-roll** |
+| table explained row by row | **highlight-table** |
 | one big number | morph-cards `stat` layout, chart-grow, big-number in block-reflow |
 | comparison / table / definition + lists / formulas / exam answers (**dense text**) | **morph-cards** (`table`, `cols`, `cards`, `steps`, `stat` layouts) |
 | question for the audience / MCQ | quiz-round |
 | team / members | pocket-cards, portrait-circles |
-| closing / thank you (**rotate**) | big-signoff, ring-close, letter-build, gradient-title, text-slice, text-morph, door-open, credits-roll, block-reflow |
+| closing / thank you (**rotate**) | big-signoff, ring-close, letter-build, gradient-title, text-slice, text-morph, door-open, credits-roll, block-reflow, **envelope-letter**, **poster-thanks**, **crowd-close** |
+
+Text rules (they decide whether a slide looks designed or stuffed):
+- Body text is 16 pt+ on the slide. `check_deck` fails on anything under 11 pt, on sentences under 13 pt, and on a
+  shape lying over text. When it fails, **shorten or split the content or take a roomier kit**; never shrink the type.
+- Point titles ≤ 4 words, bodies ≤ 25 words (≤ 12 for bento, bubbles, chevrons, steps). The build adds the full
+  text of each beat to the speaker notes, so put the longer sentence in `notes` when you shorten.
+- **Match the shape of the idea, not the mood of the week.** A loop goes in a loop, layers in layers: the diagram should be wrong for any
+  other content. Use at least one subject prop per deck when the topic has one.
+- **Never invent content to fill a field.** No made-up figures, percentages, quotes or sources: leave `stat` out when
+  the source has no number (kits then show an index number or an icon).
+- After building, open 6–8 slides at full size, not only the contact sheet, and look for: words touching, empty boxes,
+  a picture or icon that does not match its title. Zero errors does not mean it looks good.
 
 Rules that keep a deck from looking like one slide:
 - **Dense material is not a reason to write custom code**: put it in `morph-cards` (7 shared cards
@@ -370,6 +421,7 @@ Fills: `"#hex"`, `("#hex", alpha)`, `{"linear": deg, "stops": [(pos, "#hex", alp
 | `references/ideation.md` | step 3 (creative brief) and for the 1–2 signature scenes: hero object, verb rule, cinematic grammar, art-director review |
 | `references/craft.md` | while building: depth planes, light kit, material, composition, motion polish |
 | `references/themes.md` | step 2: how to design 4 topic-specific themes (worlds → canvas/accent/type) |
+| `references/color.md` | step 2: which colour for which feeling, the 60 / 30 / 10 split, checks |
 | `references/typography.md` | step 2: how a world writes → choosing and pairing fonts, weights, Arabic/Urdu faces |
 | `references/style_guide.md` | before the first build: type, colour, grid, "what looks dated" |
 | `references/images.md` | step 5: sourcing order, prompts, placement layouts |

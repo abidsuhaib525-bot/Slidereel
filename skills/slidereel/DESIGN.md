@@ -48,12 +48,17 @@ Families are starting chains; `suggest` grows or shrinks them to the exact slide
 | **chapters** | story, history, biography, process over time | knockout-pan → part-wheel → glass-pills → hex-collage → team → credits-roll | cinematic photos |
 | **object** | a product, device, vehicle, building, organ, animal or artefact: something you could turn in your hands | model-orbit (3D) → block-reflow → numbered-steps → team → credits-roll | a `.glb` model (+ few photos) |
 | **tour** | Prezi-style camera journey: one big canvas (map, dashboard, poster, diagram, photo) the camera pans/zooms across; documents, places, anatomy, product detail | camera-tour → morph-timeline → spotlight-tour → team → text-morph → credits-roll | ONE hi-res canvas (≥1920×zoom px) and/or one spotlight photo, natural colour |
+| **paper** | "Pinterest", aesthetic, study notes, food, fashion, lifestyle, psychology, any friendly class talk | scrapbook-cover → sticky-wall → torn-divider → folder-tabs → team → polaroid-wall → envelope-letter | works with none; icons on tints, photos when available |
 
 **Scene layer (`"ambient"` in the plan):** a deck-wide set of abstract actors behind every slide, which
 recompose on each one, so even a cut between two kits keeps moving. Sets: `orbs`, `slashes`, `orbit`,
 `spotlight`, `blocks`, `lines`, `rings` (or `none`). Content slides keep it quiet in the corners, while
 openers and section slides make it bold at an edge. `plan_deck suggest` picks one per family and rotates
 it between decks. For ideas per mood, see `references/style_worlds.md`.
+
+**Paper look, house rules:** cream paper + the accent + 2–3 tints per slide; real objects (tape, tabs, tickets) instead
+of outlined boxes; tilt ≤ 6°; handwriting for short headings only; `"ambient": "none"`; one paper world per deck part,
+so a folder scene is followed by a calm editorial-spread or color-blocks, not by four busy boards in a row.
 
 The **pro patterns** (`references/pro_morph.md`) cut across families: camera canvas tours when one
 image *is* the content, spotlight lenses when one photo must be searched feature by feature, and

@@ -90,3 +90,9 @@ in `Fonts.zip`.
   face (Instrument Serif / Inter Tight / Anton / Geist Mono). Tell the user, or choose bundled
   faces on purpose. The old presets (`pair=swiss|geist|editorial|classic|grotesk|techno|poster|condensed`)
   are offline fallbacks only.
+
+
+## Legibility limits
+- Hairline didones (Bodoni Moda, Libre Bodoni, Playfair at display size, Italiana, Poiret One) lose their thin strokes on a projector:
+  a 4 turns into a 1. Use them only for one large word (60 pt+), never as the `head` of a deck with numbers, tables or card titles.
+- Hairline script and blackletter faces: covers only.

@@ -109,6 +109,14 @@ class Ctx:
         from icons import find_icons, _nodes
         if query in _nodes():
             return query
+        query = {"waves": "waves-horizontal", "wave": "waves-horizontal"}.get(query, query)
+        if query in _nodes():
+            return query
+        import re
+        base = re.sub(r"-\d+$", "", query or "")      # "building-2" -> "building" (a bare 2 used to match dice)
+        if base in _nodes():
+            return base
+        query = re.sub(r"[-_\d]+", " ", query or "").strip()
         r = find_icons(query or default)
         return r[0] if r else default
 
@@ -152,3 +160,6 @@ from . import library_kits  # noqa: E402,F401
 from . import pro_kits  # noqa: E402,F401  (camera-tour, spotlight-tour, morph-timeline, text-morph)
 from . import showcase_kits  # noqa: E402,F401  (v1.5 showcase kits)
 from . import content_kits  # noqa: E402,F401  (morph-cards: dense content)
+from . import pinterest_kits  # noqa: E402,F401  (v1.8 paper / scrapbook / editorial looks)
+from . import studio_kits  # noqa: E402,F401  (v1.9 studio / subject designs)
+from . import scene_kits  # noqa: E402,F401  (v2.0 topic actors: crowd, tank, city)

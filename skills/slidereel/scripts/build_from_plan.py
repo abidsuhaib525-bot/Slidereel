@@ -49,13 +49,19 @@ def load_custom(path, func):
     return getattr(mod, func)
 
 
-LIST_FIELD = {"morph-cards": "slides", "hero-tabs": "tabs", "glass-pills": "items", "part-wheel": "parts", "ring-dial": "topics",
+LIST_FIELD = {"morph-cards": "slides", "morph-chevron-zigzag": "steps", "morph-donut-menu": "items",
+              "morph-wheel-showcase": "items", "morph-swipe-cards": "items", "hero-tabs": "tabs", "glass-pills": "items", "part-wheel": "parts", "ring-dial": "topics",
               "pocket-cards": "members", "model-orbit": "shots", "block-reflow": "statements",
               "camera-tour": "stops", "spotlight-tour": "stops", "morph-timeline": "points",
               "text-morph": "phrases", "quote-focus": "quotes", "bento-grid": "items",
               "accordion": "panels", "path-journey": "points", "filmstrip-rail": "items",
               "chapter-menu": "tiles", "funnel-flow": "stages",
-              "chart-grow": "bars", "thumb-zoom": "items", "quiz-round": "options"}
+              "chart-grow": "bars", "thumb-zoom": "items", "quiz-round": "options",
+              "polaroid-wall": "items", "folder-tabs": "items", "notebook-notes": "pages", "editorial-spread": "items",
+              "arch-gallery": "items", "retro-windows": "items", "color-blocks": "items", "highlight-table": "focus",
+              "chip-map": "branches", "pyramid-levels": "levels", "cycle-loop": "stages", "iso-steps": "steps", "layer-stack": "layers",
+              "label-diagram": "parts", "chalkboard-lesson": "steps", "code-window": "steps", "evidence-board": "clues",
+              "phone-screens": "screens", "game-quest": "levels", "crowd-grow": "steps", "people-share": "steps", "tank-level": "steps", "city-rise": "steps"}
 
 
 def variety(plan, per):
@@ -98,6 +104,50 @@ def count(plan):
     print(f"TOTAL {run}" + (f"  (expected {exp}{' OK' if exp == run else ' — ADJUST THE PLAN'})" if exp else ""))
 
 
+def _words(o):
+    """Every sentence a scene carries, in reading order (skips slot ids, icons and layout keys)."""
+    skip = {"image", "images", "photo", "photo2", "hero", "icon", "layout", "anchor", "widths", "focus", "model", "tone",
+            "exit", "tag", "zoom", "angle", "radius", "size", "mono", "mono_cols", "banner_mono", "answer", "num", "dur"}
+    if isinstance(o, str):
+        return [o.replace("*", "")] if o.strip() else []
+    if isinstance(o, dict):
+        head = " — ".join(str(o[k]).replace("*", "") for k in ("label", "stat", "term", "math", "title", "text", "sub", "note", "meaning", "body")
+                          if isinstance(o.get(k), str) and o[k].strip())
+        rest = [w for k, v in o.items() if k not in skip | {"label", "stat", "term", "math", "title", "text", "sub", "note", "meaning", "body", "kicker", "lines", "at", "code", "symbol"}
+                for w in _words(v)]
+        return ([head] if head else []) + rest
+    if isinstance(o, (list, tuple)):
+        if o and all(isinstance(c, str) for c in o) and len(o) <= 5 and max(map(len, o)) < 60:
+            return [" · ".join(o)]
+        return [w for v in o for w in _words(v)]
+    return []
+
+
+def speaker_notes(sc, n):
+    """One note per slide: the plan's own note plus the FULL text of that beat, so nothing the presenter
+    needs exists only as small type (or got shortened) on the slide."""
+    nts, d = sc.get("notes"), sc.get("data") or {}
+    items = d.get(LIST_FIELD.get(sc["kit"], ""))
+    items = items if isinstance(items, list) else []
+    if sc["kit"] == "pyramid-levels":              # told from the base up
+        items = items[::-1]
+    if sc["kit"] == "highlight-table":            # the beat is a row number: speak the row, not the index
+        items = [d["rows"][i] for i in (d.get("focus") or [0])]
+    lead = n - len(items) if items and 0 <= n - len(items) <= 1 else (1 if len(items) and n > len(items) else 0)
+    out = []
+    for k in range(n):
+        own = nts[k] if isinstance(nts, list) and k < len(nts) else (nts if isinstance(nts, str) and k == 0 else "")
+        i = k - lead
+        if items and n >= len(items):
+            full = _words(items[i]) if 0 <= i < len(items) else (_words(d.get("title", "")) if k == 0 else [])
+        else:
+            full = _words(d) if k == n - 1 else []
+        have = " ".join((own or "").split()).lower()
+        full = [f for f in full if " ".join(f.split()).lower() not in have]
+        out.append("\n".join(([own] if own else []) + full))
+    return out
+
+
 def build(plan, count_only=False):
     if count_only:
         return count(plan)
@@ -131,6 +181,8 @@ def build(plan, count_only=False):
         ip.write()
     ctx = Ctx(prs, T, plan=ip, brand=plan.get("brand", ""), workdir=workdir,
               page_numbers=plan.get("page_numbers", True))
+    mot0 = plan.get("motif")
+    ctx.motif_icon = mot0 if isinstance(mot0, str) else (mot0 or {}).get("figure")
     report = []
     modes = []
     for i, sc in enumerate(plan["scenes"]):
@@ -145,19 +197,23 @@ def build(plan, count_only=False):
         n = len(prs.slides) - before
         role = KITS[sc["kit"]]["role"] if sc["kit"] in KITS else sc.get("role", "content")
         modes += [ambient.ROLE_MODE.get(role, "quiet")] * n
-        nts = sc.get("notes")                      # speaker notes: one string, or one per keyframe
-        if nts:
-            new = list(prs.slides)[before:]
-            for k, sl in enumerate(new):
-                txt = nts[k] if isinstance(nts, list) and k < len(nts) else (nts if isinstance(nts, str) and k == 0 else None)
-                if txt:
-                    notes(sl, txt)
+        for sl, txt in zip(list(prs.slides)[before:], speaker_notes(sc, n)):
+            if txt:
+                notes(sl, txt)
         report.append((i + 1, sc["kit"], sc.get("variant") or "", before + 1, before + n, n))
     amb = plan.get("ambient")
     if amb and amb != "none":
         if isinstance(amb, str):
             amb = {"set": amb}
         ambient.apply(prs, amb["set"], modes, T, strength=amb.get("strength", 1.0), seed=amb.get("seed", 7))
+    mot = plan.get("motif")                       # the topic's cast at the foot of every slide
+    if mot and mot != "none" and not str(mot).startswith("<"):
+        from kits.scene_kits import motif_row
+        motif_row(ctx, list(prs.slides), {"figure": mot} if isinstance(mot, str) else mot)
+    import motion
+    spans = [(r[3] - 1, r[4] - 1) for r in report if r[5]]
+    linked, partners = motion.link(prs, spans, morph_scenes=plan.get("link_scenes", True), dur=plan.get("link_dur", 1.2),
+                                   mode=plan.get("motion", "calm"))
     for shape, anchor in ctx.link_requests:
         if anchor in ctx.links:
             link_to_slide(shape, ctx.links[anchor])
@@ -165,6 +221,7 @@ def build(plan, count_only=False):
     print(f"{'#':>2}  {'kit':<20} {'variant':<10} slides")
     for r in report:
         print(f"{r[0]:>2}  {r[1]:<20} {r[2]:<10} {r[3]:>2}-{r[4]:<2} ({r[5]})")
+    print(f"motion: {linked} scene changes are Morphs, {partners} travelling partners added")
     exp = plan.get("expect")
     print(f"TOTAL {total}" + (f"  (expected {exp}{' OK' if exp == total else ' — ADJUST THE PLAN'})" if exp else ""))
     if count_only:

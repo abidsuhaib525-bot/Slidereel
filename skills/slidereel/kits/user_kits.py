@@ -81,7 +81,8 @@ def curtain_ribbons(ctx, d, variant):
         for i in range(25):
             y = -60 + i * (1200 / 24)
             pts.append((inner + side * amp * math.sin(i / 24 * math.pi * 2.4 + phase), y))
-        return [(outer, -60)] + pts + [(outer, 1140)]
+        far = inner - side * 1500                     # constant outline: the panel slides instead of being squeezed
+        return [(far, -60)] + pts + [(far, 1140)]
 
     pre = d.get("pre_text")
     ar = bool(pre and ARABIC.search(pre))
@@ -642,17 +643,24 @@ def icon_circles(ctx, d, variant):
     T, M = ctx.T, ctx.M
     items = d["items"][:5]
     n = len(items)
-    D = 260 if n <= 3 else 220
-    gap = (1920 - 2 * M - n * D) / max(n - 1, 1) if n > 1 else 0
-    gap = min(gap, 120)
-    x0 = (1920 - n * D - (n - 1) * gap) / 2
+    import fonts as _f
+    D = 290 if n <= 3 else 230
+    col = min(520, 1696 / n)                       # every item owns a full column, so its words can be read
+    x0 = 960 - n * col / 2
+    tw = col - 44
+    ts = _f.fit_size(d["title"], T["head"], 54, 1690, 112, leading=1.0, min_pt=28)
+    hz = min(_f.fit_size(it["title"], T["head"], 30, tw, 76, leading=1.05, min_pt=17) for it in items)
+    hh = max(_f.text_block(it["title"], T["head"], hz, tw, leading=1.05)[1] for it in items)
+    arc = 34 if variant == "arc" else 0
+    bz = min([_f.fit_size(it["body"], T["body"], 21, tw, 985 - (326 + arc * (n - 1) / 2 + D + 28 + hh + 12), leading=1.3, min_pt=13)
+              for it in items if it.get("body")] or [18])
 
     def draw(s, k):
-        label(s, "!!ick", d.get("kicker", ""), M, 160, T, color=T["accent"])
-        headline(s, "!!ict", d["title"], M, 200, 1500, 120, T, size=58)
+        label(s, "!!ick", d.get("kicker", ""), M, 128, T, w=1500, color=T["accent"])
+        headline(s, "!!ict", d["title"], M, 174, 1696, 120, T, size=ts, line_spacing=1.0)
         for i, it in enumerate(items):
-            x = x0 + i * (D + gap)
-            y = 420 + (abs(i - (n - 1) / 2) * 60 if variant == "arc" else 0)
+            x = x0 + i * col + (col - D) / 2
+            y = 326 + abs(i - (n - 1) / 2) * arc
             if k == 0:
                 x, y = 960 - D / 2 + (i - (n - 1) / 2) * 12, 420
             on = i == (n - 1) // 2
@@ -660,10 +668,11 @@ def icon_circles(ctx, d, variant):
                       line=None if on else (T["line"], 1, 0.14), shadow=(40, 14, 0.35))
             _icon(s, ctx, f"!!ici{i}", it.get("icon") or it["title"], x + D / 2 - D * 0.18, y + D / 2 - D * 0.18,
                   D * 0.36, T["on_accent"] if on else T["text"])
-            headline(s, f"!!ich{i}", it["title"], x - 40, y + D + 30, D + 80, 60, T, size=28, align="center",
-                     alpha=0 if k == 0 else 1)
-            body(s, f"!!icb{i}", it.get("body", ""), x - 40, y + D + 96, D + 80, 168, T, size=15, align="center",
-                 alpha=0 if k == 0 else 1)
+            tx = x + D / 2 - tw / 2
+            headline(s, f"!!ich{i}", it["title"], tx, y + D + 28, tw, hh + 8, T, size=hz, align="center",
+                     line_spacing=1.05, alpha=0 if k == 0 else 1)
+            add_text(s, f"!!icb{i}", it.get("body") or " ", tx, y + D + 40 + hh, tw, 990 - (y + D + 40 + hh), size=bz,
+                     font=T["body"], color=T["muted"], line_spacing=1.08, align="center", alpha=0 if k == 0 else 1)
         ctx.furniture(s)
 
     return scene(ctx.prs, 2, draw, durations=[1.0, 1.6], bg=ctx.tex("icons"), first="fade", auto=[0], tag="icon-circles")
@@ -672,38 +681,42 @@ def icon_circles(ctx, d, variant):
 # =====================================================================================
 @kit("diamond-trio", "content", "2", data="kicker?, title, items: [{title, body?, icon?}] (3-4)",
      variants=("triangle", "row"), source="zoom-hub deck S8",
-     summary="Rounded squares turn into diamonds and spread into a triangle (or row), each holding a point.")
+     summary="Rounded squares turn into diamonds and spread across the slide with an icon inside and the words in a column below.")
 def diamond_trio(ctx, d, variant):
     T, M = ctx.T, ctx.M
     items = d["items"][:4]
     n = len(items)
-    S_ = 276
-    if variant == "triangle" and n == 3:
-        pos = [(960 - 265, 510), (960 + 265, 510), (960, 855)]
-    else:
-        pos = [(960 + (i - (n - 1) / 2) * 440, 600) for i in range(n)]
+    import fonts as _f
+    # the diamond carries the icon; the words stand below it in a full column (text inside a diamond always
+    # ran over its slanted edges)
+    S_ = 210 if n <= 3 else 180
+    R = S_ * 0.7071
+    col = 1696 / n
+    tw = min(500, col - 40)
+    dy = 70 if variant == "triangle" else 0
+    pos = [(112 + col * (i + 0.5), 340 + R + (dy if i % 2 else 0)) for i in range(n)]
+    ts = _f.fit_size(d["title"], T["head"], 54, 1690, 100, leading=1.0, min_pt=28)
+    hz = min(_f.fit_size(it["title"], T["head"], 30, tw, 76, leading=1.05, min_pt=17) for it in items)
+    hh = max(_f.text_block(it["title"], T["head"], hz, tw, leading=1.05)[1] for it in items)
+    top = 340 + 2 * R + dy + 26 + hh + 12
+    bz = min([_f.fit_size(it["body"], T["body"], 21, tw, 985 - top, leading=1.3, min_pt=13) for it in items if it.get("body")] or [18])
 
     def draw(s, k):
-        label(s, "!!dtk", d.get("kicker", ""), M, 160, T, color=T["accent"])
-        headline(s, "!!dtt", d["title"], M, 200, 1500, 120, T, size=58)
+        label(s, "!!dtk", d.get("kicker", ""), M, 128, T, w=1500, color=T["accent"])
+        headline(s, "!!dtt", d["title"], M, 174, 1696, 110, T, size=ts, line_spacing=1.0)
         for i, (it, (cx, cy)) in enumerate(zip(items, pos)):
             if k == 0:
-                cx, cy = 960, 600
-            on = i == n - 1
-            add_shape(s, f"!!dts{i}", "round", cx - S_ / 2, cy - S_ / 2, S_, S_, radius=40, rot=45 if k else 0,
+                cx, cy = 960 + (i - (n - 1) / 2) * 14, 600
+            on = i == (1 if n == 3 else n - 1)
+            add_shape(s, f"!!dts{i}", "round", cx - S_ / 2, cy - S_ / 2, S_, S_, radius=34, rot=45 if k else 0,
                       fill=T["accent"] if on else T["surface"], line=None if on else (T["line"], 1, 0.14),
                       shadow=(40, 14, 0.35))
-            ink = T["on_accent"] if on else T["text"]
-            _icon(s, ctx, f"!!dti{i}", it.get("icon") or it["title"], cx - 24, cy - 92, 48, ink)
-            try:
-                import fonts as _f
-                _ds = _f.fit_size(it["title"], T["head"], 26, 280 * 0.74, 61, leading=1.14, min_pt=12)
-            except Exception:
-                _ds = 26
-            headline(s, f"!!dth{i}", it["title"], cx - 140, cy - 36, 280, 64, T, size=_ds, align="center", color=ink,
+            _icon(s, ctx, f"!!dti{i}", it.get("icon") or it["title"], cx - 46, cy - 46, 92, T["on_accent"] if on else T["text"])
+            y = cy + R + 26
+            headline(s, f"!!dth{i}", it["title"], cx - tw / 2, y, tw, hh + 8, T, size=hz, align="center", line_spacing=1.05,
                      alpha=0 if k == 0 else 1)
-            body(s, f"!!dtb{i}", it.get("body", ""), cx - 150, cy + 22, 300, 140, T, size=13, align="center", color=ink,
-                 alpha=0 if k == 0 else 1)
+            add_text(s, f"!!dtb{i}", it.get("body") or " ", cx - tw / 2, y + hh + 12, tw, 990 - (y + hh + 12), size=bz, font=T["body"],
+                     color=T["muted"], line_spacing=1.08, align="center", alpha=0 if k == 0 else 1)
         ctx.furniture(s)
 
     return scene(ctx.prs, 2, draw, durations=[1.0, 1.7], bg=ctx.tex("diamonds"), first="fade", auto=[0], tag="diamond-trio")
@@ -717,36 +730,37 @@ def numbered_steps(ctx, d, variant):
     T, M = ctx.T, ctx.M
     steps = d["steps"][:5]
     n = len(steps)
-    RH = min(150, 600 / n)
+    import fonts as _f
+    GAP, Y0 = 18, 322
+    RH = min(176, (985 - Y0 - GAP * (n - 1)) / n)
+    shift = 90 if variant == "zigzag" else 0
+    PX, PW = M + RH + 16, 1696 - RH - 16 - shift
+    has = any(st.get("body") for st in steps)
+    ts = _f.fit_size(d["title"], T["head"], 54, 1690, 112, leading=1.0, min_pt=28)
+    # one heading size and one body size for the whole list, measured, never below a readable size
+    hz = min(_f.fit_size(st["title"], T["head"], min(30, RH * (0.19 if has else 0.3)), PW - 80, 72, leading=1.0, min_pt=16) for st in steps)
+    bz = min([_f.fit_size(st["body"], T["body"], 21, PW - 80, RH - hz * 2 - 24, leading=1.25, min_pt=13)
+              for st in steps if st.get("body")] or [20])
 
     def draw(s, k):
-        label(s, "!!nsk", d.get("kicker", ""), M, 160, T, color=T["accent"])
-        try:
-            import fonts as _f
-            _ts = _f.fit_size(d["title"], T["head"], 58, 1500 * 0.75, 116, leading=0.95, min_pt=20)
-        except Exception:
-            _ts = 58
-        headline(s, "!!nst", d["title"], M, 200, 1500, 120, T, size=_ts)
+        label(s, "!!nsk", d.get("kicker", ""), M, 128, T, w=1500, color=T["accent"])
+        headline(s, "!!nst", d["title"], M, 174, 1696, 120, T, size=ts, line_spacing=1.0)
         for i, st in enumerate(steps):
-            y = 380 + i * (RH + 16)
-            xo = (i % 2) * 120 if variant == "zigzag" else 0
+            y = Y0 + i * (RH + GAP)
+            xo = (i % 2) * shift
             on = k == 1
-            add_shape(s, f"!!nsn{i}", "round", (420 + xo) if on else -300, y, RH, RH, radius=22, fill=T["accent"])
-            big_number(s, f"!!nsnn{i}", f"{i + 1}", (420 + xo) if on else -300, y + RH * 0.12, RH, RH * 0.76, T,
-                       size=RH * 0.38, align="center", color=T["on_accent"])
-            add_shape(s, f"!!nsp{i}", "round", (420 + xo + RH + 16) if on else 2000, y, 960, RH, radius=22,
+            add_shape(s, f"!!nsn{i}", "round", (M + xo) if on else -300, y, RH, RH, radius=22, fill=T["accent"])
+            big_number(s, f"!!nsnn{i}", f"{i + 1}", (M + xo) if on else -300, y + RH * 0.12, RH, RH * 0.76, T,
+                       size=RH * 0.36, align="center", color=T["on_accent"])
+            add_shape(s, f"!!nsp{i}", "round", (PX + xo) if on else 2000, y, PW, RH, radius=22,
                       fill=T["surface"], line=(T["line"], 1, 0.12))
-            headline(s, f"!!nsh{i}", st["title"], (460 + xo + RH + 16) if on else 2040, y + 10, 880, 48, T, size=28,
-                     anchor="bottom")
-            # Body pre-fitted once (same size every keyframe) with an 8.5pt floor: at 5 steps the
-            # row box is only ~52px tall and add_text's 10pt floor still overflows long copy.
-            try:
-                import fonts as _f
-                _bs = _f.fit_size(st.get("body", ""), T["body"], 15, 880, (RH - 68) * 0.96, leading=1.5, min_pt=8.5)
-            except Exception:
-                _bs = 15
-            add_text(s, f"!!nsb{i}", st.get("body", ""), (460 + xo + RH + 16) if on else 2040, y + 64, 880, RH - 68,
-                     size=_bs, font=T["body"], color=T["muted"], line_spacing=1.25)
+            bh = _f.text_block(st["body"], T["body"], bz, PW - 80, leading=1.25)[1] if st.get("body") else 0
+            ty = y + (RH - hz * 2 - (bh + 8 if bh else 0)) / 2
+            headline(s, f"!!nsh{i}", st["title"], (PX + 40 + xo) if on else 2040, ty, PW - 80, hz * 2 + 6, T, size=hz,
+                     line_spacing=1.0)
+            if has:
+                add_text(s, f"!!nsb{i}", st.get("body") or " ", (PX + 40 + xo) if on else 2040, ty + hz * 2 + 8, PW - 76, bh + 6,
+                         size=bz, font=T["body"], color=T["muted"], line_spacing=1.04)
         ctx.furniture(s)
 
     return scene(ctx.prs, 2, draw, durations=[1.0, 1.6], bg=ctx.tex("steps"), first="fade", tag="numbered-steps")

@@ -1004,6 +1004,1293 @@
       }
     },
     {
+      "kit": "scrapbook-cover",
+      "data": {
+        "title": "Climate Change and *Our Cities*",
+        "kicker": "Environmental Studies · ENV-204",
+        "sub": "What heat, water and air are already doing to the places we live in",
+        "by": "Presented by Group 3",
+        "icons": [
+          "sun",
+          "building-2"
+        ]
+      }
+    },
+    {
+      "kit": "magazine-cover",
+      "data": {
+        "masthead": "URBAN",
+        "title": "Why cities warm faster than the villages around them",
+        "sub": "A look at concrete, traffic and lost trees, and what can be done about each of them.",
+        "issue": "Issue 04 · Climate",
+        "lines": [
+          "Heat islands, explained",
+          "Water under pressure",
+          "Five fixes that work"
+        ],
+        "icon": "building-2"
+      }
+    },
+    {
+      "kit": "torn-divider",
+      "data": {
+        "num": "01",
+        "title": "How a city traps heat",
+        "by": "Part one · Ayesha",
+        "sub": "Concrete stores the sun by day and gives it back all night."
+      }
+    },
+    {
+      "kit": "polaroid-wall",
+      "data": {
+        "kicker": "Causes",
+        "title": "Four things that heat a city",
+        "items": [
+          {
+            "title": "Dark surfaces",
+            "body": "Asphalt roads and flat roofs absorb most of the sunlight that reaches them and release that heat slowly after sunset, so nights stay warm.",
+            "icon": "sun"
+          },
+          {
+            "title": "Missing trees",
+            "body": "Trees cool the air through shade and evaporation. When they are cut for roads and parking, that free cooling disappears.",
+            "icon": "trees"
+          },
+          {
+            "title": "Traffic and machines",
+            "body": "Engines, generators and air conditioners push waste heat into narrow streets.",
+            "icon": "car"
+          },
+          {
+            "title": "Tall narrow streets",
+            "body": "Buildings block the wind and bounce heat between walls, so hot air cannot escape.",
+            "icon": "building-2"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "folder-tabs",
+      "data": {
+        "kicker": "Evidence",
+        "title": "What the *measurements* show",
+        "items": [
+          {
+            "title": "Temperature inside and outside the city",
+            "tab": "Temperature",
+            "body": "Weather stations inside dense districts record warmer nights than stations in open land nearby.",
+            "points": [
+              "The gap is largest after sunset",
+              "Calm, clear nights make it stronger",
+              "Parks are cooler than the streets around them"
+            ],
+            "icon": "thermometer"
+          },
+          {
+            "title": "Water demand rises with heat",
+            "tab": "Water",
+            "body": "Hot weeks increase household and garden water use at the same time as reservoirs fall.",
+            "points": [
+              "Pumps run longer",
+              "Pressure drops at the end of the line"
+            ],
+            "icon": "droplets"
+          },
+          {
+            "title": "Air quality gets worse",
+            "tab": "Air",
+            "body": "Heat and sunlight speed up the reactions that form ground-level ozone, which irritates the lungs.",
+            "icon": "wind"
+          },
+          {
+            "title": "Health effects",
+            "tab": "Health",
+            "body": "Older people, small children and outdoor workers are affected first.",
+            "points": [
+              "Heat exhaustion",
+              "Poor sleep",
+              "Lost working hours"
+            ],
+            "icon": "heart-pulse"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "sticky-wall",
+      "data": {
+        "kicker": "Ideas from class",
+        "title": "What can *we* do about it?",
+        "items": [
+          {
+            "title": "Plant street trees",
+            "body": "Start with bus stops and school routes, where people wait in the sun."
+          },
+          {
+            "title": "Paint roofs white",
+            "body": "A pale roof reflects sunlight instead of storing it."
+          },
+          {
+            "title": "Shade the walk",
+            "body": "Canopies over markets and footpaths."
+          },
+          {
+            "title": "Save water",
+            "body": "Collect rain for gardens; fix leaks before summer."
+          },
+          {
+            "title": "Use the bus",
+            "body": "Fewer engines means less waste heat and cleaner air."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "notebook-notes",
+      "data": {
+        "pages": [
+          {
+            "kicker": "Definition",
+            "title": "Urban heat island",
+            "body": "An urban area that is noticeably warmer than the countryside around it, mainly because of its surfaces, its buildings and the heat people produce.",
+            "lines": [
+              "Strongest at night, in calm weather",
+              "Caused by materials, shape and activity",
+              "Not the same thing as global warming",
+              "Can be reduced street by street"
+            ],
+            "icon": "thermometer-sun"
+          },
+          {
+            "kicker": "Definition",
+            "title": "Albedo",
+            "body": "The share of sunlight that a surface reflects.",
+            "lines": [
+              "Fresh snow: very high",
+              "Pale roof: high",
+              "Grass: medium",
+              "Old asphalt: low",
+              "New asphalt: very low"
+            ],
+            "icon": "sun"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "editorial-spread",
+      "data": {
+        "items": [
+          {
+            "kicker": "Case study",
+            "title": "Shade is infrastructure",
+            "body": "A row of mature trees does the work of many machines: it cools the footpath, slows the wind-blown dust and gives people a reason to walk.",
+            "icon": "trees"
+          },
+          {
+            "kicker": "The number",
+            "title": "Most of the day is spent indoors",
+            "body": "So the heat that matters most is the heat inside homes, classrooms and workshops without cooling.",
+            "stat": "9/10"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "arch-gallery",
+      "data": {
+        "kicker": "Solutions",
+        "title": "Four ways to cool a street",
+        "items": [
+          {
+            "title": "Green roofs",
+            "body": "Soil and plants insulate the building below and cool the air above through evaporation.",
+            "icon": "sprout"
+          },
+          {
+            "title": "Cool paving",
+            "body": "Lighter, porous paving stays cooler and lets rain soak in.",
+            "icon": "layers"
+          },
+          {
+            "title": "Water features",
+            "body": "Fountains and channels cool nearby air as the water evaporates.",
+            "icon": "droplets"
+          },
+          {
+            "title": "Wind corridors",
+            "body": "Gaps between buildings guide the breeze through the district.",
+            "icon": "wind"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "retro-windows",
+      "data": {
+        "kicker": "Tools",
+        "title": "Where the data comes from",
+        "items": [
+          {
+            "title": "Satellite images",
+            "body": "Thermal cameras in orbit map the surface temperature of whole cities in one pass.",
+            "icon": "satellite"
+          },
+          {
+            "title": "Weather stations",
+            "body": "Fixed instruments record air temperature, wind and humidity through the whole day.",
+            "icon": "radio-tower"
+          },
+          {
+            "title": "Phone sensors",
+            "body": "Volunteers walk set routes and log readings street by street.",
+            "icon": "smartphone"
+          },
+          {
+            "title": "Surveys",
+            "body": "Residents report how hot their homes feel and how they cope.",
+            "icon": "clipboard-list"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "ticket-stubs",
+      "data": {
+        "kicker": "Plan",
+        "title": "Our one-year pilot, step by step",
+        "items": [
+          {
+            "label": "Jan",
+            "title": "Measure",
+            "body": "Map the hottest streets with students and simple sensors."
+          },
+          {
+            "label": "Mar",
+            "title": "Choose",
+            "body": "Pick two streets together with shopkeepers and residents."
+          },
+          {
+            "label": "May",
+            "title": "Build",
+            "body": "Add trees, awnings and pale paint before the summer."
+          },
+          {
+            "label": "Sep",
+            "title": "Compare",
+            "body": "Repeat the measurements and publish what changed."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "receipt-roll",
+      "data": {
+        "kicker": "Budget",
+        "title": "What one cool street costs",
+        "body": "These are example figures for the layout, not a real quotation.",
+        "shop": "Cool Street Pilot",
+        "rows": [
+          {
+            "label": "Street trees",
+            "value": "400,000"
+          },
+          {
+            "label": "Awnings",
+            "value": "250,000"
+          },
+          {
+            "label": "Pale paint",
+            "value": "90,000"
+          },
+          {
+            "label": "Sensors",
+            "value": "60,000"
+          },
+          {
+            "label": "Maintenance, year 1",
+            "value": "100,000"
+          }
+        ],
+        "total": {
+          "label": "Total",
+          "value": "900,000"
+        }
+      }
+    },
+    {
+      "kit": "color-blocks",
+      "data": {
+        "kicker": "In three numbers",
+        "items": [
+          {
+            "stat": "3×",
+            "title": "More shade on the pilot street",
+            "body": "Counted as covered footpath at noon."
+          },
+          {
+            "stat": "24 h",
+            "title": "Of readings every single day",
+            "body": "Taken by ten sensors on lamp posts."
+          },
+          {
+            "stat": "1",
+            "title": "Neighbourhood that owns the plan",
+            "body": "Residents decide where each tree goes."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "versus-paper",
+      "data": {
+        "kicker": "Compare",
+        "title": "Grey street or *green* street?",
+        "left": {
+          "title": "Grey street",
+          "points": [
+            "Dark asphalt stores heat all day",
+            "Rain runs off into the drains",
+            "Nobody walks at noon",
+            "Cooling depends on electricity"
+          ]
+        },
+        "right": {
+          "title": "Green street",
+          "points": [
+            "Shade keeps the surface cool",
+            "Rain soaks into the soil",
+            "Shops stay open longer",
+            "Cooling is free after planting"
+          ]
+        },
+        "verdict": "Same width, same traffic, a very different summer."
+      }
+    },
+    {
+      "kit": "pin-board",
+      "data": {
+        "kicker": "Examples",
+        "title": "Small things that *cool*",
+        "items": [
+          {
+            "title": "Pocket parks",
+            "body": "A single empty plot with six trees and two benches.",
+            "icon": "trees"
+          },
+          {
+            "title": "Canvas shade",
+            "body": "Cheap, quick, removable.",
+            "icon": "tent"
+          },
+          {
+            "title": "White roofs",
+            "body": "One weekend of painting.",
+            "icon": "house"
+          },
+          {
+            "title": "Drinking fountains",
+            "body": "Free water at bus stops and markets keeps people safe on the hottest days.",
+            "icon": "glass-water"
+          },
+          {
+            "title": "Vines on walls",
+            "body": "Living insulation for west-facing walls.",
+            "icon": "leaf"
+          },
+          {
+            "title": "Later shifts",
+            "body": "Outdoor work moves to the cooler hours.",
+            "stat": "6 am"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "highlight-table",
+      "data": {
+        "kicker": "Summary",
+        "title": "Which fix fits which street?",
+        "head": [
+          "Fix",
+          "Best for",
+          "Time to work",
+          "Upkeep"
+        ],
+        "rows": [
+          [
+            "Street trees",
+            "Wide footpaths",
+            "5 to 10 years",
+            "Watering, pruning"
+          ],
+          [
+            "Awnings",
+            "Markets",
+            "Immediately",
+            "Cleaning, repairs"
+          ],
+          [
+            "Pale roofs",
+            "Flat concrete roofs",
+            "Immediately",
+            "Repaint every few years"
+          ],
+          [
+            "Rain gardens",
+            "Low corners",
+            "One season",
+            "Weeding"
+          ]
+        ],
+        "focus": [
+          0,
+          2,
+          3
+        ],
+        "notes_line": [
+          "Slow, but it lasts longest.",
+          "The cheapest quick win.",
+          "Solves flooding as well."
+        ]
+      }
+    },
+    {
+      "kit": "envelope-letter",
+      "data": {
+        "word": "Thank you",
+        "sub": "Questions are very welcome",
+        "to": "To everyone in ENV-204",
+        "contacts": [
+          "Group 3",
+          "ENV-204",
+          "Spring 2026"
+        ]
+      }
+    },
+    {
+      "kit": "poster-word",
+      "data": {
+        "word": "Motion",
+        "title": "How a bicycle stays *upright*",
+        "kicker": "Physics · Term project",
+        "sub": "Balance, steering and speed explained with everyday examples."
+      }
+    },
+    {
+      "kit": "mesh-cover",
+      "data": {
+        "title": "Designing for *calm*",
+        "kicker": "Interface design",
+        "sub": "Why quiet screens help people finish what they started.",
+        "chips": [
+          "Attention",
+          "Colour",
+          "Rhythm",
+          "Feedback"
+        ]
+      }
+    },
+    {
+      "kit": "chip-map",
+      "data": {
+        "kicker": "Overview",
+        "title": "What shapes a healthy habit?",
+        "center": "Daily habit",
+        "branches": [
+          {
+            "title": "Cue",
+            "chips": [
+              "Time of day",
+              "A place",
+              "A feeling"
+            ]
+          },
+          {
+            "title": "Routine",
+            "chips": [
+              "Short",
+              "Easy to start",
+              "Same order"
+            ]
+          },
+          {
+            "title": "Reward",
+            "chips": [
+              "Quick",
+              "Visible",
+              "Shared with a friend"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kit": "tag-rows",
+      "data": {
+        "kicker": "Reference",
+        "title": "Kinds of renewable energy",
+        "rows": [
+          {
+            "title": "Solar",
+            "tags": [
+              "Rooftops",
+              "Pumps",
+              "Street lights"
+            ]
+          },
+          {
+            "title": "Wind",
+            "tags": [
+              "Coastal farms",
+              "Offshore",
+              "Hybrid systems"
+            ]
+          },
+          {
+            "title": "Hydro",
+            "tags": [
+              "Dams",
+              "Run of river",
+              "Storage"
+            ]
+          },
+          {
+            "title": "Biomass",
+            "tags": [
+              "Crop waste",
+              "Biogas plants"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kit": "quad-matrix",
+      "data": {
+        "kicker": "SWOT",
+        "title": "A campus tea stall, *examined*",
+        "quads": [
+          {
+            "title": "Strengths",
+            "points": [
+              "Two minutes from every class",
+              "Low prices"
+            ]
+          },
+          {
+            "title": "Weaknesses",
+            "points": [
+              "Few seats",
+              "Closed in the evening"
+            ]
+          },
+          {
+            "title": "Opportunities",
+            "points": [
+              "Exam-week orders",
+              "Delivery to hostels"
+            ]
+          },
+          {
+            "title": "Threats",
+            "points": [
+              "A new cafe nearby",
+              "Rising milk prices"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kit": "quad-matrix",
+      "variant": "focus",
+      "data": {
+        "kicker": "SWOT",
+        "title": "The same matrix, one step at a time",
+        "quads": [
+          {
+            "title": "Strengths",
+            "points": [
+              "Two minutes from every class",
+              "Low prices"
+            ]
+          },
+          {
+            "title": "Weaknesses",
+            "points": [
+              "Few seats",
+              "Closed in the evening"
+            ]
+          },
+          {
+            "title": "Opportunities",
+            "points": [
+              "Exam-week orders",
+              "Delivery to hostels"
+            ]
+          },
+          {
+            "title": "Threats",
+            "points": [
+              "A new cafe nearby",
+              "Rising milk prices"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kit": "pyramid-levels",
+      "data": {
+        "kicker": "Theory",
+        "title": "Needs come in layers",
+        "levels": [
+          {
+            "title": "Growth",
+            "body": "Using your abilities fully."
+          },
+          {
+            "title": "Esteem",
+            "body": "Being respected and trusting yourself."
+          },
+          {
+            "title": "Belonging",
+            "body": "Friends, family and a place in the group."
+          },
+          {
+            "title": "Safety",
+            "body": "Health, shelter and a stable income."
+          },
+          {
+            "title": "Basic needs",
+            "body": "Food, water, rest and warmth come before anything else."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "venn-overlap",
+      "data": {
+        "kicker": "Compare",
+        "title": "Plant cells and animal cells",
+        "left": {
+          "title": "Plant cell",
+          "points": [
+            "Rigid cell wall",
+            "Chloroplasts",
+            "One large vacuole"
+          ]
+        },
+        "right": {
+          "title": "Animal cell",
+          "points": [
+            "Flexible shape",
+            "Small vacuoles",
+            "Centrioles"
+          ]
+        },
+        "both": {
+          "title": "Both",
+          "points": [
+            "Nucleus",
+            "Mitochondria",
+            "Cell membrane"
+          ]
+        }
+      }
+    },
+    {
+      "kit": "cycle-loop",
+      "data": {
+        "kicker": "Process",
+        "title": "The water cycle",
+        "stages": [
+          {
+            "title": "Evaporation",
+            "body": "Sunlight warms seas and rivers and water rises as vapour.",
+            "icon": "sun"
+          },
+          {
+            "title": "Condensation",
+            "body": "The vapour cools high in the air and gathers into clouds.",
+            "icon": "cloud"
+          },
+          {
+            "title": "Precipitation",
+            "body": "Drops grow heavy and fall as rain, snow or hail.",
+            "icon": "cloud-rain"
+          },
+          {
+            "title": "Collection",
+            "body": "Water runs into rivers, lakes and the ground, and the loop starts again.",
+            "icon": "waves"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "iso-steps",
+      "data": {
+        "kicker": "Method",
+        "title": "From idea to working prototype",
+        "steps": [
+          {
+            "title": "Sketch",
+            "body": "Draw three rough versions on paper before opening any software."
+          },
+          {
+            "title": "Model",
+            "body": "Build the best one in cardboard and test it with two people."
+          },
+          {
+            "title": "Print",
+            "body": "Make the first solid part and note what breaks."
+          },
+          {
+            "title": "Refine",
+            "body": "Fix one problem at a time and test again."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "layer-stack",
+      "data": {
+        "kicker": "Networks",
+        "title": "Seven layers of the OSI model",
+        "layers": [
+          {
+            "title": "Application",
+            "body": "Where programs such as browsers and mail meet the network."
+          },
+          {
+            "title": "Presentation",
+            "body": "Translates, compresses and encrypts data."
+          },
+          {
+            "title": "Session",
+            "body": "Opens, keeps and closes conversations."
+          },
+          {
+            "title": "Transport",
+            "body": "Delivers complete messages in the right order."
+          },
+          {
+            "title": "Network",
+            "body": "Chooses the route with logical addresses."
+          },
+          {
+            "title": "Data link",
+            "body": "Moves frames between neighbours on one link."
+          },
+          {
+            "title": "Physical",
+            "body": "Turns bits into signals on cable, fibre or radio."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "tree-chart",
+      "data": {
+        "kicker": "Types",
+        "title": "How we group *triangles*",
+        "root": {
+          "title": "Triangles"
+        },
+        "children": [
+          {
+            "title": "By sides",
+            "items": [
+              "Equilateral",
+              "Isosceles",
+              "Scalene"
+            ]
+          },
+          {
+            "title": "By angles",
+            "items": [
+              "Acute",
+              "Right",
+              "Obtuse"
+            ]
+          },
+          {
+            "title": "Special pairs",
+            "items": [
+              "Congruent",
+              "Similar"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kit": "glossary-tiles",
+      "data": {
+        "kicker": "Key terms",
+        "title": "Words you will hear today",
+        "terms": [
+          {
+            "term": "Supply",
+            "meaning": "How much sellers are ready to sell."
+          },
+          {
+            "term": "Demand",
+            "meaning": "How much buyers want at a price."
+          },
+          {
+            "term": "Surplus",
+            "meaning": "More goods than buyers want.",
+            "symbol": "Sp"
+          },
+          {
+            "term": "Shortage",
+            "meaning": "Fewer goods than buyers want."
+          },
+          {
+            "term": "Equilibrium",
+            "meaning": "The price where both sides match."
+          },
+          {
+            "term": "Elasticity",
+            "meaning": "How strongly demand reacts to price."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "gauge-rings",
+      "data": {
+        "kicker": "Example data",
+        "title": "How the class travels",
+        "items": [
+          {
+            "percent": 55,
+            "title": "By bus",
+            "body": "Mostly the morning route."
+          },
+          {
+            "percent": 30,
+            "title": "On foot",
+            "body": "Students from the hostels."
+          },
+          {
+            "percent": 15,
+            "title": "By motorbike",
+            "body": "Shared by two friends."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "line-draw",
+      "data": {
+        "kicker": "Example data",
+        "title": "Visitors per week",
+        "points": [
+          {
+            "label": "Week 1",
+            "value": 120
+          },
+          {
+            "label": "Week 2",
+            "value": 180
+          },
+          {
+            "label": "Week 3",
+            "value": 150
+          },
+          {
+            "label": "Week 4",
+            "value": 260
+          },
+          {
+            "label": "Week 5",
+            "value": 410
+          },
+          {
+            "label": "Week 6",
+            "value": 380
+          }
+        ],
+        "note": "The fifth week is the week the poster went up in the library.",
+        "peak": 4
+      }
+    },
+    {
+      "kit": "label-diagram",
+      "data": {
+        "kicker": "Anatomy",
+        "title": "Parts of a *bicycle*",
+        "subject": {
+          "icon": "bike"
+        },
+        "parts": [
+          {
+            "title": "Handlebar",
+            "body": "Steers the front wheel and carries the brake levers.",
+            "at": [
+              0.62,
+              0.34
+            ]
+          },
+          {
+            "title": "Frame",
+            "body": "Joins every part and carries the rider's weight.",
+            "at": [
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "title": "Rear wheel",
+            "body": "Receives the power from the chain and pushes the bicycle forward.",
+            "at": [
+              0.27,
+              0.66
+            ]
+          },
+          {
+            "title": "Front wheel",
+            "body": "Follows the handlebar and keeps the balance.",
+            "at": [
+              0.74,
+              0.66
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kit": "chalkboard-lesson",
+      "data": {
+        "title": "Solving a quadratic equation",
+        "steps": [
+          {
+            "math": "x² − 5x + 6 = 0",
+            "note": "Write it in standard form"
+          },
+          {
+            "math": "(x − 2)(x − 3) = 0",
+            "note": "Find two numbers: sum 5, product 6"
+          },
+          {
+            "math": "x − 2 = 0   or   x − 3 = 0",
+            "note": "One factor must be zero"
+          }
+        ],
+        "result": "x = 2   or   x = 3"
+      }
+    },
+    {
+      "kit": "code-window",
+      "data": {
+        "kicker": "Python",
+        "title": "A first Tkinter window",
+        "file": "hello.py",
+        "code": [
+          "import tkinter as tk",
+          "",
+          "# create the main window",
+          "root = tk.Tk()",
+          "root.title('Hello')",
+          "",
+          "label = tk.Label(root, text='Hello, class!')",
+          "label.pack(padx=40, pady=30)",
+          "",
+          "root.mainloop()"
+        ],
+        "steps": [
+          {
+            "lines": [
+              1,
+              1
+            ],
+            "title": "Import",
+            "body": "Bring in the toolkit under a short name."
+          },
+          {
+            "lines": [
+              4,
+              5
+            ],
+            "title": "Make the window",
+            "body": "Tk() creates the main window and title() names it."
+          },
+          {
+            "lines": [
+              7,
+              8
+            ],
+            "title": "Add a label",
+            "body": "A Label shows text. pack() places it with some space around."
+          },
+          {
+            "lines": [
+              10,
+              10
+            ],
+            "title": "Keep it running",
+            "body": "mainloop() waits for clicks and keys until the window is closed."
+          }
+        ],
+        "output": [
+          "A small window that says: Hello, class!"
+        ]
+      }
+    },
+    {
+      "kit": "news-front",
+      "data": {
+        "paper": "The Campus Chronicle",
+        "headline": "Railway joins two cities for the first time",
+        "date": "Practice front page",
+        "lead": "A sample story that shows how an event can be told as a front page.",
+        "icon": "train-front",
+        "columns": [
+          {
+            "title": "What happened",
+            "body": "The first train arrived in the morning and people gathered along the track to see it."
+          },
+          {
+            "title": "Why it matters",
+            "body": "Goods and letters now travel in hours instead of days, and prices begin to change."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "evidence-board",
+      "data": {
+        "title": "Why did the old bridge fail?",
+        "clues": [
+          {
+            "title": "Rusty bolts",
+            "body": "Inspectors found worn bolts on the north side, where rain collects.",
+            "icon": "wrench"
+          },
+          {
+            "title": "Heavy trucks",
+            "body": "The road was built for carts, but loaded trucks used it every night.",
+            "icon": "truck"
+          },
+          {
+            "title": "Flood marks",
+            "body": "Fast water had washed soil away from one pillar.",
+            "icon": "waves"
+          },
+          {
+            "title": "Missed report",
+            "body": "A warning letter was written and never answered.",
+            "icon": "file-text"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "phone-screens",
+      "data": {
+        "kicker": "Campaign",
+        "title": "One customer, three screens",
+        "screens": [
+          {
+            "title": "Discover",
+            "body": "A short video shows the product in use, not on a shelf.",
+            "bars": [
+              "Watch the video",
+              "Save for later"
+            ],
+            "icon": "play"
+          },
+          {
+            "title": "Compare",
+            "body": "The product page answers the three questions people ask most.",
+            "bars": [
+              "Size guide",
+              "Delivery times",
+              "Returns"
+            ],
+            "icon": "search"
+          },
+          {
+            "title": "Buy",
+            "body": "Two taps, one clear button and a simple receipt.",
+            "bars": [
+              "Your basket",
+              "Pay now"
+            ],
+            "icon": "shopping-bag"
+          }
+        ]
+      }
+    },
+    {
+      "kit": "game-quest",
+      "data": {
+        "kicker": "Skills",
+        "title": "Learn to code in four levels",
+        "levels": [
+          {
+            "title": "Read",
+            "body": "Understand small programs line by line.",
+            "icon": "book-open"
+          },
+          {
+            "title": "Change",
+            "body": "Edit one value and predict what will happen.",
+            "icon": "pencil"
+          },
+          {
+            "title": "Build",
+            "body": "Write a tiny tool that you would really use.",
+            "icon": "hammer"
+          },
+          {
+            "title": "Share",
+            "body": "Explain it to a friend and fix what confused them.",
+            "icon": "users"
+          }
+        ],
+        "reward": "You are ready for your first project."
+      }
+    },
+    {
+      "kit": "geo-frame",
+      "data": {
+        "title": "In the name of Allah, the Most Compassionate, the Most Merciful",
+        "kicker": "Opening",
+        "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ"
+      }
+    },
+    {
+      "kit": "poster-thanks",
+      "data": {
+        "word": "Thank you.",
+        "sub": "Questions, doubts and better ideas are all welcome.",
+        "contacts": [
+          "Group 3",
+          "Physics 101",
+          "Term project"
+        ]
+      }
+    },
+    {
+      "kit": "crowd-cover",
+      "data": {
+        "kicker": "Effects of population growth in Pakistan",
+        "title": "More People, *Same Land*",
+        "sub": "252 million people, and what their number does to schools, health, water, homes and jobs.",
+        "lead": "One person needs a school, a doctor, clean water, a home and a job."
+      }
+    },
+    {
+      "kit": "crowd-grow",
+      "data": {
+        "unit": "1 figure = 10 million people",
+        "steps": [
+          {
+            "label": "1951",
+            "count": 3,
+            "value": "34 million",
+            "title": "Plenty of room",
+            "body": "The first census found a young country with space to grow."
+          },
+          {
+            "label": "1998",
+            "count": 13,
+            "value": "132 million",
+            "title": "Four times as many",
+            "body": "The land stayed the same size. The number of people did not."
+          },
+          {
+            "label": "2025",
+            "count": 25,
+            "value": "252 million",
+            "title": "Hardly any space left",
+            "body": "About five million people are added every year. The UN expects over 380 million by 2050."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "people-share",
+      "data": {
+        "kicker": "Effect 1 · Schools and health",
+        "base": "All children",
+        "steps": [
+          {
+            "percent": 28,
+            "group": "Out of school",
+            "title": "Classrooms cannot keep up",
+            "body": "28% of children do not go to school, and every year more children need a place."
+          },
+          {
+            "percent": 33.6,
+            "group": "Stunted",
+            "title": "Health care is stretched",
+            "body": "One in three children under five is too short for their age because of poor nutrition."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "tank-level",
+      "data": {
+        "kicker": "Effect 2 · Water",
+        "unit": "cubic metres per person a year",
+        "line": {
+          "value": 1000,
+          "label": "1,000: water-scarcity line"
+        },
+        "steps": [
+          {
+            "label": "1951",
+            "value": 5260,
+            "title": "A full tank",
+            "body": "Each person had more than five times the scarcity limit."
+          },
+          {
+            "label": "2025",
+            "value": 899,
+            "title": "Below the limit",
+            "body": "More people share the same rivers, so each share gets smaller."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "city-rise",
+      "data": {
+        "kicker": "Effect 3 · Cities and jobs",
+        "steps": [
+          {
+            "stat": "10 million",
+            "stat_label": "homes are missing",
+            "title": "Cities fill up",
+            "body": "Cities grow by 3.67% a year, twice as fast as villages. Many families live in informal settlements."
+          },
+          {
+            "stat": "7.1%",
+            "stat_label": "unemployment, highest in 21 years",
+            "title": "Too few new jobs",
+            "body": "5.9 million people are looking for work, and more young people join them every year."
+          }
+        ]
+      }
+    },
+    {
+      "kit": "crowd-close",
+      "data": {
+        "word": "Thank *you*",
+        "sub": "People are not the problem. Leaving them without schools, water and work is.",
+        "contacts": [
+          "Questions?"
+        ]
+      }
+    },
+    {
       "kit": "morph-cards",
       "data": {
         "divider": {

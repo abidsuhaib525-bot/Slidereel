@@ -8,6 +8,13 @@ The six presets in `style_guide.md` (`noir`, `ivory`, `ultraviolet`, `klein`, `f
 `emerald`) are only a starting structure. In most decks at least 3 of the 4 options should be
 `custom` themes with colours that did not exist before this topic came along.
 
+## Start from drafts, then make them yours
+`python3 $SK/scripts/topic_themes.py suggest --topic "<topic>" --title "<title>" --history work/ideas_used.json` prints four drafts for
+the subject (37 fields, 148 worlds): canvas, signal, support colour, fonts, and the kits that suit it. Each line can be passed straight to
+`theme_board.py`. Treat them as a first sketch: when the topic is narrower than the field ("dengue in Lahore", not "medicine"), rename the
+world and move a colour toward an object from that topic. No match means the subject is unusual: use the method below. Colour roles and
+the 60 / 30 / 10 split are in `references/color.md`.
+
 ## The method (5 minutes of thinking, then 4 `--theme` lines)
 
 ### 1. Collect the topic's *worlds*

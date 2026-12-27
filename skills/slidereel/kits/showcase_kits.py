@@ -502,18 +502,22 @@ def morph_chevron_zigzag(ctx, d, variant):
     x0, x1 = 300, 1620
     xs = [x0 + (x1 - x0) * (i / max(1, n - 1)) for i in range(n)]
     if variant == "rise":
-        ys = [700 - 340 * (i / max(1, n - 1)) for i in range(n)]
+        ys = [780 - 290 * (i / max(1, n - 1)) for i in range(n)]
     else:
-        ys = [430 if i % 2 == 0 else 660 for i in range(n)]
+        ys = [500 if i % 2 == 0 else 730 for i in range(n)]
+
+    hw = min(360, (x1 - x0) / max(1, n - 1) - 16)       # headings: two lines, one shared size, own column
+    hz = min(_fit_h(q["title"], T["head"], 25, hw - 6, 106, 1.05, 14)[0] for q in steps)
 
     def draw(s, k):
-        label(s, "!!mczk", d.get("kicker", ""), 120, 92, T, w=1200, color=T["accent"], size=15)
-        headline(s, "!!mcztitle", d["title"], 120, 132, 1500, 110, T, size=54, color=ink_dark)
+        label(s, "!!mczk", d.get("kicker", ""), 112, 128, T, w=1500, color=T["accent"], size=14)
+        headline(s, "!!mcztitle", d["title"], 112, 164, 1696, 104, T, size=48, color=ink_dark)
         # dashed connector between chevrons, trimmed so it never crosses text
         for i in range(n - 1):
             ax, ay, bx, by = xs[i], ys[i], xs[i + 1], ys[i + 1]
-            p1 = (ax + (bx - ax) * 0.30, ay + (by - ay) * 0.30)
-            p2 = (ax + (bx - ax) * 0.72, ay + (by - ay) * 0.72)
+            f0, f1 = (0.42, 0.60) if n > 4 else (0.32, 0.70)
+            p1 = (ax + (bx - ax) * f0, ay + (by - ay) * f0)
+            p2 = (ax + (bx - ax) * f1, ay + (by - ay) * f1)
             _dash(add_path(s, f"!!mczline{i}", [p1, p2], width=2.5,
                            color=mix(T["accent"], "#FFFFFF", 0.35)))
         for i, st in enumerate(steps):
@@ -525,10 +529,10 @@ def morph_chevron_zigzag(ctx, d, variant):
                       shadow=(10, 5, 0.25) if on else (6, 3, 0.15), adj=[0.42])
             display(s, f"!!mczn{i}", str(i + 1), xs[i] - 42, ys[i] - 42, 110, 84, T,
                     size=44 if on else 34, color=T["on_accent"] if on else muted, align="center")
-            headline(s, f"!!mczh{i}", st["title"], xs[i] - 170, ys[i] - h / 2 - 78, 340, 60, T,
-                     size=27 if on else 24, color=T["accent"] if on else ink_dark, align="center")
-            body(s, f"!!mczb{i}", st.get("body", ""), xs[i] - 155, ys[i] + h / 2 + 22, 310, 120, T,
-                 size=15, color=ink_dark if on else T["muted"], align="center")
+            headline(s, f"!!mczh{i}", st["title"], xs[i] - hw / 2, ys[i] - h / 2 - 118, hw, 106, T,
+                     size=hz, line_spacing=1.05, anchor="bottom", fit=False, color=T["accent"] if on else ink_dark, align="center")
+            body(s, f"!!mczb{i}", st.get("body", ""), xs[i] - hw / 2, ys[i] + h / 2 + 18, hw, 160, T,
+                 size=18, color=ink_dark if on else T["muted"], align="center")
         ctx.furniture(s, color=ink_dark)
 
     return scene(ctx.prs, n, draw, dur=1.4, bg=bg, tag="morph-chevron-zigzag")
@@ -583,8 +587,8 @@ def morph_diagonal_slices(ctx, d, variant):
                                    f"slice{i}", focus=ctx.focus(d.get("image")))
                 picture_fill(s, shp, win)
         # solid diagonal panel (narrower on k0, opens on k1)
-        pw = 1240 if k else 1060
-        panel = [(0, 0), (pw, 0), (pw - 420, 1080), (0, 1080)]
+        pw = 1240 if k else 1060                   # one outline that slides (a widening freeform would stretch)
+        panel = [(pw - 1740, 0), (pw, 0), (pw - 420, 1080), (pw - 1740, 1080)]
         add_path(s, "!!mdspanel", [(fx(px), py) for px, py in panel], width=0,
                  closed=True, fill=(solid, 0.96))
         tx = 1080 if right else 120
@@ -635,13 +639,13 @@ def knockout_curve_title(ctx, d, variant):
     def curve_pts(shift):
         # solid region: left of a smooth S-curve (quadratic bezier, sampled)
         x_top, x_bot, x_mid = 1050 + shift, 760 + shift, 620 + shift
-        pts = [(0, 0), (x_top, 0)]
+        pts = [(shift - 400, 0), (x_top, 0)]
         for j in range(1, 25):
             t = j / 24
             # quadratic bezier top -> mid control -> bottom
             x = (1 - t) ** 2 * x_top + 2 * (1 - t) * t * x_mid + t ** 2 * x_bot
             pts.append((x, 1080 * t))
-        pts.append((0, 1080))
+        pts.append((shift - 400, 1080))
         return pts
 
     def draw(s, k):
@@ -677,8 +681,7 @@ def knockout_curve_title(ctx, d, variant):
         # 4) white word clipped to the photo side of the curve, on top
         def boundary(yy):
             t = max(0.0, min(1.0, yy / 1080))
-            return ((1-t)**2 * (1050+shift) + 2*(1-t)*t * (620+shift)
-                    + t**2 * (760+shift))
+            return (1-t)**2 * 1050 + 2*(1-t)*t * 620 + t**2 * 760     # same letters on both slides
         _glyph_shape(s, "!!kctwhite", word, fam, size, (tx, ty, tw, th),
                      "#FFFFFF" if img else T["on_accent"],
                      clip_x=boundary)
