@@ -129,7 +129,7 @@ Websites never open alike; decks must not either. Before planning scenes:
   navy on every deck is a tell.
 - **No design on repeat**: one kit gives at most ~4 slides (members excepted); a 20-slide deck
   uses 7+ different kits, a 30-slide deck 10+. If the plan leans on one kit, swap scenes for
-  others from `references/kits.md` (52 kits — bento-grid, accordion, funnel-flow, chart-grow,
+  others from `references/kits.md` (99 kits — bento-grid, accordion, funnel-flow, chart-grow,
   morph-chevron-zigzag, morph-donut-menu, morph-panel-reveal, quote-focus …).
 - **Vary the middle**: a quiet divider (`quote-focus`) or a `ticker-divider` every ~12 slides;
   vary the ambient dressing; don't march through a family chain in the identical order twice.

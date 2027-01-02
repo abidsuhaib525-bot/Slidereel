@@ -13,7 +13,12 @@ editable `.pptx` where every slide is a keyframe and PowerPoint's Morph transiti
 ![PowerPoint 365 / 2019+](https://img.shields.io/badge/PowerPoint-365%20%7C%202019%2B-c43e1c)
 [![Contact](https://img.shields.io/badge/Contact-abidsuhaib525%40gmail.com-ea4335?logo=gmail&logoColor=white)](mailto:abidsuhaib525@gmail.com)
 
-<img src="docs/images/hero.jpg" alt="SlideReel slides: a Coffee title, a ring dial, a 3D fox, a section zoom" width="860">
+<img src="docs/images/morph-preview.gif" alt="A 15-slide SlideReel deck about population growth: a chart draws itself, folders turn, a water tank drains, a crowd gathers around Thank you" width="860">
+
+<sub>A 15-slide class presentation built by the skill. This is SlideReel's own motion preview; PowerPoint plays the real Morph.
+<b><a href="examples/population-15-slides.pptx">Download this deck</a></b> and press F5.</sub>
+
+**99 animated scene designs · any topic · exact slide count · every shape stays editable**
 
 </div>
 
@@ -91,16 +96,20 @@ Then it:
 
 ## Gallery
 
+**24 of the 99 scene designs** (one still from each, all in the same theme)
+
+<img src="docs/images/kit-gallery.jpg" alt="24 scene designs: crowd cover, scrapbook, magazine, folders, polaroids, sticky notes, charts, chalkboard, code window, evidence board and more">
+
 <table>
-<tr><td colspan="2"><b>Kit Showcase</b> (all kits from the author's original decks, rendered without photos)<br><img src="docs/images/kit-gallery.jpg" alt="kit gallery"></td></tr>
+<tr><td colspan="2"><b>Population growth</b> (15 slides, no photos, sources in the speaker notes) · <a href="examples/population-15-slides.pptx">download</a><br><img src="docs/images/population.jpg" alt="population deck"></td></tr>
 <tr>
-<td width="50%"><b>Coffee</b> (7 slides, no photos, Young Serif + Outfit)<br><img src="docs/images/coffee.jpg" alt="coffee deck"></td>
-<td width="50%"><b>The Red Fox</b> (3D model orbit + Bauhaus blocks)<br><img src="docs/images/red-fox-3d.jpg" alt="red fox deck"></td>
+<td width="50%"><b>The Red Fox</b> (3D model orbit) · <a href="examples/red-fox-3d-7-slides.pptx">download</a><br><img src="docs/images/red-fox-3d.jpg" alt="red fox deck"></td>
+<td width="50%"><b>Coffee</b> (7 slides, no photos)<br><img src="docs/images/coffee.jpg" alt="coffee deck"></td>
 </tr>
 <tr><td colspan="2"><b>Theme options</b>: four worlds, four type voices, for one topic<br><img src="docs/images/theme-options.jpg" alt="theme options"></td></tr>
 </table>
 
-Previews are LibreOffice stills, one per keyframe. In PowerPoint the frosted glass, glows and Morph motion
+Install the fonts from [`examples/Fonts.zip`](examples/Fonts.zip) before opening the sample decks. Previews are LibreOffice stills. In PowerPoint the frosted glass, glows and Morph motion
 render properly; LibreOffice cannot play Morph.
 
 ## How it works
@@ -130,17 +139,18 @@ python3 scripts/build_from_plan.py examples/plans/coffee.json      # -> work/Cof
 python3 scripts/render.py work/Coffee.pptx work/preview             # optional stills (needs LibreOffice)
 ```
 
-### Kits
+### All 99 kits
 
-| role | kits |
-|---|---|
-| openers | `curtain-ribbons` · `knockout-pan` · `diagonal-welcome` · `slash-reveal` |
-| hero | `model-orbit` (3D) |
-| navigation | `hero-tabs` · `part-wheel` · `ring-dial` · `hex-hub` |
-| sections | `section-zoom` |
-| content | `glass-pills` · `hex-collage` · `icon-circles` · `diamond-trio` · `numbered-steps` · `block-reflow` |
-| team | `pocket-cards` · `portrait-circles` |
-| closing | `credits-roll` |
+| role | count | kits |
+|---|---|---|
+| openers and covers | 21 | `big-signoff` · `crowd-cover` · `curtain-ribbons` · `diagonal-welcome` · `door-open` · `gradient-title` · `image-word` · `knockout-curve-title` · `knockout-pan` · `letter-build` · `magazine-cover` · `mesh-cover` · `morph-diagonal-slices` · `parallax-pan` · `poster-word` · `ring-close` · `scrapbook-cover` · `slash-reveal` · `split-welcome` · `text-morph` · `text-slice` |
+| hero (3D) | 1 | `model-orbit` |
+| navigation | 6 | `camera-tour` · `hero-tabs` · `hex-hub` · `part-wheel` · `ring-dial` · `ticker-divider` |
+| sections | 3 | `geo-frame` · `section-zoom` · `torn-divider` |
+| content | 48 | `accordion` · `arch-gallery` · `block-reflow` · `chalkboard-lesson` · `chapter-menu` · `chip-map` · `city-rise` · `code-window` · `cycle-loop` · `diamond-trio` · `editorial-spread` · `evidence-board` · `filmstrip-rail` · `folder-tabs` · `game-quest` · `glass-pills` · `glossary-tiles` · `hex-collage` · `icon-circles` · `iso-steps` · `label-diagram` · `layer-stack` · `morph-bubble-cluster` · `morph-cards` · `morph-chevron-zigzag` · `morph-donut-menu` · `morph-panel-reveal` · `morph-swipe-cards` · `morph-wheel-showcase` · `news-front` · `notebook-notes` · `numbered-steps` · `phone-screens` · `pin-board` · `polaroid-wall` · `pyramid-levels` · `quad-matrix` · `quiz-round` · `quote-focus` · `retro-windows` · `spotlight-tour` · `sticky-wall` · `tag-rows` · `thumb-zoom` · `tree-chart` · `venn-overlap` · `versus-paper` · `wipe-reveal` |
+| data and numbers | 14 | `bento-grid` · `chart-grow` · `color-blocks` · `crowd-grow` · `funnel-flow` · `gauge-rings` · `highlight-table` · `line-draw` · `morph-timeline` · `path-journey` · `people-share` · `receipt-roll` · `tank-level` · `ticket-stubs` |
+| team | 2 | `pocket-cards` · `portrait-circles` |
+| closings | 4 | `credits-roll` · `crowd-close` · `envelope-letter` · `poster-thanks` |
 
 Each kit's data fields, variants and slide maths are in [`references/kits.md`](skills/slidereel/references/kits.md).
 
@@ -191,9 +201,15 @@ skills/slidereel/        the skill (this is what gets installed)
   references/            kits, themes, typography, images, morph craft, 3D, style worlds …
   assets/                bundled fonts, icons, font catalog
   examples/              ready-to-build plans + low-level demo scripts
+examples/                finished sample decks to open in PowerPoint
 tests/                   pytest suite (runs in CI on Windows, macOS, Linux)
 install.sh / install.ps1 one-line installers
 ```
+
+## Like it?
+
+A ⭐ helps other students and teachers find SlideReel. Made a deck with it? Share it in an
+[issue](https://github.com/abidsuhaib525-bot/Slidereel/issues).
 
 ## Work with me
 
