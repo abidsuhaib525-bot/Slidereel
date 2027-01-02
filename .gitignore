@@ -5,7 +5,9 @@ work/
 out/
 *.pptx
 !skills/slidereel/assets/**/*.pptx
+!examples/*.pptx
 Fonts*.zip
+!examples/Fonts.zip
 *.skill
 dist/
 .DS_Store
